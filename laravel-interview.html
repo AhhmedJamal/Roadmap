@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل تحضير مقابلة Laravel Junior Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090c;
+    --surface:#10131a;
+    --surface-2:#161a23;
+    --surface-3:#1d222d;
+    --line:#232935;
+    --line-soft:#1a1f28;
+    --text:#e9edf4;
+    --dim:#b3bccb;
+    --muted:#7b8496;
+    --accent:#ff4b33;
+    --accent-glow:#ff4b3322;
+    --cyan:#5ec8f2;
+    --green:#4ade80;
+    --amber:#fbbf24;
+    --violet:#a78bfa;
+    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans:"IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    --r:14px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  ::selection{ background:var(--accent); color:#fff; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.75;
+    min-height:100vh;
+    padding-bottom:80px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* atmosphere */
+  .bg-fx{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(760px 420px at 88% -6%, #ff4b3318, transparent 62%),
+      radial-gradient(680px 400px at 6% 4%, #5ec8f214, transparent 60%),
+      linear-gradient(180deg, #0b0e13 0%, var(--bg) 46%);
+  }
+  .bg-fx::after{
+    content:""; position:absolute; inset:0; opacity:.5;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+    -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+  }
+  .wrap{ position:relative; z-index:1; }
+
+  /* ---------- header ---------- */
+  header{
+    max-width:960px; margin:0 auto;
+    padding:64px 20px 34px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent);
+    padding:6px 14px; border-radius:99px;
+    border:1px solid #ff4b3340; background:var(--accent-glow);
+    margin-bottom:20px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); animation:pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.45; transform:scale(.8);} }
+
+  h1{
+    font-size:clamp(28px,5.4vw,46px); line-height:1.25;
+    margin:0 0 12px; font-weight:700; letter-spacing:-.02em;
+  }
+  h1 .hl{
+    background:linear-gradient(180deg, transparent 62%, #ff4b3340 62%);
+    padding:0 4px;
+  }
+  header p{ color:var(--muted); max-width:600px; margin:0 auto; font-size:15px; }
+
+  .stats{
+    display:flex; justify-content:center; flex-wrap:wrap; gap:10px;
+    margin-top:26px;
+  }
+  .stat{
+    background:var(--surface); border:1px solid var(--line-soft);
+    border-radius:12px; padding:10px 16px; min-width:104px;
+  }
+  .stat b{ display:block; font-family:var(--mono); font-size:20px; color:var(--text); line-height:1.2; }
+  .stat span{ font-size:11.5px; color:var(--muted); }
+  .stat.is-done b{ color:var(--green); }
+
+  /* overall progress */
+  .overall{
+    max-width:960px; margin:22px auto 0; padding:0 20px;
+  }
+  .overall-bar{
+    height:5px; border-radius:99px; background:var(--surface-2);
+    overflow:hidden; border:1px solid var(--line-soft);
+  }
+  .overall-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--amber), var(--green));
+    transition:width .45s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky; top:0; z-index:40;
+    background:#07090cd9;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+    margin-top:36px; padding:12px 20px;
+  }
+  .toolbar-in{ max-width:960px; margin:0 auto; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+  .search{
+    flex:1; min-width:210px; position:relative;
+    display:flex; align-items:center;
+  }
+  .search svg{ position:absolute; inset-inline-start:13px; color:var(--muted); pointer-events:none; }
+  .search input{
+    width:100%; background:var(--surface); color:var(--text);
+    border:1px solid var(--line); border-radius:11px;
+    padding:11px 40px 11px 14px;
+    font-family:var(--sans); font-size:14px; outline:none;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .search input::placeholder{ color:var(--muted); }
+  .search input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+  .kbd{
+    position:absolute; inset-inline-end:11px;
+    font-family:var(--mono); font-size:10.5px; color:var(--muted);
+    border:1px solid var(--line); border-radius:5px; padding:1px 6px;
+  }
+  .search input:focus ~ .kbd{ opacity:0; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--surface); color:var(--dim);
+    border:1px solid var(--line); border-radius:11px;
+    padding:11px 14px; font-family:var(--mono); font-size:12px;
+    cursor:pointer; white-space:nowrap;
+    transition:.16s ease;
+  }
+  .btn:hover{ color:var(--text); border-color:#39414f; background:var(--surface-2); transform:translateY(-1px); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:#1a0400; font-weight:700; }
+  .btn.primary:hover{ background:#ff6450; border-color:#ff6450; color:#1a0400; }
+
+  .result-note{
+    max-width:960px; margin:10px auto 0; padding:0 20px;
+    font-family:var(--mono); font-size:12px; color:var(--cyan);
+    display:none;
+  }
+  .result-note.show{ display:block; }
+
+  /* ---------- main ---------- */
+  main{ max-width:960px; margin:26px auto 0; padding:0 20px; }
+
+  .rules{
+    background:linear-gradient(180deg, var(--surface) 0%, #0f1218 100%);
+    border:1px solid var(--line-soft); border-inline-start:3px solid var(--accent);
+    border-radius:var(--r); padding:22px 24px; margin-bottom:28px;
+  }
+  .rules h2{
+    font-family:var(--mono); font-size:12px; color:var(--cyan);
+    text-transform:uppercase; letter-spacing:.1em; margin:0 0 14px; font-weight:500;
+  }
+  .rules ul{ margin:0; padding-inline-start:18px; color:var(--muted); font-size:14px; }
+  .rules li{ margin-bottom:7px; }
+  .rules li::marker{ color:var(--accent); }
+  .rules strong{ color:var(--text); font-weight:600; }
+  .levels{ display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+  .level-chip{
+    font-family:var(--mono); font-size:11px; padding:4px 11px;
+    border-radius:99px; border:1px solid var(--line); color:var(--muted);
+  }
+  .level-chip b{ color:var(--accent); }
+
+  /* ---------- topic accordion ---------- */
+  details{
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-radius:var(--r);
+    margin-bottom:12px;
+    overflow:hidden;
+    transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    animation:rise .5s both;
+  }
+  @keyframes rise{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;} }
+  details:hover{ border-color:#2c3340; }
+  details[open]{ border-color:#39414f; box-shadow:0 18px 44px -24px #000; }
+  details.hidden{ display:none; }
+
+  summary{
+    list-style:none; cursor:pointer; user-select:none;
+    display:flex; align-items:center; gap:15px;
+    padding:16px 20px;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary:focus-visible{ outline:2px solid var(--cyan); outline-offset:-3px; }
+
+  .ring{ position:relative; width:40px; height:40px; flex-shrink:0; }
+  .ring svg{ transform:rotate(-90deg); display:block; }
+  .ring .track{ stroke:var(--surface-3); }
+  .ring .bar{ stroke:var(--accent); stroke-linecap:round; transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1), stroke .3s; }
+  .ring.full .bar{ stroke:var(--green); }
+  .ring i{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:11.5px; font-style:normal; color:var(--dim);
+  }
+  .ring.full i{ color:var(--green); }
+
+  .topic-title{ flex:1; font-size:16.5px; font-weight:600; line-height:1.4; min-width:0; }
+  .topic-sub{ display:block; font-size:12.5px; font-weight:400; color:var(--muted); margin-top:2px; }
+  .count{
+    font-family:var(--mono); font-size:11px; color:var(--muted);
+    border:1px solid var(--line); border-radius:99px; padding:2px 9px; flex-shrink:0;
+  }
+  .chev{
+    width:26px; height:26px; flex-shrink:0; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--muted); background:var(--surface-2);
+    transition:transform .28s cubic-bezier(.4,0,.2,1), color .2s, background .2s;
+  }
+  details[open] .chev{ transform:rotate(90deg); color:var(--accent); background:var(--accent-glow); }
+
+  .panel{ padding:2px 20px 20px; border-top:1px solid var(--line-soft); }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; padding-top:16px; }
+
+  .tag{
+    position:relative;
+    font-family:var(--mono); font-size:12.5px;
+    padding:8px 13px 8px 30px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:9px; color:var(--dim);
+    cursor:pointer; text-align:start;
+    font-weight:400;
+    transition:.16s cubic-bezier(.4,0,.2,1);
+  }
+  .tag::before{
+    content:""; position:absolute; inset-inline-end:auto; left:12px; top:50%;
+    width:6px; height:6px; margin-top:-3px; border-radius:50%;
+    background:var(--surface-3); border:1px solid #333a47;
+    transition:.16s ease;
+  }
+  .tag:hover, .tag:focus-visible{
+    color:var(--text); border-color:var(--accent);
+    background:#20161599; transform:translateY(-2px);
+    box-shadow:0 8px 18px -10px var(--accent); outline:none;
+  }
+  .tag:hover::before, .tag:focus-visible::before{ background:var(--accent); border-color:var(--accent); box-shadow:0 0 8px var(--accent); }
+  .tag:active{ transform:translateY(0); }
+  .tag.done{ color:var(--muted); border-color:#1f3a2c; background:#0f1a15; }
+  .tag.done::before{ background:var(--green); border-color:var(--green); box-shadow:0 0 8px #4ade8088; }
+  .tag.hidden{ display:none; }
+  .tag mark{ background:#fbbf2433; color:var(--amber); border-radius:3px; padding:0 1px; }
+
+  .panel-hint{
+    font-family:var(--mono); font-size:11.5px; color:var(--muted);
+    padding-top:15px; display:flex; align-items:center; gap:7px;
+  }
+  .panel-hint::before{ content:"↖"; color:var(--accent); }
+
+  .empty{
+    display:none; text-align:center; padding:50px 20px; color:var(--muted);
+    border:1px dashed var(--line); border-radius:var(--r);
+  }
+  .empty.show{ display:block; }
+  .empty b{ display:block; font-size:17px; color:var(--text); margin-bottom:6px; }
+
+  footer{
+    max-width:960px; margin:44px auto 0; padding:0 20px; text-align:center;
+    color:var(--muted); font-size:13.5px;
+  }
+  .cta{
+    display:inline-block; margin-top:12px;
+    font-family:var(--mono); font-size:13px; font-weight:700;
+    color:#1a0400; background:var(--accent);
+    padding:11px 20px; border-radius:10px;
+    box-shadow:0 12px 30px -14px var(--accent);
+  }
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:100;
+    background:#04060999; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    display:none; align-items:center; justify-content:center; padding:20px;
+    opacity:0; transition:opacity .2s ease;
+  }
+  .overlay.show{ display:flex; opacity:1; }
+
+  .modal{
+    width:100%; max-width:620px; max-height:88vh;
+    background:var(--surface); border:1px solid #333a47;
+    border-radius:16px; overflow:hidden;
+    display:flex; flex-direction:column;
+    transform:translateY(18px) scale(.96); opacity:0;
+    transition:transform .26s cubic-bezier(.2,.9,.3,1.15), opacity .2s ease;
+    box-shadow:0 40px 100px -24px #000e;
+  }
+  .overlay.show .modal{ transform:none; opacity:1; }
+
+  .modal-bar{
+    display:flex; align-items:center; gap:12px;
+    padding:11px 15px; background:var(--surface-2);
+    border-bottom:1px solid var(--line-soft); direction:ltr;
+  }
+  .traffic{ display:flex; gap:6px; flex-shrink:0; }
+  .traffic span{ width:10px; height:10px; border-radius:50%; display:block; }
+  .traffic .r{ background:#ff5f57; } .traffic .y{ background:#febc2e; } .traffic .g{ background:#28c840; }
+  .breadcrumb{
+    font-family:var(--mono); font-size:11.5px; color:var(--muted);
+    flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .breadcrumb b{ color:var(--cyan); font-weight:500; }
+  .icon-btn{
+    background:none; border:none; color:var(--muted); cursor:pointer;
+    padding:5px 7px; border-radius:7px; line-height:1; font-size:15px; flex-shrink:0;
+    transition:.15s ease;
+  }
+  .icon-btn:hover{ color:var(--text); background:#ffffff12; }
+
+  .modal-body{ padding:24px 24px 26px; overflow-y:auto; direction:rtl; }
+  .modal-kicker{
+    font-family:var(--mono); font-size:10.5px; color:var(--accent);
+    text-transform:uppercase; letter-spacing:.1em; margin-bottom:8px;
+  }
+  .modal-title{ font-size:21px; font-weight:700; margin:0 0 16px; line-height:1.4; word-break:break-word; }
+  .modal-explain{
+    color:var(--dim); font-size:15px; margin:0 0 20px;
+    background:var(--surface-2); border:1px solid var(--line-soft);
+    border-inline-start:3px solid var(--cyan);
+    border-radius:11px; padding:14px 16px;
+  }
+
+  .code-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin-bottom:8px;
+  }
+  .code-label{
+    font-family:var(--mono); font-size:10.5px; color:var(--green);
+    text-transform:uppercase; letter-spacing:.1em;
+    display:flex; align-items:center; gap:6px;
+  }
+  .code-label::before{ content:"›"; }
+  .copy-btn{
+    font-family:var(--mono); font-size:11px; color:var(--muted);
+    background:var(--surface-2); border:1px solid var(--line);
+    border-radius:7px; padding:4px 10px; cursor:pointer; transition:.15s ease;
+  }
+  .copy-btn:hover{ color:var(--text); border-color:#3a4250; }
+  .copy-btn.ok{ color:var(--green); border-color:#2c5a41; }
+
+  pre.code{
+    direction:ltr; text-align:left;
+    background:#0a0c11; border:1px solid var(--line);
+    border-inline-start:3px solid var(--green);
+    border-radius:11px; padding:15px 17px; margin:0;
+    font-family:var(--mono); font-size:12.8px; line-height:1.75;
+    color:#c8d2e0; overflow-x:auto; white-space:pre; tab-size:4;
+  }
+  .tok-com{ color:#5c6779; font-style:italic; }
+  .tok-str{ color:#9ae6a4; }
+  .tok-var{ color:#7dd3fc; }
+  .tok-num{ color:#fbbf24; }
+  .tok-key{ color:#ff8a75; font-weight:500; }
+  .tok-fn{ color:#c4b5fd; }
+  .tok-at{ color:#f0abfc; }
+
+  .modal-foot{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 15px; border-top:1px solid var(--line-soft);
+    background:var(--surface-2);
+  }
+  .nav-btn{
+    font-family:var(--mono); font-size:11.5px; color:var(--dim);
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:9px; padding:8px 12px; cursor:pointer; transition:.15s ease;
+  }
+  .nav-btn:hover{ color:var(--text); border-color:#3a4250; }
+  .done-btn{
+    margin-inline-start:auto;
+    font-family:var(--mono); font-size:11.5px;
+    background:var(--surface); color:var(--dim);
+    border:1px solid var(--line); border-radius:9px;
+    padding:8px 13px; cursor:pointer; transition:.15s ease;
+  }
+  .done-btn:hover{ border-color:#3a4250; color:var(--text); }
+  .done-btn.on{ background:#0f1f17; color:var(--green); border-color:#2c5a41; }
+
+  @media (max-width:560px){
+    header{ padding:44px 18px 26px; }
+    summary{ padding:14px 15px; gap:12px; }
+    .panel{ padding:2px 15px 17px; }
+    .rules{ padding:18px; }
+    .modal-body{ padding:19px 17px 20px; }
+    .overlay{ padding:0; align-items:flex-end; }
+    .modal{ max-width:100%; max-height:92vh; border-radius:18px 18px 0 0; }
+    .toolbar{ padding:10px 14px; }
+    .btn span.lbl{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow"><span class="dot"></span> Interview Prep · Junior Laravel Developer</div>
+  <h1>دليل التحضير لمقابلة <span class="hl">Laravel Junior</span></h1>
+  <p>11 محور من PHP الأساسي لحد Practical Laravel Tasks. افتح أي موضوع، ودوس على أي نقطة عشان تشوف شرحها ومثال كود عليها.</p>
+
+  <div class="stats">
+    <div class="stat"><b id="stTopics">0</b><span>محاور</span></div>
+    <div class="stat"><b id="stItems">0</b><span>نقطة فرعية</span></div>
+    <div class="stat is-done"><b id="stDone">0%</b><span>مذاكر</span></div>
+  </div>
+</header>
+
+<div class="overall"><div class="overall-bar"><div class="overall-fill" id="overallFill"></div></div></div>
+
+<div class="toolbar">
+  <div class="toolbar-in">
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="ابحث في 186 نقطة… مثلاً: N+1، Policies، JOIN">
+      <span class="kbd">/</span>
+    </label>
+    <button class="btn" id="btnRandom">🎲 <span class="lbl">نقطة عشوائية</span></button>
+    <button class="btn" id="btnToggleAll">⌄ <span class="lbl">افتح الكل</span></button>
+  </div>
+</div>
+<div class="result-note" id="resultNote"></div>
+
+<main>
+  <div class="rules">
+    <h2>قواعد المقابلة التدريبية</h2>
+    <ul>
+      <li><strong>سؤال واحد بس</strong> في كل مرة، مفيش إجابات جاهزة قبل المحاولة.</li>
+      <li>بعد كل إجابة: تقييم من 10 + هل مناسبة للانترفيو + الأخطاء + الإجابة المثالية + سؤال Follow-up.</li>
+      <li>مفيش مجاملة — لو الإجابة غلط أو ناقصة هتتقال بوضوح.</li>
+      <li>الصعوبة بترتفع تدريجيًا، وكل 10 أسئلة فيه تقرير أداء شامل.</li>
+    </ul>
+    <div class="levels">
+      <span class="level-chip"><b>L1</b> Basic</span>
+      <span class="level-chip"><b>L2</b> Junior</span>
+      <span class="level-chip"><b>L3</b> Strong Junior</span>
+      <span class="level-chip"><b>L4</b> Junior+</span>
+      <span class="level-chip"><b>L5</b> Advanced</span>
+    </div>
+  </div>
+
+  <div id="topics"></div>
+  <div class="empty" id="empty"><b>مفيش نتائج</b>جرّب كلمة تانية أو امسح البحث.</div>
+</main>
+
+<footer>
+  جاهز؟ رجّع للشات واكتب "ابدأ" عشان يبدأ أول سؤال في المقابلة التدريبية.
+  <br><span class="cta">Mock Interview جاهز يبدأ</span>
+</footer>
+
+</div><!-- /wrap -->
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-bar">
+      <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <button class="icon-btn" id="modalClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-kicker" id="modalKicker"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-explain" id="modalExplain"></p>
+      <div id="exampleWrap">
+        <div class="code-head">
+          <div class="code-label">مثال عملي</div>
+          <button class="copy-btn" id="copyBtn">نسخ</button>
+        </div>
+        <pre class="code" id="modalExample"></pre>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="nav-btn" id="prevBtn">→ السابق</button>
+      <button class="nav-btn" id="nextBtn">التالي ←</button>
+      <button class="done-btn" id="doneBtn">✓ علّمها كمذاكرة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const topics = [
+  { title:"PHP", sub:"الأساسيات اللغوية قبل ما ندخل على Laravel", items:[
+    "Variables & Data Types","Arrays","Functions","Closures","Anonymous Functions","Type Declarations",
+    "Exception Handling","Namespaces","Composer","Autoloading","Sessions & Cookies","GET / POST",
+    "== vs ===","isset() vs empty()","include vs require"
+  ]},
+  { title:"OOP", sub:"لكل نقطة: تعريف، سبب الاستخدام، ومثال عملي", items:[
+    "Class & Object","Encapsulation","Inheritance","Polymorphism","Abstraction","Interface",
+    "Abstract Class","Trait","Constructor","Access Modifiers","Static","Dependency Injection","SOLID Principles"
+  ]},
+  { title:"SQL & Database", sub:"أسئلة عملية مش نظرية بس", items:[
+    "SELECT","WHERE","ORDER BY","GROUP BY","HAVING","JOIN","INNER JOIN","LEFT JOIN","Subqueries",
+    "COUNT / SUM / AVG / MAX / MIN","Primary Key","Foreign Key","Unique","Index","Composite Index",
+    "Normalization","Transactions","ACID","Database Constraints","Database Design","One-to-One",
+    "One-to-Many","Many-to-Many"
+  ]},
+  { title:"Laravel Fundamentals", sub:"بنية الفريمورك من الراوت لحد الـ Facades", items:[
+    "MVC","Routing","Controllers","Models","Migrations","Seeders","Factories","Middleware","Form Requests",
+    "Validation","Blade","Eloquent","Collections","API Resources","Events","Listeners","Jobs","Queues",
+    "Notifications","Mail","Cache","Storage","Configuration",".env","Service Container","Service Providers",
+    "Facades","Contracts"
+  ]},
+  { title:"Eloquent", sub:"سيناريوهات Database حقيقية وكتابة Relationships وQueries", items:[
+    "hasOne","hasMany","belongsTo","belongsToMany","hasManyThrough","Polymorphic Relationships",
+    "Eager Loading","Lazy Loading","N+1 Problem","Query Scopes","Accessors / Mutators","Casting",
+    "Mass Assignment","$fillable","$guarded","find()","first()","get()","firstOrFail()","findOrFail()","whereBelongsTo()"
+  ]},
+  { title:"REST API", sub:"الميثودز وأكواد الحالة الأساسية (200 → 500)", items:[
+    "REST","HTTP Methods","GET","POST","PUT","PATCH","DELETE","Request","Response","JSON","API Resources",
+    "Pagination","Filtering","Searching","Sorting","200","201","204","400","401","403","404","409","422","429","500"
+  ]},
+  { title:"Authentication & Authorization", sub:"الفرق بين Authentication وAuthorization، و401 مقابل 403", items:[
+    "Authentication","Authorization","Laravel Sanctum","API Tokens","Bearer Token","Sessions","JWT بشكل عام",
+    "Middleware","Gates","Policies","Roles & Permissions"
+  ]},
+  { title:"Security", sub:"سيناريوهات أمنية: إزاي هتمنعها؟", items:[
+    "SQL Injection","XSS","CSRF","Mass Assignment","Password Hashing","Authorization","Rate Limiting",
+    "CORS","Input Validation","Sensitive Data Exposure"
+  ]},
+  { title:"Performance", sub:"مشكلة Performance حقيقية، تحليل وحل", items:[
+    "N+1","Eager Loading","Indexes","Query Optimization","Pagination","Caching","Redis","Queues",
+    "Database Transactions","Selecting only required columns"
+  ]},
+  { title:"Git", sub:"أوامر أساسية وحل الـ conflicts", items:[
+    "clone","pull","push","add","commit","branch","merge","rebase","checkout","switch","merge conflicts"
+  ]},
+  { title:"Practical Laravel Tasks", sub:"تاسكات شبه اللي بتتقال فعلًا في الانترفيو", items:[
+    "CRUD كامل","Authentication API","Products API","Orders API","تصميم Database","عمل Relationships",
+    "Validation","Authorization","Pagination","Filtering","Search","Upload Images","Transactions",
+    "Queue لإرسال Email","Cache للبيانات","حل N+1","كتابة SQL Query","كتابة Eloquent Query"
+  ]}
+];
+
+const details = {
+  "PHP": {
+    "Variables & Data Types": { explain:'المتغيرات بتتعرف بعلامة $ وPHP لغة ديناميكية النوع (بتحدد النوع وقت التشغيل). الأنواع الأساسية: string, int, float, bool, array, object, null.',
+      example:'$name = "Ali";        // string\n$age = 25;             // int\n$price = 19.99;        // float\n$isActive = true;      // bool\nvar_dump($age);        // int(25)' },
+    "Arrays": { explain:'المصفوفات بتكون indexed (بترقيم تلقائي) أو associative (بمفاتيح مسماة)، وممكن تكون متعددة الأبعاد.',
+      example:'$fruits = ["apple", "banana"];\n$user = ["name" => "Ali", "age" => 25];\n\nforeach ($user as $key => $value) {\n    echo "$key: $value";\n}' },
+    "Functions": { explain:'تجميع لكود قابل لإعادة الاستخدام، بياخد parameters واختياريًا بيرجع قيمة عن طريق return.',
+      example:'function add(int $a, int $b): int {\n    return $a + $b;\n}\n\necho add(2, 3); // 5' },
+    "Closures": { explain:'دالة anonymous بتقدر توصل لمتغيرات من الـ scope اللي حواليها عن طريق use()، وده بيفرقها عن الدالة العادية.',
+      example:'$tax = 0.14;\n$withTax = function ($price) use ($tax) {\n    return $price + ($price * $tax);\n};\n\necho $withTax(100); // 114' },
+    "Anonymous Functions": { explain:'دالة من غير اسم، بتتعرف في مكانها وبتتستخدم غالبًا كـ callback (زي array_map).',
+      example:'$square = function ($x) {\n    return $x * $x;\n};\n\necho $square(4); // 16' },
+    "Type Declarations": { explain:'تحديد نوع الـ parameters والـ return type بشكل صريح، بيساعد على اكتشاف الأخطاء بدري ويحسن قابلية القراءة.',
+      example:'function divide(float $a, float $b): float {\n    return $a / $b;\n}' },
+    "Exception Handling": { explain:'try/catch/finally للتعامل مع الأخطاء وقت التشغيل من غير ما السكريبت يكسر فجأة.',
+      example:'try {\n    if ($age < 0) {\n        throw new InvalidArgumentException("Age cant be negative");\n    }\n} catch (InvalidArgumentException $e) {\n    echo $e->getMessage();\n} finally {\n    echo "Done";\n}' },
+    "Namespaces": { explain:'تنظيم الكلاسات ومنع تعارض الأسماء بين مكتبات مختلفة، زي مجلدات منطقية للكود.',
+      example:'namespace App\\Services;\n\nclass PaymentService {}\n\n// usage:\nuse App\\Services\\PaymentService;' },
+    "Composer": { explain:'مدير الحزم (Package Manager) بتاع PHP، بيدير الـ dependencies وملف composer.json وبيولد الـ autoloader.',
+      example:'composer require guzzlehttp/guzzle\ncomposer install\n\n// composer.json\n{\n  "require": { "guzzlehttp/guzzle": "^7.0" }\n}' },
+    "Autoloading": { explain:'تحميل الكلاسات تلقائيًا وقت الاستخدام من غير require يدوي. المعيار المستخدم مع Composer هو PSR-4.',
+      example:'// composer.json\n"autoload": {\n  "psr-4": { "App\\\\": "app/" }\n}\n\n// composer dump-autoload' },
+    "Sessions & Cookies": { explain:'الـ Session بتتخزن على السيرفر وبتتربط بالمستخدم عن طريق session id، والـ Cookie بتتخزن على المتصفح نفسه.',
+      example:'session_start();\n$_SESSION["user_id"] = 5;\n\nsetcookie("remember", "1", time() + 3600);' },
+    "GET / POST": { explain:'GET بيبعت الداتا في الـ URL (query string) ومناسب للقراءة، POST بيبعتها في الـ body ومناسب لإرسال بيانات حساسة أو كبيرة.',
+      example:'// GET: /search?q=laravel\n$q = $_GET["q"];\n\n// POST\n$name = $_POST["name"];' },
+    "== vs ===": { explain:'== بتقارن القيمة بس وبتعمل type coercion لو الأنواع مختلفة، === بتقارن القيمة والنوع مع بعض من غير تحويل.',
+      example:'var_dump("1" == 1);   // true  (coercion)\nvar_dump("1" === 1);  // false (نوع مختلف)\nvar_dump(0 == "abc"); // false في PHP 8' },
+    "isset() vs empty()": { explain:'isset() بتتأكد إن المتغير معرف وقيمته مش null. empty() بتتأكد إن القيمة فاضية أو falsy زي 0 أو "" أو null أو false.',
+      example:'$x = "";\nvar_dump(isset($x)); // true\nvar_dump(empty($x)); // true' },
+    "include vs require": { explain:'لو الملف مش موجود، include بيدي warning ويكمل تنفيذ الكود، أما require بيدي fatal error ويوقف السكريبت فورًا.',
+      example:'include "helpers.php"; // warning لو مفقود\nrequire "config.php";   // fatal error لو مفقود' }
+  },
+  "OOP": {
+    "Class & Object": { explain:'الـ Class هو الـ blueprint اللي بيوصف الخصائص والسلوك، والـ Object هو نسخة فعلية (instance) منه.',
+      example:'class Product {\n    public string $name;\n}\n\n$product = new Product();\n$product->name = "Laptop";' },
+    "Encapsulation": { explain:'إخفاء التفاصيل الداخلية للكلاس وتوفير واجهة محددة (زي getters/setters) للتعامل مع بياناته.',
+      example:'class Account {\n    private float $balance = 0;\n\n    public function deposit(float $amount): void {\n        $this->balance += $amount;\n    }\n\n    public function getBalance(): float {\n        return $this->balance;\n    }\n}' },
+    "Inheritance": { explain:'كلاس بيورث خصائص وميثودز من كلاس تاني عن طريق extends، عشان تعيد استخدام الكود المشترك.',
+      example:'class Animal {\n    public function eat() { echo "Eating"; }\n}\n\nclass Dog extends Animal {\n    public function bark() { echo "Woof"; }\n}' },
+    "Polymorphism": { explain:'نفس الميثود بتتصرف بشكل مختلف حسب الكلاس اللي بينفذها، غالبًا عن طريق interface أو inheritance.',
+      example:'interface Shape { public function area(): float; }\n\nclass Circle implements Shape {\n    public function area(): float { return 3.14 * 2 * 2; }\n}\n\nclass Square implements Shape {\n    public function area(): float { return 4 * 4; }\n}' },
+    "Abstraction": { explain:'إخفاء تفاصيل التنفيذ المعقدة وإظهار بس اللي المستخدم محتاجه، عن طريق abstract class أو interface.',
+      example:'abstract class Payment {\n    abstract public function pay(float $amount): void;\n}' },
+    "Interface": { explain:'عقد بيحدد الميثودز اللي لازم الكلاس ينفذها من غير ما يحدد إزاي، وكلاس واحد ممكن ينفذ أكتر من interface.',
+      example:'interface Payable {\n    public function pay(float $amount): void;\n}\n\nclass Paypal implements Payable {\n    public function pay(float $amount): void {\n        echo "Paid $amount via Paypal";\n    }\n}' },
+    "Abstract Class": { explain:'كلاس مينفعش يتعمله instantiate مباشرة، ممكن يحتوي على methods عادية وabstract methods لازم الكلاس الوارث ينفذها.',
+      example:'abstract class Vehicle {\n    abstract public function drive(): void;\n\n    public function stop(): void { echo "Stopped"; }\n}' },
+    "Trait": { explain:'طريقة لمشاركة كود بين كلاسات مختلفة من غير علاقة inheritance، لأن PHP مش بتدعم multiple inheritance.',
+      example:'trait Loggable {\n    public function log($msg) { echo "[LOG] $msg"; }\n}\n\nclass Order {\n    use Loggable;\n}' },
+    "Constructor": { explain:'ميثود بتتنفذ تلقائيًا وقت إنشاء object جديد، بتتستخدم غالبًا لتهيئة الخصائص الأساسية.',
+      example:'class User {\n    public function __construct(\n        public string $name,\n        public string $email\n    ) {}\n}\n\n$user = new User("Ali", "ali@test.com");' },
+    "Access Modifiers": { explain:'public متاح من أي مكان، protected متاح جوه الكلاس والكلاسات الوارثة بس، private متاح جوه الكلاس نفسه بس.',
+      example:'class Wallet {\n    private float $balance = 0;\n    protected string $currency = "USD";\n    public string $owner;\n}' },
+    "Static": { explain:'خصائص أو ميثودز بتخص الكلاس نفسه مش أي instance بعينه، وبتتنادى عن طريق ClassName::method().',
+      example:'class Counter {\n    public static int $count = 0;\n\n    public static function increment() {\n        self::$count++;\n    }\n}\n\nCounter::increment();' },
+    "Dependency Injection": { explain:'بدل ما الكلاس يعمل new للـ dependency بتاعته جوه نفسه، بتتحقن من برا (constructor غالبًا) عشان يقل الـ coupling ويسهل الاختبار.',
+      example:'class OrderService {\n    public function __construct(\n        private PaymentGateway $gateway\n    ) {}\n}\n\n// Laravel service container بيحل الـ dependency تلقائيًا' },
+    "SOLID Principles": { explain:'خمس مبادئ لتصميم كود قابل للصيانة: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.',
+      example:'// Single Responsibility\nclass InvoicePDF {\n    public function generate(Invoice $invoice) {}\n}\n\nclass InvoiceMailer {\n    public function send(Invoice $invoice) {}\n}' }
+  },
+  "SQL & Database": {
+    "SELECT": { explain:'لاختيار أعمدة معينة (أو كل الأعمدة بـ *) من جدول.', example:'SELECT name, email FROM users;' },
+    "WHERE": { explain:'فلترة الصفوف بناء على شرط معين قبل ما ترجع النتيجة.', example:"SELECT * FROM orders WHERE status = 'pending';" },
+    "ORDER BY": { explain:'ترتيب النتائج تصاعديًا (ASC) أو تنازليًا (DESC) حسب عمود معين.', example:'SELECT * FROM products ORDER BY price DESC;' },
+    "GROUP BY": { explain:'تجميع الصفوف اللي ليها نفس القيمة في عمود معين، غالبًا مع دالة تجميعية زي COUNT.', example:'SELECT category_id, COUNT(*)\nFROM products\nGROUP BY category_id;' },
+    "HAVING": { explain:'فلترة بعد الـ GROUP BY، لأن WHERE مش بتقدر تفلتر على نتيجة aggregate function.', example:'SELECT category_id, COUNT(*) AS total\nFROM products\nGROUP BY category_id\nHAVING total > 5;' },
+    "JOIN": { explain:'دمج بيانات من جدولين أو أكتر بناء على علاقة بينهم (عمود مشترك).', example:'SELECT orders.id, users.name\nFROM orders\nJOIN users ON orders.user_id = users.id;' },
+    "INNER JOIN": { explain:'بيرجع بس الصفوف اللي ليها تطابق في الجدولين، أي صف مالوش تطابق بيتشال.', example:'SELECT *\nFROM orders\nINNER JOIN users ON orders.user_id = users.id;' },
+    "LEFT JOIN": { explain:'بيرجع كل صفوف الجدول الشمال، حتى لو مفيش تطابق في اليمين (بتبقى NULL في الأعمدة دي).', example:'SELECT users.name, orders.id\nFROM users\nLEFT JOIN orders ON users.id = orders.user_id;' },
+    "Subqueries": { explain:'كويري جوه كويري تانية، بتتستخدم غالبًا لما محتاج نتيجة وسيطة قبل الفلترة النهائية.', example:'SELECT *\nFROM products\nWHERE price > (SELECT AVG(price) FROM products);' },
+    "COUNT / SUM / AVG / MAX / MIN": { explain:'دوال تجميعية (aggregate) بتشتغل على مجموعة صفوف وترجع قيمة واحدة.', example:'SELECT COUNT(*), SUM(total), AVG(total)\nFROM orders;' },
+    "Primary Key": { explain:'عمود (أو مجموعة أعمدة) بيحدد كل صف بشكل فريد في الجدول، ومينفعش يتكرر أو يكون NULL.', example:'CREATE TABLE users (\n    id INT PRIMARY KEY AUTO_INCREMENT\n);' },
+    "Foreign Key": { explain:'عمود بيربط جدول بجدول تاني عن طريق الـ primary key بتاعه، وبيحافظ على سلامة العلاقة (referential integrity).', example:'ALTER TABLE orders\nADD FOREIGN KEY (user_id) REFERENCES users(id);' },
+    "Unique": { explain:'قيد بيمنع تكرار القيمة في العمود ده عبر كل صفوف الجدول.', example:'ALTER TABLE users\nADD CONSTRAINT unique_email UNIQUE (email);' },
+    "Index": { explain:'بنية بتسرع عمليات البحث والفلترة، على حساب مساحة إضافية وتأثير بسيط على أداء الكتابة.', example:'CREATE INDEX idx_users_email ON users(email);' },
+    "Composite Index": { explain:'index على أكتر من عمود مع بعض، مفيد لما بتفلتر أو ترتب بالعمودين مع بعض بشكل متكرر.', example:'CREATE INDEX idx_orders_user_status\nON orders(user_id, status);' },
+    "Normalization": { explain:'تقسيم البيانات لجداول مترابطة لتقليل التكرار (redundancy) والتناقض، على مراحل زي 1NF وَ 2NF وَ 3NF.', example:'-- بدل تكرار العنوان في كل صف order\n-- بنفصله في جدول addresses مرتبط بـ users' },
+    "Transactions": { explain:'مجموعة عمليات بتتنفذ كوحدة واحدة، إما تنجح كلها (commit) أو ترجع كلها زي ما كانت (rollback).', example:'BEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;' },
+    "ACID": { explain:'Atomicity, Consistency, Isolation, Durability — أربع خصائص بتضمن إن الـ transactions موثوقة حتى لو حصل عطل.', example:'-- Atomicity: كل العمليات أو ولا واحدة\n-- Consistency: الداتا تفضل صحيحة حسب القواعد\n-- Isolation: الـ transactions مش بتأثر على بعض\n-- Durability: بعد commit الداتا محفوظة فعليًا' },
+    "Database Constraints": { explain:'قيود على الأعمدة زي NOT NULL وUNIQUE وCHECK وFOREIGN KEY بتحافظ على سلامة البيانات من مستوى الداتابيز نفسه.', example:'CREATE TABLE products (\n    price DECIMAL(8,2) CHECK (price >= 0)\n);' },
+    "Database Design": { explain:'تصميم الجداول والعلاقات والقيود بناء على متطلبات النظام قبل ما تبدأ تكتب أي كود، غالبًا عن طريق ERD.', example:'-- users, orders, order_items, products\n-- كل جدول بمسؤولية واحدة، وعلاقات واضحة بينهم' },
+    "One-to-One": { explain:'صف في جدول بيرتبط بصف واحد بس في جدول تاني.', example:'-- users (1) --- (1) user_profiles\nclass User {\n    public function profile() {\n        return $this->hasOne(Profile::class);\n    }\n}' },
+    "One-to-Many": { explain:'صف في جدول بيرتبط بأكتر من صف في جدول تاني.', example:'-- users (1) --- (N) orders\nclass User {\n    public function orders() {\n        return $this->hasMany(Order::class);\n    }\n}' },
+    "Many-to-Many": { explain:'صفوف في جدولين بيترابطوا مع بعض عن طريق جدول وسيط (pivot table).', example:'-- products (N) --- (N) categories\n-- via category_product pivot table\nclass Product {\n    public function categories() {\n        return $this->belongsToMany(Category::class);\n    }\n}' }
+  },
+  "Laravel Fundamentals": {
+    "MVC": { explain:'تقسيم التطبيق لثلاث طبقات: Model (البيانات ومنطقها)، View (العرض)، Controller (استقبال الـ request وتنسيق العملية).', example:'// Model: Product\n// View: products/index.blade.php\n// Controller: ProductController' },
+    "Routing": { explain:'تحديد الـ URL وربطه بـ Controller أو Closure معين.', example:"Route::get('/products', [ProductController::class, 'index']);" },
+    "Controllers": { explain:'كلاسات بتستقبل الـ Request وتنسق المنطق (validation, calling model, ...) وترجع Response.', example:"class ProductController extends Controller {\n    public function index() {\n        return Product::all();\n    }\n}" },
+    "Models": { explain:'كلاس بيمثل جدول في الداتابيز عن طريق Eloquent ORM، وبيوفر واجهة سهلة للتعامل مع الصفوف.', example:'class Product extends Model {}' },
+    "Migrations": { explain:'نسخة برمجية من هيكل الداتابيز، بتخليك تنشئ وتعدل الجداول عن طريق كود PHP بدل SQL يدوي.', example:"Schema::create('products', function (Blueprint $table) {\n    $table->id();\n    $table->string('name');\n    $table->timestamps();\n});" },
+    "Seeders": { explain:'تعبئة الداتابيز ببيانات ابتدائية أو تجريبية عن طريق كود.', example:'Product::factory()->count(10)->create();' },
+    "Factories": { explain:'تعريف قواعد لتوليد بيانات وهمية للموديل، بتتستخدم مع Seeders وTesting.', example:"class ProductFactory extends Factory {\n    public function definition(): array {\n        return ['name' => fake()->word()];\n    }\n}" },
+    "Middleware": { explain:'طبقة بتشتغل قبل أو بعد الـ Request عشان تعمل فلترة زي auth أو logging أو throttling.', example:"Route::get('/dashboard', Dashboard::class)\n    ->middleware('auth');" },
+    "Form Requests": { explain:'كلاس مخصص للـ Validation بيفصل منطق التحقق عن الـ Controller ويخليه أنضف.', example:"class StoreProductRequest extends FormRequest {\n    public function rules(): array {\n        return ['name' => 'required|string|max:255'];\n    }\n}" },
+    "Validation": { explain:'التأكد إن الداتا الجاية من المستخدم مطابقة لقواعد معينة قبل ما تتحفظ أو تتعالج.', example:"$request->validate([\n    'email' => 'required|email',\n]);" },
+    "Blade": { explain:'محرك القوالب بتاع Laravel، بيدعم loops وconditions جوه HTML وبيعمل escape تلقائي للمتغيرات.', example:"@foreach($products as $product)\n    <p>{{ $product->name }}</p>\n@endforeach" },
+    "Eloquent": { explain:'ORM بتاع Laravel، بيمثل كل جدول بكلاس Model وبيسهل التعامل مع الداتابيز عن طريق كود PHP بدل SQL.', example:"Product::where('price', '>', 100)->get();" },
+    "Collections": { explain:'كلاس بيلف الـ arrays ويضيفلها ميثودز قوية زي map وfilter وreduce.', example:"collect([1, 2, 3])->map(fn ($n) => $n * 2);\n// [2, 4, 6]" },
+    "API Resources": { explain:'كلاس بيتحكم في شكل الـ JSON اللي بيترجع من الـ API بدل ما تسيب الموديل يترجع زي ما هو.', example:"class ProductResource extends JsonResource {\n    public function toArray($request): array {\n        return ['id' => $this->id, 'name' => $this->name];\n    }\n}" },
+    "Events": { explain:'طريقة لإعلام أجزاء تانية من النظام إن حاجة معينة حصلت، من غير ما تربطها مباشرة بالكود.', example:'event(new OrderShipped($order));' },
+    "Listeners": { explain:'الكود اللي بيتنفذ لما الـ Event يتطلق، وممكن يكون sync أو async عن طريق queue.', example:"class SendShipmentNotification {\n    public function handle(OrderShipped $event) {\n        // ...\n    }\n}" },
+    "Jobs": { explain:'وحدة عمل ممكن تتنفذ في الخلفية (Async) عن طريق الـ Queue بدل ما تبطئ الـ Request.', example:"class ProcessPodcast implements ShouldQueue {\n    public function handle() {\n        // ...\n    }\n}" },
+    "Queues": { explain:'نظام لتأجيل تنفيذ الـ Jobs التقيلة (زي إرسال إيميلات) عشان الـ Response يفضل سريع للمستخدم.', example:'ProcessPodcast::dispatch($podcast);' },
+    "Notifications": { explain:'طريقة موحدة لإرسال إشعارات للمستخدم عبر قنوات مختلفة (mail, sms, database, ...) بنفس الكلاس.', example:'$user->notify(new InvoicePaid($invoice));' },
+    "Mail": { explain:'نظام إرسال الإيميلات في Laravel عن طريق Mailable classes وقوالب Blade.', example:'Mail::to($user)->send(new WelcomeEmail($user));' },
+    "Cache": { explain:'تخزين نتائج مكلفة مؤقتًا (في الذاكرة أو Redis) عشان نقلل الحمل على الداتابيز.', example:"Cache::remember('products', 3600, function () {\n    return Product::all();\n});" },
+    "Storage": { explain:'نظام موحد للتعامل مع رفع وتخزين الملفات عبر disks مختلفة (local, public, s3, ...).', example:"Storage::disk('public')->put('avatars/1.png', $file);" },
+    "Configuration": { explain:'ملفات الإعدادات الموجودة في مجلد config/ اللي بتتحكم في سلوك التطبيق (database, mail, cache, ...).', example:"config('app.timezone');" },
+    ".env": { explain:'ملف فيه المتغيرات البيئية زي بيانات الداتابيز وAPI keys، وبيتقرا عن طريق config()، ومينفعش يتعمله commit للـ git.', example:'DB_CONNECTION=mysql\nDB_DATABASE=laravel\nDB_PASSWORD=secret' },
+    "Service Container": { explain:'أداة Laravel لإدارة الـ dependencies وحل الكلاسات تلقائيًا (Dependency Injection) وقت التشغيل.', example:'app()->bind(PaymentGateway::class, StripeGateway::class);' },
+    "Service Providers": { explain:'المكان اللي بتسجل فيه الـ bindings والـ services وقت بدء تشغيل التطبيق.', example:"class AppServiceProvider extends ServiceProvider {\n    public function register(): void {\n        // bindings هنا\n    }\n}" },
+    "Facades": { explain:'واجهة static-like للوصول لكلاسات مسجلة جوه الـ Service Container من غير ما تعمل resolve يدوي.', example:"Cache::get('key');\n// الـ Facade بتنادي على الـ instance الحقيقي جوه الـ container" },
+    "Contracts": { explain:'interfaces بتحدد الوظائف الأساسية لخدمات Laravel الجوهرية (زي Queue وMailer)، بتديك مرونة تستبدل الـ implementation.', example:'// Illuminate\\Contracts\\Queue\\Queue\n// أي implementation تانية تقدر تلتزم بنفس العقد' }
+  },
+  "Eloquent": {
+    "hasOne": { explain:'علاقة واحد لواحد — كل صف في الموديل الحالي مرتبط بصف واحد بس في الموديل التاني.', example:"class User extends Model {\n    public function profile() {\n        return $this->hasOne(Profile::class);\n    }\n}" },
+    "hasMany": { explain:'علاقة واحد لكتير — كل صف في الموديل الحالي ممكن يكون ليه أكتر من صف مرتبط في الموديل التاني.', example:"class User extends Model {\n    public function orders() {\n        return $this->hasMany(Order::class);\n    }\n}" },
+    "belongsTo": { explain:'العكس بتاع hasMany/hasOne — الموديل ده بيحمل الـ foreign key وبيخص موديل تاني.', example:"class Order extends Model {\n    public function user() {\n        return $this->belongsTo(User::class);\n    }\n}" },
+    "belongsToMany": { explain:'علاقة كتير لكتير عن طريق pivot table وسيط بيربط بين الجدولين.', example:"class Product extends Model {\n    public function categories() {\n        return $this->belongsToMany(Category::class);\n    }\n}" },
+    "hasManyThrough": { explain:'علاقة بتوصل لموديل بعيد عن طريق موديل وسيط في النص.', example:"class Country extends Model {\n    public function posts() {\n        return $this->hasManyThrough(Post::class, User::class);\n    }\n}" },
+    "Polymorphic Relationships": { explain:'موديل واحد (زي Comment) ممكن يرتبط بأكتر من نوع موديل (Post أو Video) عن طريق عمودين: type وid.', example:"class Comment extends Model {\n    public function commentable() {\n        return $this->morphTo();\n    }\n}" },
+    "Eager Loading": { explain:'تحميل العلاقات مقدمًا في كويري إضافية واحدة بدل كويري لكل صف، وده الحل الأساسي لمشكلة N+1.', example:"Product::with('category')->get();" },
+    "Lazy Loading": { explain:'تحميل العلاقة وقت ما تتنادى فعليًا، وده بيعمل كويري منفصلة لكل صف لو استخدمته جوه loop.', example:"$product->category; // كويري منفصلة كل مرة" },
+    "N+1 Problem": { explain:'مشكلة أداء بتحصل لما بتعمل كويري إضافية لكل صف في النتيجة بدل كويري واحدة للعلاقة كلها.', example:"foreach (Product::all() as $p) {\n    echo $p->category->name; // كويري لكل منتج!\n}\n// الحل: Product::with('category')->get();" },
+    "Query Scopes": { explain:'ميثودز قابلة لإعادة الاستخدام لفلترة كويريز الموديل، بتتنادى زي ميثود عادية من غير scope البادئة.', example:"public function scopeActive($query) {\n    return $query->where('status', 'active');\n}\n\nProduct::active()->get();" },
+    "Accessors / Mutators": { explain:'الـ Accessor بيعدل شكل القيمة وقت القراءة، والـ Mutator بيعدلها وقت الكتابة، من غير ما تلمس القيمة الأصلية في الداتابيز.', example:"protected function name(): Attribute {\n    return Attribute::make(\n        get: fn ($value) => ucfirst($value),\n    );\n}" },
+    "Casting": { explain:'تحويل نوع العمود تلقائيًا (array, boolean, date, ...) وقت القراءة والكتابة من غير كود إضافي.', example:"protected $casts = [\n    'is_active' => 'boolean',\n    'meta' => 'array',\n];" },
+    "Mass Assignment": { explain:'تعبئة أكتر من عمود مرة واحدة عن طريق array (زي create أو update)، وده محتاج حماية عن طريق $fillable أو $guarded.', example:'Product::create($request->validated());' },
+    "$fillable": { explain:'قايمة الأعمدة المسموح تتعبى عن طريق Mass Assignment، أي عمود مش موجود فيها هيتجاهل.', example:"protected $fillable = ['name', 'price'];" },
+    "$guarded": { explain:'عكس $fillable، قايمة الأعمدة الممنوع تتعبى عن طريق Mass Assignment (أو [] يعني كل الأعمدة مسموحة).', example:"protected $guarded = ['id', 'is_admin'];" },
+    "find()": { explain:'بيدور بصف عن طريق الـ primary key، وبيرجع null لو مش موجود.', example:'Product::find(1);' },
+    "first()": { explain:'بيرجع أول صف مطابق للكويري، أو null لو مفيش نتيجة.', example:"Product::where('active', true)->first();" },
+    "get()": { explain:'بيرجع كل الصفوف المطابقة للكويري كـ Collection.', example:"Product::where('price', '>', 100)->get();" },
+    "firstOrFail()": { explain:'زي first() بالظبط، لكن بيرمي ModelNotFoundException (404) لو مفيش نتيجة بدل ما يرجع null.', example:"Product::where('sku', $sku)->firstOrFail();" },
+    "findOrFail()": { explain:'زي find() بالظبط، لكن بيرمي ModelNotFoundException (404) لو الصف مش موجود.', example:'Product::findOrFail($id);' },
+    "whereBelongsTo()": { explain:'طريقة مختصرة وواضحة للفلترة حسب علاقة belongsTo من غير كتابة where يدوي على الـ foreign key.', example:'Order::whereBelongsTo($user)->get();\n// بدل: Order::where(\'user_id\', $user->id)->get();' }
+  },
+  "REST API": {
+    "REST": { explain:'أسلوب معماري لتصميم APIs حول موارد (Resources) بيتم التعامل معاها عن طريق HTTP methods قياسية.', example:'/products      -> مورد المنتجات\n/products/1    -> منتج واحد بعينه' },
+    "HTTP Methods": { explain:'أفعال HTTP بتحدد نوع العملية اللي هتتنفذ على المورد (قراءة، إنشاء، تعديل، حذف).', example:'GET, POST, PUT, PATCH, DELETE' },
+    "GET": { explain:'قراءة بيانات من غير أي تعديل على المورد.', example:'GET /products' },
+    "POST": { explain:'إنشاء مورد جديد.', example:'POST /products\n{ "name": "Laptop" }' },
+    "PUT": { explain:'تحديث كامل للمورد، لازم تبعت كل الحقول حتى اللي مش هتتغير.', example:'PUT /products/1\n{ "name": "Laptop", "price": 999 }' },
+    "PATCH": { explain:'تحديث جزئي للمورد، بتبعت بس الحقول اللي عايز تعدلها.', example:'PATCH /products/1\n{ "price": 899 }' },
+    "DELETE": { explain:'حذف مورد معين.', example:'DELETE /products/1' },
+    "Request": { explain:'الكائن اللي بيمثل الطلب الجاي من العميل، وبيحمل الـ headers والـ body والـ query parameters.', example:"$request->input('name');\n$request->query('page');" },
+    "Response": { explain:'الكائن اللي بيترجع للعميل، وبيحدد الـ data والـ status code والـ headers.', example:"return response()->json(['message' => 'Created'], 201);" },
+    "JSON": { explain:'صيغة تبادل البيانات القياسية بين الـ API والعميل، خفيفة وسهلة القراءة.', example:'{ "id": 1, "name": "Laptop" }' },
+    "API Resources": { explain:'تحويل الموديل لشكل JSON منظم قبل الإرسال، بدل ما تسيب Eloquent يترجم الموديل زي ما هو.', example:'return new ProductResource($product);' },
+    "Pagination": { explain:'تقسيم النتائج الكتيرة لصفحات بدل ما ترجعها كلها في Response واحد.', example:'Product::paginate(15);' },
+    "Filtering": { explain:'فلترة النتائج حسب query parameters جاية من العميل.', example:"Product::when($request->category, function ($q, $c) {\n    return $q->where('category_id', $c);\n})->get();" },
+    "Searching": { explain:'البحث بكلمة مفتاحية في عمود أو أكتر عن طريق LIKE أو full-text search.', example:"Product::where('name', 'like', \"%{$term}%\")->get();" },
+    "Sorting": { explain:'ترتيب النتائج حسب عمود واتجاه معين، غالبًا مبعوتين في الـ query string.', example:"Product::orderBy($request->sort_by, $request->direction)->get();" },
+    "200": { explain:'OK — الطلب نجح وفيه بيانات ترجع، بتتستخدم غالبًا مع GET.', example:'GET /products -> 200 OK' },
+    "201": { explain:'Created — مورد جديد اتعمل بنجاح، بتترجع غالبًا مع POST.', example:'POST /products -> 201 Created' },
+    "204": { explain:'No Content — الطلب نجح لكن مفيش بيانات ترجع، بتتستخدم غالبًا مع DELETE.', example:'DELETE /products/1 -> 204 No Content' },
+    "400": { explain:'Bad Request — الطلب فيه مشكلة في الصياغة نفسها (مش validation)، زي JSON غير صحيح.', example:'Malformed JSON body -> 400 Bad Request' },
+    "401": { explain:'Unauthorized — المستخدم مش مسجل دخول أصلًا، يعني Authentication فشلت.', example:'Missing/invalid token -> 401 Unauthorized' },
+    "403": { explain:'Forbidden — المستخدم مسجل دخول لكن مالوش صلاحية للعملية دي، يعني Authorization فشلت.', example:'User tries to delete others post -> 403 Forbidden' },
+    "404": { explain:'Not Found — المورد المطلوب مش موجود أصلًا.', example:'GET /products/9999 -> 404 Not Found' },
+    "409": { explain:'Conflict — تعارض في حالة المورد، زي محاولة إنشاء مورد موجود بالفعل.', example:'Register with existing email -> 409 Conflict' },
+    "422": { explain:'Unprocessable Entity — فشل الـ Validation، الطلب مفهوم بس البيانات مش صحيحة.', example:'Missing required field -> 422 Unprocessable Entity' },
+    "429": { explain:'Too Many Requests — المستخدم تجاوز حد الـ Rate Limiting المسموح.', example:'Too many login attempts -> 429 Too Many Requests' },
+    "500": { explain:'Internal Server Error — خطأ غير متوقع في السيرفر، مش مسؤولية العميل.', example:'Unhandled exception -> 500 Internal Server Error' }
+  },
+  "Authentication & Authorization": {
+    "Authentication": { explain:'التأكد من هوية المستخدم — هو مين فعليًا؟ (تسجيل الدخول).', example:'Auth::attempt(["email" => $email, "password" => $password]);' },
+    "Authorization": { explain:'التأكد إن المستخدم المسجل دخوله مسموحله يعمل العملية دي أو لا.', example:'if ($user->can("update", $post)) { ... }' },
+    "Laravel Sanctum": { explain:'باكدج خفيف من Laravel لعمل authentication للـ SPA وموبايل وAPI tokens بسيطة.', example:'$token = $user->createToken("api-token")->plainTextToken;' },
+    "API Tokens": { explain:'توكن بيتبعت مع كل Request عشان يثبت هوية المستخدم، بديل عن الـ session للـ APIs.', example:'$user->createToken("mobile")->plainTextToken;' },
+    "Bearer Token": { explain:'طريقة إرسال الـ API token في الـ Authorization header.', example:'Authorization: Bearer {token}' },
+    "Sessions": { explain:'تخزين حالة تسجيل الدخول على السيرفر، مناسبة أكتر للتطبيقات الـ web التقليدية مش الـ APIs stateless.', example:'// Laravel بيدير الـ session تلقائي\n// عن طريق web middleware group' },
+    "JWT بشكل عام": { explain:'توكن موقّع بيحتوي على بيانات المستخدم جوه نفسه (self-contained)، مفيد في الأنظمة الموزعة لأنه مش محتاج session storage.', example:'header.payload.signature\n// مثال: eyJhbGciOi...' },
+    "Middleware": { explain:'بيتأكد إن المستخدم authenticated قبل ما يوصل للـ route، ولو لأ بيرجع 401.', example:"Route::middleware('auth:sanctum')->get('/profile', function () {\n    return auth()->user();\n});" },
+    "Gates": { explain:'طريقة بسيطة لتعريف صلاحية عن طريق Closure، مناسبة للصلاحيات اللي مش مرتبطة بموديل معين.', example:'Gate::define("update-post", function ($user, $post) {\n    return $user->id === $post->user_id;\n});' },
+    "Policies": { explain:'كلاس منظم بيجمع كل صلاحيات موديل معين في مكان واحد (view, create, update, delete).', example:"class PostPolicy {\n    public function update(User $user, Post $post): bool {\n        return $user->id === $post->user_id;\n    }\n}" },
+    "Roles & Permissions": { explain:'نظام لتصنيف المستخدمين لـ roles وربط كل role بصلاحيات محددة، غالبًا عن طريق package زي spatie/laravel-permission.', example:'$user->assignRole("admin");\n$user->can("edit articles");' }
+  },
+  "Security": {
+    "SQL Injection": { explain:'حقن كود SQL خبيث عن طريق مدخلات المستخدم. الحل: استخدام Eloquent أو Query Builder بدل الـ raw string concatenation.', example:'// آمن — Laravel بيعمل binding تلقائي\nDB::select("SELECT * FROM users WHERE email = ?", [$email]);' },
+    "XSS": { explain:'حقن كود JavaScript خبيث بيتنفذ عند مستخدمين تانيين. Blade بتعمل escape تلقائي للمتغيرات المطبوعة بـ {{ }}.', example:'{{ $comment }} <!-- escaped تلقائيًا -->\n{!! $comment !!} <!-- خطر: من غير escape -->' },
+    "CSRF": { explain:'خداع مستخدم مسجل دخول يبعت request مش قاصده. Laravel بيحل المشكلة بـ CSRF token في كل form.', example:'<form method="POST">\n    @csrf\n</form>' },
+    "Mass Assignment": { explain:'لو $fillable أو $guarded مش محددين كويس، مهاجم ممكن يبعت حقل زي is_admin ويعدله عن طريق الـ request.', example:"protected $fillable = ['name', 'email']; // is_admin مش موجود = محمي" },
+    "Password Hashing": { explain:'تخزين الباسورد مشفر (bcrypt غالبًا) مش plain text، عشان لو الداتابيز اتسرقت الباسوردات تفضل محمية.', example:'Hash::make($password);\nHash::check($password, $hashedPassword);' },
+    "Authorization": { explain:'التأكد من الصلاحيات على مستوى كل عملية بمفردها، مش بس إن المستخدم مسجل دخول.', example:'$this->authorize("update", $post);' },
+    "Rate Limiting": { explain:'تحديد عدد الـ requests المسموحة من نفس المستخدم/IP في فترة زمنية عشان تمنع abuse وbrute force.', example:"Route::middleware('throttle:60,1')->group(function () {\n    // 60 request في الدقيقة\n});" },
+    "CORS": { explain:'التحكم في مين مسموحله يعمل request للـ API من دومين مختلف عن طريق الـ headers المناسبة.', example:'// config/cors.php\n"allowed_origins" => ["https://myapp.com"]' },
+    "Input Validation": { explain:'التأكد من صحة وشكل الداتا الجاية من المستخدم قبل ما تتعالج أو تتحفظ في الداتابيز.', example:"$request->validate(['email' => 'required|email']);" },
+    "Sensitive Data Exposure": { explain:'تسريب بيانات حساسة زي passwords أو tokens في الـ response أو الـ logs عن طريق الخطأ.', example:"protected $hidden = ['password', 'remember_token'];" }
+  },
+  "Performance": {
+    "N+1": { explain:'مشكلة أداء بتحصل لما بتعمل كويري منفصلة لكل صف في النتيجة بدل كويري واحدة للعلاقة كلها.', example:"// N+1: كويري لكل منتج\nforeach (Product::all() as $p) { $p->category->name; }" },
+    "Eager Loading": { explain:'الحل الأساسي لمشكلة N+1 — تحميل العلاقة مقدمًا بكويري إضافية واحدة بس.', example:"Product::with('category')->get();" },
+    "Indexes": { explain:'تسريع البحث والفلترة عن طريق index على الأعمدة اللي بتتفلتر أو ترتب بيها كتير.', example:'CREATE INDEX idx_products_price ON products(price);' },
+    "Query Optimization": { explain:'تقليل عدد الكويريز وتجنب جلب بيانات مش محتاجها.', example:"// بدل عدة كويريز منفصلة\nProduct::with(['category', 'reviews'])->get();" },
+    "Pagination": { explain:'تقليل حجم البيانات المرجعة في كل Request عن طريق تقسيمها لصفحات.', example:'Product::paginate(20);' },
+    "Caching": { explain:'تخزين نتيجة كويري أو عملية مكلفة عشان تتقرأ من الذاكرة بدل ما تتحسب من جديد كل مرة.', example:"Cache::remember('top_products', 3600, fn () => Product::topSelling()->get());" },
+    "Redis": { explain:'نظام تخزين in-memory سريع، بيتستخدم غالبًا كـ driver للـ cache والـ queues والـ sessions في Laravel.', example:'// config/cache.php\n"default" => env("CACHE_DRIVER", "redis")' },
+    "Queues": { explain:'تأجيل العمليات التقيلة (زي إرسال إيميلات أو معالجة صور) للخلفية عشان الـ response يفضل سريع للمستخدم.', example:'SendInvoiceEmail::dispatch($invoice);' },
+    "Database Transactions": { explain:'تحسين الاتساق والأداء لما تعمل أكتر من عملية كتابة مرتبطة، عن طريق تنفيذهم كوحدة واحدة.', example:'DB::transaction(function () {\n    // عمليات مترابطة\n});' },
+    "Selecting only required columns": { explain:'استخدام select() لجلب الأعمدة المطلوبة بس بدل كل أعمدة الجدول، وده بيقلل حجم البيانات المنقولة.', example:"Product::select('id', 'name')->get();" }
+  },
+  "Git": {
+    "clone": { explain:'نسخ repository كامل من مصدر بعيد (زي GitHub) لجهازك.', example:'git clone https://github.com/user/repo.git' },
+    "pull": { explain:'جلب آخر التعديلات من الريموت ودمجها مع الفرع الحالي عندك.', example:'git pull origin main' },
+    "push": { explain:'رفع الـ commits المحلية عندك للريموت.', example:'git push origin main' },
+    "add": { explain:'إضافة التعديلات للـ staging area تمهيدًا للـ commit.', example:'git add .\ngit add file.php' },
+    "commit": { explain:'تسجيل نسخة من التعديلات الموجودة في الـ staging area مع رسالة توضيحية.', example:'git commit -m "Add product validation"' },
+    "branch": { explain:'إنشاء أو عرض الفروع، بتخليك تشتغل على ميزة من غير ما تأثر على main.', example:'git branch feature/login\ngit branch -a' },
+    "merge": { explain:'دمج فرع في فرع تاني، عادة feature branch في main.', example:'git checkout main\ngit merge feature/login' },
+    "rebase": { explain:'إعادة كتابة تاريخ الـ commits بحيث يبان الفرع كأنه اتعمل بعد آخر تعديل على main، بيدي تاريخ أنضف.', example:'git checkout feature/login\ngit rebase main' },
+    "checkout": { explain:'التنقل بين الفروع أو استرجاع نسخة من ملف معين.', example:'git checkout feature/login\ngit checkout -- file.php' },
+    "switch": { explain:'الطريقة الأحدث والأوضح للتنقل بين الفروع، بديل جزء من git checkout.', example:'git switch feature/login\ngit switch -c new-feature' },
+    "merge conflicts": { explain:'بتحصل لما نفس السطر اتعدل في فرعين مختلفين، وGit مش عارف يقرر أنهي نسخة يختار، فبتحتاج تحل التعارض يدويًا.', example:'<<<<<<< HEAD\ncode from main\n=======\ncode from feature\n>>>>>>> feature/login\n\n// بعد التعديل:\ngit add file.php\ngit commit' }
+  },
+  "Practical Laravel Tasks": {
+    "CRUD كامل": { explain:'عمل Create/Read/Update/Delete كامل لموديل معين، شامل route وcontroller وvalidation وresource.', example:'Route::apiResource("products", ProductController::class);' },
+    "Authentication API": { explain:'تسجيل مستخدم جديد، تسجيل دخول، تسجيل خروج، باستخدام Sanctum وtokens.', example:'$token = $user->createToken("api")->plainTextToken;\nreturn response()->json(["token" => $token]);' },
+    "Products API": { explain:'endpoints لعرض/إضافة/تعديل/حذف المنتجات مع validation وpagination.', example:'Product::query()->paginate(15);' },
+    "Orders API": { explain:'إنشاء أوردر مرتبط بمستخدم ومنتجات معينة، غالبًا محتاج transaction عشان يحدث الكمية والمخزون مع بعض.', example:'DB::transaction(function () use ($data) {\n    $order = Order::create($data);\n    // تحديث المخزون\n});' },
+    "تصميم Database": { explain:'رسم الجداول والعلاقات المناسبة (ERD) قبل الكتابة، وتحديد أنواع العلاقات (1-1, 1-N, N-N).', example:'users, products, orders, order_items\n// order_items هو الـ pivot بين orders وproducts' },
+    "عمل Relationships": { explain:'تعريف hasMany/belongsTo/belongsToMany المناسبة على الموديلات حسب تصميم الداتابيز.', example:"class Order extends Model {\n    public function items() {\n        return $this->hasMany(OrderItem::class);\n    }\n}" },
+    "Validation": { explain:'كتابة قواعد validation مناسبة للبيانات الداخلة، غالبًا عن طريق Form Request.', example:"'price' => 'required|numeric|min:0'" },
+    "Authorization": { explain:'التأكد إن المستخدم بس صاحب المورد (أو صاحب الصلاحية) يقدر يعدله، غالبًا عن طريق Policy.', example:'$this->authorize("update", $product);' },
+    "Pagination": { explain:'استخدام paginate() بدل get() في أي قايمة كبيرة عشان الأداء والـ response size.', example:'Product::paginate(20);' },
+    "Filtering": { explain:'فلترة النتائج حسب query params زي category أو status أو price range.', example:"Product::when($request->min_price, fn ($q, $v) => $q->where('price', '>=', $v));" },
+    "Search": { explain:'البحث بكلمة مفتاحية في اسم أو وصف المنتج.', example:"Product::where('name', 'like', \"%{$term}%\")->get();" },
+    "Upload Images": { explain:'رفع صورة وتخزينها عن طريق Storage::disk وربط المسار بالموديل.', example:'$path = $request->file("image")->store("products", "public");\n$product->update(["image" => $path]);' },
+    "Transactions": { explain:'تنفيذ أكتر من عملية كتابة مرتبطة كوحدة واحدة، عشان تضمن الاتساق لو حصل خطأ في النص.', example:'DB::transaction(function () {\n    // عمليات مترابطة\n});' },
+    "Queue لإرسال Email": { explain:'بعت الإيميل كـ Job في الخلفية بدل ما يبطئ الـ Request عند المستخدم.', example:'Mail::to($user)->queue(new OrderConfirmed($order));' },
+    "Cache للبيانات": { explain:'تخزين نتيجة كويري متكررة (زي قايمة الأقسام) لفترة معينة بدل ما تتحسب من جديد كل Request.', example:"Cache::remember('categories', 3600, fn () => Category::all());" },
+    "حل N+1": { explain:'استخدام with() لتحميل العلاقة مقدمًا بدل ما تسيبها تتحمل lazy جوه loop.', example:"Product::with('category')->get();" },
+    "كتابة SQL Query": { explain:'سؤال عملي شائع زي: اكتب كويري تجيب أكتر 5 عملاء إنفاق.', example:'SELECT user_id, SUM(total) AS spent\nFROM orders\nGROUP BY user_id\nORDER BY spent DESC\nLIMIT 5;' },
+    "كتابة Eloquent Query": { explain:'نفس فكرة السؤال السابق بس بصيغة Eloquent.', example:"Order::select('user_id')\n    ->selectRaw('SUM(total) as spent')\n    ->groupBy('user_id')\n    ->orderByDesc('spent')\n    ->limit(5)\n    ->get();" }
+  }
+};
+
+/* ---------- flatten ---------- */
+const flat = [];
+const ranges = [];
+topics.forEach((t, ti) => {
+  const start = flat.length;
+  t.items.forEach(it => {
+    const d = (details[t.title] && details[t.title][it]) || {};
+    flat.push({ ti, topic: t.title, item: it, explain: d.explain || '', example: d.example || '' });
+  });
+  ranges.push([start, flat.length]);
+});
+
+const done = new Set();
+
+/* ---------- optional persistence (works locally + in-app; silently skipped otherwise) ---------- */
+const KEY = 'laravel-prep:done';
+async function loadDone(){
+  try{
+    if (window.storage) { const r = await window.storage.get(KEY); if (r && r.value) JSON.parse(r.value).forEach(i => done.add(i)); }
+    else if (window.localStorage) { const v = localStorage.getItem(KEY); if (v) JSON.parse(v).forEach(i => done.add(i)); }
+  }catch(e){}
+}
+async function saveDone(){
+  const v = JSON.stringify([...done]);
+  try{
+    if (window.storage) await window.storage.set(KEY, v);
+    else if (window.localStorage) localStorage.setItem(KEY, v);
+  }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const KEYWORDS = "public|private|protected|static|abstract|final|function|fn|class|interface|trait|extends|implements|namespace|use|return|new|echo|print|const|if|else|elseif|foreach|for|while|switch|case|try|catch|throw|match|instanceof|as|AS|and|or|true|false|null|void|int|string|bool|array|float|self|this|parent|SELECT|FROM|WHERE|GROUP|BY|ORDER|HAVING|LIMIT|JOIN|INNER|LEFT|RIGHT|OUTER|ON|INSERT|INTO|UPDATE|DELETE|SET|VALUES|CREATE|TABLE|INDEX|ALTER|DROP|DESC|ASC|AND|OR|NOT|NULL|LIKE|IN|BETWEEN|DISTINCT|UNION|git";
+
+function highlight(code){
+  const re = new RegExp(
+    "(https?:\\/\\/[^\\s'\"<>]+)" +                                        // 1 url
+    "|(\\/\\/[^\\n]*|--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)" +           // 2 comment
+    "|('(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\")" +           // 3 string
+    "|(\\$[A-Za-z_]\\w*)" +                                          // 4 variable
+    "|(@[A-Za-z_]\\w*)" +                                            // 5 blade directive
+    "|\\b(" + KEYWORDS + ")\\b" +                                    // 6 keyword
+    "|\\b(\\d+(?:\\.\\d+)?)\\b" +                                    // 7 number
+    "|([A-Za-z_]\\w*)(?=\\s*\\()",                                   // 8 function
+    "g"
+  );
+  let out = '', last = 0, m;
+  while ((m = re.exec(code)) !== null){
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? 'tok-str' : m[2] ? 'tok-com' : m[3] ? 'tok-str' : m[4] ? 'tok-var'
+             : m[5] ? 'tok-at' : m[6] ? 'tok-key' : m[7] ? 'tok-num' : 'tok-fn';
+    out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
+}
+
+/* ---------- render ---------- */
+const container = document.getElementById('topics');
+let idx = 0;
+
+topics.forEach((topic, i) => {
+  const el = document.createElement('details');
+  el.dataset.ti = i;
+  el.style.animationDelay = (i * 45) + 'ms';
+
+  const tagsHtml = topic.items.map(it => {
+    const k = idx++;
+    return '<button class="tag" type="button" data-idx="' + k + '" data-label="' + esc(it) + '">' + esc(it) + '</button>';
+  }).join('');
+
+  el.innerHTML =
+    '<summary>' +
+      '<span class="ring" data-ring="' + i + '">' +
+        '<svg width="40" height="40"><circle class="track" cx="20" cy="20" r="16" fill="none" stroke-width="3"/>' +
+        '<circle class="bar" cx="20" cy="20" r="16" fill="none" stroke-width="3" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg>' +
+        '<i>' + String(i + 1).padStart(2, '0') + '</i>' +
+      '</span>' +
+      '<span class="topic-title">' + esc(topic.title) + '<span class="topic-sub">' + esc(topic.sub) + '</span></span>' +
+      '<span class="count">' + topic.items.length + '</span>' +
+      '<span class="chev">›</span>' +
+    '</summary>' +
+    '<div class="panel">' +
+      '<div class="tags">' + tagsHtml + '</div>' +
+      '<div class="panel-hint">دوس على أي نقطة تشوف شرحها ومثال الكود</div>' +
+    '</div>';
+
+  container.appendChild(el);
+});
+
+document.getElementById('stTopics').textContent = topics.length;
+document.getElementById('stItems').textContent = flat.length;
+document.getElementById('search').placeholder = 'ابحث في ' + flat.length + ' نقطة… مثلاً: N+1، Policies، JOIN';
+
+/* ---------- progress ---------- */
+const CIRC = 2 * Math.PI * 16;
+function refreshProgress(){
+  ranges.forEach(([s, e], i) => {
+    const total = e - s;
+    let d = 0;
+    for (let k = s; k < e; k++) if (done.has(k)) d++;
+    const ring = container.querySelector('[data-ring="' + i + '"]');
+    if (!ring) return;
+    const bar = ring.querySelector('.bar');
+    bar.setAttribute('stroke-dasharray', CIRC.toFixed(1));
+    bar.setAttribute('stroke-dashoffset', (CIRC * (1 - d / total)).toFixed(1));
+    ring.classList.toggle('full', d === total);
+  });
+  const pct = flat.length ? Math.round(done.size / flat.length * 100) : 0;
+  document.getElementById('stDone').textContent = pct + '%';
+  document.getElementById('overallFill').style.width = pct + '%';
+}
+
+function paintTags(){
+  container.querySelectorAll('.tag').forEach(t => {
+    t.classList.toggle('done', done.has(+t.dataset.idx));
+  });
+}
+
+/* ---------- modal ---------- */
+const overlay = document.getElementById('overlay');
+const elKicker = document.getElementById('modalKicker');
+const elTitle = document.getElementById('modalTitle');
+const elExplain = document.getElementById('modalExplain');
+const elExample = document.getElementById('modalExample');
+const exampleWrap = document.getElementById('exampleWrap');
+const elCrumb = document.getElementById('breadcrumb');
+const doneBtn = document.getElementById('doneBtn');
+const copyBtn = document.getElementById('copyBtn');
+let current = 0, lastFocused = null;
+
+function openModal(i){
+  current = ((i % flat.length) + flat.length) % flat.length;
+  const d = flat[current];
+
+  elKicker.textContent = d.topic;
+  elTitle.textContent = d.item;
+  elCrumb.innerHTML = esc(d.topic) + ' <span style="opacity:.45">/</span> <b>' + esc(d.item) + '</b>';
+  elExplain.textContent = d.explain || 'الشرح لسه هيتضاف — اسأل في الشات عن النقطة دي وهتاخد شرح كامل مع مثال.';
+
+  if (d.example){
+    elExample.innerHTML = highlight(d.example);
+    exampleWrap.style.display = 'block';
+  } else {
+    exampleWrap.style.display = 'none';
+  }
+
+  copyBtn.textContent = 'نسخ';
+  copyBtn.classList.remove('ok');
+  syncDoneBtn();
+
+  if (!overlay.classList.contains('show')){
+    lastFocused = document.activeElement;
+    overlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalClose').focus();
+  }
+  document.querySelector('.modal-body').scrollTop = 0;
+}
+
+function closeModal(){
+  overlay.classList.remove('show');
+  document.body.style.overflow = '';
+  if (lastFocused) lastFocused.focus();
+}
+
+function syncDoneBtn(){
+  const on = done.has(current);
+  doneBtn.classList.toggle('on', on);
+  doneBtn.textContent = on ? '✓ مذاكرة' : '✓ علّمها كمذاكرة';
+}
+
+doneBtn.addEventListener('click', () => {
+  done.has(current) ? done.delete(current) : done.add(current);
+  syncDoneBtn(); paintTags(); refreshProgress(); saveDone();
+});
+
+copyBtn.addEventListener('click', async () => {
+  try{
+    await navigator.clipboard.writeText(flat[current].example);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = flat[current].example;
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(_){}
+    ta.remove();
+  }
+  copyBtn.textContent = 'تم النسخ ✓';
+  copyBtn.classList.add('ok');
+  setTimeout(() => { copyBtn.textContent = 'نسخ'; copyBtn.classList.remove('ok'); }, 1600);
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => openModal(current + 1));
+document.getElementById('prevBtn').addEventListener('click', () => openModal(current - 1));
+document.getElementById('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
+container.addEventListener('click', e => {
+  const tag = e.target.closest('.tag');
+  if (tag) openModal(+tag.dataset.idx);
+});
+
+document.addEventListener('keydown', e => {
+  const open = overlay.classList.contains('show');
+  if (e.key === 'Escape' && open) return closeModal();
+  if (open && e.key === 'ArrowLeft') return openModal(current + 1);   // RTL: يسار = التالي
+  if (open && e.key === 'ArrowRight') return openModal(current - 1);
+  if (!open && e.key === '/' && document.activeElement.id !== 'search'){
+    e.preventDefault();
+    document.getElementById('search').focus();
+  }
+});
+
+/* ---------- search ---------- */
+const searchEl = document.getElementById('search');
+const note = document.getElementById('resultNote');
+const emptyEl = document.getElementById('empty');
+const allDetails = [...container.querySelectorAll('details')];
+
+function mark(label, q){
+  if (!q) return esc(label);
+  const i = label.toLowerCase().indexOf(q);
+  if (i < 0) return esc(label);
+  return esc(label.slice(0, i)) + '<mark>' + esc(label.slice(i, i + q.length)) + '</mark>' + esc(label.slice(i + q.length));
+}
+
+function runSearch(){
+  const q = searchEl.value.trim().toLowerCase();
+  let hits = 0, visibleTopics = 0;
+
+  allDetails.forEach(d => {
+    const topic = topics[+d.dataset.ti];
+    const topicHit = topic.title.toLowerCase().includes(q) || topic.sub.toLowerCase().includes(q);
+    let shown = 0;
+
+    d.querySelectorAll('.tag').forEach(t => {
+      const label = t.dataset.label;
+      const hit = !q || topicHit || label.toLowerCase().includes(q);
+      t.classList.toggle('hidden', !hit);
+      t.innerHTML = mark(label, topicHit ? '' : q);
+      if (hit) shown++;
+    });
+
+    hits += shown;
+    d.classList.toggle('hidden', q && shown === 0);
+    if (!q || shown > 0) visibleTopics++;
+    if (q && shown > 0) d.open = true;
+    if (!q) d.open = false;
+  });
+
+  paintTags();
+  if (q){
+    note.classList.add('show');
+    note.textContent = hits + ' نتيجة في ' + visibleTopics + ' محور';
+  } else {
+    note.classList.remove('show');
+  }
+  emptyEl.classList.toggle('show', !!q && hits === 0);
+}
+searchEl.addEventListener('input', runSearch);
+
+/* ---------- toolbar ---------- */
+const toggleAll = document.getElementById('btnToggleAll');
+toggleAll.addEventListener('click', () => {
+  const anyClosed = allDetails.some(d => !d.open && !d.classList.contains('hidden'));
+  allDetails.forEach(d => { if (!d.classList.contains('hidden')) d.open = anyClosed; });
+  toggleAll.innerHTML = anyClosed ? '⌃ <span class="lbl">اقفل الكل</span>' : '⌄ <span class="lbl">افتح الكل</span>';
+});
+
+document.getElementById('btnRandom').addEventListener('click', () => {
+  const pool = flat.map((_, i) => i).filter(i => !done.has(i));
+  const list = pool.length ? pool : flat.map((_, i) => i);
+  openModal(list[Math.floor(Math.random() * list.length)]);
+});
+
+/* ---------- boot ---------- */
+loadDone().then(() => { paintTags(); refreshProgress(); });
+refreshProgress();
+</script>
+</body>
+</html>
