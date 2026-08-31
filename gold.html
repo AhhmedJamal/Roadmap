@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل تقنيات مشروع مدارك (Madarik Tech Stack Guide)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        body { font-family: 'Cairo', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <header class="bg-slate-800 border-b border-slate-700 py-6 px-8 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-black text-cyan-400">منصة مدارك التعليمية — دليل التقنيات (Tech Stack)</h1>
+                <p class="text-slate-400 mt-1">مرجع تفصيلي مشروح بالأمثلة لكل التقنيات المستخدمة في بناء الـ Backend API للمنصة.</p>
+            </div>
+            <div class="mt-4 md:mt-0 bg-cyan-950/60 border border-cyan-800/60 px-4 py-2 rounded-xl text-cyan-300 text-sm font-semibold">
+                Laravel 13 • PHP 8.3 • API-Only Architecture
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto w-full flex-grow flex flex-col md:flex-row p-4 md:p-8 gap-6">
+        
+        <aside class="w-full md:w-1/4 bg-slate-800/80 backdrop-blur border border-slate-700 rounded-2xl p-4 h-fit sticky top-6 shadow-xl">
+            <h2 class="text-lg font-bold text-slate-200 mb-4 px-2 border-b border-slate-700 pb-2">فئات التقنيات</h2>
+            <nav class="space-y-1.5" id="nav-tabs">
+                <button onclick="switchTab('php-laravel')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all bg-cyan-600 text-white shadow-lg shadow-cyan-900/40" data-target="php-laravel">PHP 8.3 & Laravel 13</button>
+                <button onclick="switchTab('auth')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="auth">Authentication (Sanctum)</button>
+                <button onclick="switchTab('realtime')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="realtime">Real-time (Reverb & Echo)</button>
+                <button onclick="switchTab('queue')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="queue">Queue & Jobs (RabbitMQ)</button>
+                <button onclick="switchTab('storage')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="storage">Storage (Contabo S3)</button>
+                <button onclick="switchTab('payment')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="payment">Payment (Moyasar API)</button>
+                <button onclick="switchTab('excel')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="excel">Excel Import (PhpSpreadsheet)</button>
+                <button onclick="switchTab('testing')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="testing">Testing (Pest & Mockery)</button>
+                <button onclick="switchTab('devtools')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="devtools">Dev Tools & Frontend</button>
+                <button onclick="switchTab('webhooks')" class="nav-btn w-full text-right px-4 py-3 rounded-xl font-semibold transition-all text-slate-300 hover:bg-slate-700/60" data-target="webhooks">External Webhooks (OTP)</button>
+            </nav>
+        </aside>
+
+        <main class="w-full md:w-3/4 bg-slate-800/80 backdrop-blur border border-slate-700 rounded-2xl p-6 md:p-8 shadow-xl">
+            
+            <div id="php-laravel" class="tab-content active space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">PHP 8.3 & Laravel 13 (API-Only)</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    تم بناء المشروع كـ Backend API بالكامل بدون أي واجهات Blade أو Frontend تقليدي. الاعتماد الأساسي على سرعة وميزات PHP 8.3 الحديثة (مثل Readonly classes, Typed class constants) مع هيكلية Laravel 13 النظيفة والمرنة.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: مسار الـ API داخل <code class="text-amber-400">routes/api.php</code></h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>use App\Http\Controllers\Api\V1\StoryController;
+
+Route::prefix('v1')->group(function () {
+    Route::get('/stories', [StoryController::class, 'index']);
+    Route::get('/stories/{story}', [StoryController::class, 'show']);
+});</code></pre>
+                </div>
+            </div>
+
+            <div id="auth" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">Laravel Sanctum 4 (4 Guards)</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    يستخدم النظام Sanctum للتحقق عبر الـ Tokens، ولكن بتخصيص فريد يدعم 4 أنواع دخول (Guards) منفصلة على نفس هيكل الجدول أو جداول مرتبطة: <code class="text-amber-300">parent</code>, <code class="text-amber-300">free</code>, <code class="text-amber-300">student</code>, <code class="text-amber-300">admin</code>.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: حماية مسار بـ Guard مخصص</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>// في الـ Middleware أو الراوت
+Route::middleware('auth:sanctum_parent')->get('/parent/dashboard', function (Request $request) {
+    return response()->json(['data' => $request->user()]);
+});</code></pre>
+                </div>
+            </div>
+
+            <div id="realtime" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">Laravel Reverb & Echo (Websockets)</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    استبدال خدمات المدفوعة الخارجية مثل Pusher بخادم Reverb المحلي التابع لإيكوسيستم لاراول لبث الإشعارات الفورية (Real-time notifications) مثل منح الأوسمة (Badges) للطلاب فورياً.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: إطلاق الحدث (Event) للبث</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+
+class NotificationBroadcasted implements ShouldBroadcast {
+    public function __construct(public $user, public string $message) {}
+
+    public function broadcastOn(): array {
+        return ['user-channel.' . $this->user->id];
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div id="queue" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">RabbitMQ عبر vladimir-yuldashev/laravel-queue-rabbitmq</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    تم الاعتماد على RabbitMQ كـ Message Broker احترافي للتعامل مع المهام الخلفية الثقيلة (Jobs) مثل معالجة الدفع، إرسال الإشعارات، وتوليد التقارير بعيداً عن الـ Request الأساسي للـ API.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: تشغيل Job في الخلفية</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>// إرسال المهمة للطابور
+ProcessBadgeAwardJob::dispatch($student, $badge)->onQueue('badges');</code></pre>
+                </div>
+            </div>
+
+            <div id="storage" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">Contabo S3-compatible Storage</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    تخزين ملفات الوسائط المتعددة (صور القصص، ألاف الـ PDFs، وأيقونات الأوسمة) على خوادم Contabo المتوافقة مع بروتوكول S3 باستخدام حزمة <code class="text-amber-300">league/flysystem-aws-s3-v3</code>.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: رفع ملف سحابياً</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>$path = $request->file('story_pdf')->store('stories/pdfs', 's3');</code></pre>
+                </div>
+            </div>
+
+            <div id="payment" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">Moyasar Payment Gateway Integration</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    تكامل مخصص (Custom Integration) بدون استخدام حزم جاهزة عبر خدمة <code class="text-amber-300">MoyasarService</code> لإدارة فواتير الاشتراكات والتحقق من حالة الدفع عبر Webhook آمن.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: معالجة Webhook الخاص بـ Moyasar</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>public function handleWebhook(Request $request) {
+    $paymentData = $request->input('data');
+    if ($paymentData['status'] === 'paid') {
+        Subscription::where('invoice_id', $paymentData['id'])->update(['status' => 'active']);
+    }
+    return response()->json(['status' => 'success']);
+}</code></pre>
+                </div>
+            </div>
+
+            <div id="excel" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">PhpOffice / PhpSpreadsheet (B2B Students Import)</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    تستخدم لتمكين المدارس (B2B) من رفع ملفات Excel تحتوي على مئات أسماء وبيانات الطلاب لتسجيلهم دفعة واحدة داخل النظام.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: قراءة ملف الإكسل</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>use PhpOffice\PhpSpreadsheet\IOFactory;
+
+$spreadsheet = IOFactory::load($request->file('excel_file')->path());
+$sheetData = $spreadsheet->getActiveSheet()->toArray();
+// معالجة البيانات وإدخالها للـ Database
+foreach ($sheetData as $row) {
+    Student::create(['name' => $row[0], 'email' => $row[1]]);
+}</code></pre>
+                </div>
+            </div>
+
+            <div id="testing" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">Pest 4 & Mockery Testing Framework</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    إطار الاختبارات الحديث Pest 4 مدعوماً بـ Mockery وFakerPHP لضمان تغطية كاملة (Test Coverage) لمسارات الدفع، حساب الأوسمة، وصلاحيات الـ API.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: اختبار مسار جلب القصص باستخدام Pest</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>it('returns active stories successfully', function () {
+    $response = $this->getJson('/api/v1/stories');
+    $response->assertStatus(200)
+             ->assertJsonStructure(['data' => [['id', 'title']]]);
+});</code></pre>
+                </div>
+            </div>
+
+            <div id="devtools" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">Dev Tools & Frontend (Vite 8 & TailwindCSS 4)</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    أدوات مساعدة لتطوير وتنسيق الكود مثل <code class="text-amber-300">Laravel Pint</code> لتنسيق الكود، <code class="text-amber-300">Laravel Pail</code> لعرض اللوجز المباشر، وتواجد خفيف لـ Vite وTailwindCSS لو لزم الأمر. وتشغيل الخدمات مجتمعة عبر <code class="text-amber-300">concurrently</code>.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">أوامر الـ Workflow الرئيسية</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>composer pint        # لتنسيق الكود تلقائياً
+php artisan pail     # لمتابعة الـ Logs مباشرة في التيرمنال</code></pre>
+                </div>
+            </div>
+
+            <div id="webhooks" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-cyan-400 border-b border-slate-700 pb-3">External Webhooks (OTP Service)</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    خدمة خارجية للتحقق من أرقام الهواتف عبر رسائل نصية قصيرة، وتعتمد على تحقق أمني بالتوقيع (<code class="text-amber-300">Webhook Signature Verification</code>) داخل ملف <code class="text-amber-300">routes/webhooks.php</code>.
+                </p>
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                    <h3 class="text-sm font-semibold text-cyan-300 mb-2">مثال عملي: التحقق من التوقيع القادم من خدمة الـ OTP</h3>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs text-slate-300 overflow-x-auto font-mono"><code>public function verifyOtpWebhook(Request $request) {
+    $signature = $request->header('X-Signature');
+    $expected = hash_hmac('sha256', $request->getContent(), config('services.otp.secret'));
+    
+    if (!hash_equals($expected, $signature)) {
+        return response()->json(['error' => 'Invalid signature'], 401);
+    }
+    // تحديث حالة رقم الهاتف إلى محقق (Verified)
+}</code></pre>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function switchTab(targetId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Remove active styles from all buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-cyan-600', 'text-white', 'shadow-lg', 'shadow-cyan-900/40');
+                btn.classList.add('text-slate-300', 'hover:bg-slate-700/60');
+            });
+            // Show target tab
+            document.getElementById(targetId).classList.add('active');
+            // Style active button
+            const activeBtn = document.querySelector(`[data-target="${targetId}"]`);
+            activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-700/60');
+            activeBtn.classList.add('bg-cyan-600', 'text-white', 'shadow-lg', 'shadow-cyan-900/40');
+        }
+    </script>
+</body>
+</html>
