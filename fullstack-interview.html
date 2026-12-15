@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاكي الانترفيو التقني الشامل — Momen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0c17;
+    --bg-elev: #161320;
+    --card: #1a1728;
+    --card-hover: #211d32;
+    --border: #2c2740;
+    --border-soft: #23202f;
+    --text: #ece9f5;
+    --text-dim: #9891ad;
+    --text-faint: #6b6480;
+    --accent-js: #f0d84f;
+    --accent-react: #61dafb;
+    --accent-php: #8892d8;
+    --accent-laravel: #ff5b45;
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.14);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --warning: #fbbf24;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 800px 450px at 15% 0%, rgba(136,146,216,0.10), transparent 60%),
+      radial-gradient(ellipse 800px 450px at 85% 0%, rgba(97,218,251,0.08), transparent 60%);
+    color: var(--text);
+    font-family: 'Tajawal', 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 24px 18px 60px;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 20px 0 32px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 28px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-react);
+    background: rgba(97, 218, 251, 0.1);
+    border: 1px solid rgba(97, 218, 251, 0.25);
+    padding: 5px 14px; border-radius: 99px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    color: var(--text-dim);
+    font-size: 16px;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* SETUP SCREEN */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title span.dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent-laravel);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .track-option {
+    background: var(--bg-elev);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .track-option:hover { border-color: var(--text-faint); background: var(--card-hover); }
+  .track-option.selected { border-color: var(--accent-react); background: rgba(97, 218, 251, 0.07); }
+  .track-option input { margin-top: 4px; accent-color: var(--accent-react); width: 17px; height: 17px; }
+  .track-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .track-info p { font-size: 13.5px; color: var(--text-dim); line-height: 1.5; }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .control-group { flex: 1; min-width: 200px; }
+  .control-group label {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  select {
+    width: 100%;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    outline: none;
+  }
+  select:focus { border-color: var(--accent-react); }
+
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-php), var(--accent-laravel));
+    color: #fff;
+    border: none;
+    padding: 15px 24px;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+  /* INTERVIEW HUD */
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+  }
+  .hud-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+  }
+  .timer-box {
+    background: rgba(255, 91, 69, 0.12);
+    border: 1px solid rgba(255, 91, 69, 0.35);
+    color: var(--accent-laravel);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: var(--bg);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-js), var(--accent-react), var(--accent-laravel));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* QUESTION CARD */
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', 'Tajawal', sans-serif;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .tag.cat-frontend { color: var(--accent-react); border-color: rgba(97,218,251,0.3); }
+  .tag.cat-backend { color: var(--accent-laravel); border-color: rgba(255,91,69,0.3); }
+  .tag.lvl-senior { color: var(--accent-js); border-color: rgba(240,216,79,0.3); }
+
+  .q-text {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.75;
+    margin-bottom: 18px;
+    direction: rtl;
+    text-align: right;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  pre.code-snippet {
+    background: #0b0912;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #d6d3e0;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .option-btn {
+    background: var(--bg-elev);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 18px;
+    text-align: right;
+    direction: rtl;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.6;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent-react); background: var(--card-hover); }
+  .option-btn .opt-letter {
+    width: 30px; height: 30px;
+    border-radius: 7px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .option-btn.selected { border-color: var(--accent-react); background: rgba(97, 218, 251, 0.1); }
+  .option-btn.selected .opt-letter { background: var(--accent-react); color: #0e0c17; border-color: var(--accent-react); }
+
+  .option-btn.correct { border-color: var(--success); background: var(--success-soft); }
+  .option-btn.correct .opt-letter { background: var(--success); color: #0e0c17; border-color: var(--success); }
+
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .option-btn.wrong .opt-letter { background: var(--danger); color: #0e0c17; border-color: var(--danger); }
+
+  /* OPEN ENDED / NOTES */
+  .notes-box {
+    margin-top: 18px;
+  }
+  .notes-box label {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  textarea {
+    width: 100%;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Tajawal', 'JetBrains Mono', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent-react); }
+
+  /* EXPLANATION BOX */
+  .explanation-box {
+    margin-top: 20px;
+    background: rgba(136, 146, 216, 0.08);
+    border: 1px solid rgba(136, 146, 216, 0.3);
+    border-radius: 12px;
+    padding: 18px;
+    display: none;
+  }
+  .explanation-box.visible { display: block; }
+  .explanation-box h4 {
+    color: var(--accent-js);
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .explanation-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .english-pitch {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    direction: ltr;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: var(--accent-react);
+    line-height: 1.6;
+  }
+  .english-pitch strong { color: var(--text); }
+
+  /* NAV ACTIONS */
+  .nav-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .btn-secondary {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-hover); border-color: var(--text-faint); }
+  .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-check {
+    background: rgba(97, 218, 251, 0.15);
+    border: 1px solid var(--accent-react);
+    color: var(--accent-react);
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-check:hover { background: rgba(97, 218, 251, 0.25); }
+
+  /* RESULTS SCREEN */
+  .score-hero {
+    text-align: center;
+    padding: 20px 0 28px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 24px;
+  }
+  .score-circle {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: var(--bg-elev);
+    border: 4px solid var(--accent-react);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .score-circle .big { font-size: 34px; font-weight: 700; }
+  .score-circle .small { font-size: 13px; color: var(--text-dim); }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .stat-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .stat-card .lbl { font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+  .stat-card .val { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; }
+
+  .review-item {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .review-item.is-wrong { border-right: 4px solid var(--danger); }
+  .review-item.is-correct { border-right: 4px solid var(--success); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge">FULL-STACK TECHNICAL INTERVIEW SIMULATOR</div>
+    <h1>اختبار محاكاة الانترفيو التقني</h1>
+    <p class="subtitle">بنك أسئلة تفاعلي باللغة العربية مبني على خريطتك الكاملة في <strong>JavaScript, React & Next.js</strong> و <strong>PHP, Laravel, SQL & System Design</strong> — مع شرح الإجابة النموذجية وصياغتها بالإنجليزي للانترفيو.</p>
+  </header>
+
+  <!-- SCREEN 1: SETUP -->
+  <div id="setupScreen" class="card">
+    <div class="section-title"><span class="dot"></span> 1. اختار المسارات اللي عاوز تمتحن فيها</div>
+    <div class="grid-2" id="tracksGrid">
+      <label class="track-option selected">
+        <input type="checkbox" value="js" checked>
+        <div class="track-info">
+          <h3>JavaScript Core & Async</h3>
+          <p>Closures, Event Loop, Promises, Hoisting, TDZ, Prototypes & ES6+</p>
+        </div>
+      </label>
+      <label class="track-option selected">
+        <input type="checkbox" value="react" checked>
+        <div class="track-info">
+          <h3>React & Performance</h3>
+          <p>Hooks, useEffect Lifecycle, Re-renders, useMemo/useCallback, Context & Patterns</p>
+        </div>
+      </label>
+      <label class="track-option selected">
+        <input type="checkbox" value="nextjs" checked>
+        <div class="track-info">
+          <h3>Next.js App Router</h3>
+          <p>SSR vs SSG vs ISR, Server/Client Components, Hydration, Caching & Server Actions</p>
+        </div>
+      </label>
+      <label class="track-option selected">
+        <input type="checkbox" value="php" checked>
+        <div class="track-info">
+          <h3>PHP OOP, HTTP & Security</h3>
+          <p>SOLID, Interfaces vs Traits, Dependency Injection, CSRF/XSS/SQLi, Sessions & REST</p>
+        </div>
+      </label>
+      <label class="track-option selected">
+        <input type="checkbox" value="laravel" checked>
+        <div class="track-info">
+          <h3>Laravel & Eloquent</h3>
+          <p>Service Container, N+1 Problem, Queues/Jobs, Sanctum, Policies & Transactions</p>
+        </div>
+      </label>
+      <label class="track-option selected">
+        <input type="checkbox" value="db_arch" checked>
+        <div class="track-info">
+          <h3>Database, Redis & Architecture</h3>
+          <p>Composite Indexes, EXPLAIN, ACID, Concurrency Locks, Redis Caching & Rate Limiting</p>
+        </div>
+      </label>
+    </div>
+
+    <div class="controls-row">
+      <div class="control-group">
+        <label>عدد الأسئلة في الجلسة</label>
+        <select id="questionCount">
+          <option value="10">10 أسئلة (سريع — 15 دقيقة)</option>
+          <option value="20" selected>20 سؤال (انترفيو قياسي — 30 دقيقة)</option>
+          <option value="30">30 سؤال (انترفيو شامل — 45 دقيقة)</option>
+          <option value="all">كل الأسئلة المتاحة (ماراثون)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>مستوى الصعوبة</label>
+        <select id="difficultyFilter">
+          <option value="all" selected>ميكس (Mid-Level + Senior)</option>
+          <option value="mid">Mid-Level</option>
+          <option value="senior">Senior / Production Scenarios</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>وضع التصحيح</label>
+        <select id="feedbackMode">
+          <option value="instant" selected>فوري بعد كل سؤال (للمذاكرة والمراجعة)</option>
+          <option value="exam">في نهاية الامتحان فقط (محاكاة انترفيو حقيقي)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="startBtn">ابدأ الانترفيو الآن ←</button>
+  </div>
+
+  <!-- SCREEN 2: INTERVIEW -->
+  <div id="quizScreen" class="hidden">
+    <div class="hud">
+      <div class="hud-item">السؤال <strong id="qCurrent">1</strong> من <strong id="qTotal">20</strong></div>
+      <div class="hud-item">السكور الحالي: <strong id="liveScore" style="color:var(--success)">0</strong></div>
+      <div class="hud-item timer-box" id="timerDisplay">30:00</div>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-text" id="qText"></div>
+      <pre class="code-snippet hidden" id="qCode"></pre>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="notes-box">
+        <label>اكتب إجابتك / تفسيرك باختصار (عربي أو إنجليزي) عشان تثبت المعلومة (اختياري):</label>
+        <textarea id="userNote" rows="2" placeholder="اكتب ملاحظاتك أو صياغتك للإجابة هنا..."></textarea>
+      </div>
+
+      <div class="explanation-box" id="explanationBox">
+        <h4>💡 الشرح والتحليل</h4>
+        <p id="explanationAr"></p>
+        <div class="english-pitch" id="englishPitch"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn-secondary" id="prevBtn">→ السابق</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-check hidden" id="checkBtn">تأكيد الإجابة</button>
+          <button class="btn-secondary" id="nextBtn">التالي ←</button>
+          <button class="btn-primary hidden" id="finishBtn" style="margin-top:0; padding:11px 24px; font-size:15px;">إنهاء وعرض التقييم</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULTS -->
+  <div id="resultsScreen" class="hidden card">
+    <div class="score-hero">
+      <div class="score-circle">
+        <div class="big" id="finalPct">0%</div>
+        <div class="small" id="finalFraction">0 / 0</div>
+      </div>
+      <h2 id="finalVerdict" style="margin-bottom:8px;">نتيجة الانترفيو</h2>
+      <p id="finalAdvice" style="color:var(--text-dim); max-width:600px; margin:0 auto;"></p>
+    </div>
+
+    <div class="section-title"><span class="dot"></span> تحليل الأداء حسب المسار</div>
+    <div class="breakdown-grid" id="trackBreakdown"></div>
+
+    <div style="display:flex; gap:12px; margin-bottom:28px; flex-wrap:wrap;">
+      <button class="btn-primary" id="retakeWrongBtn" style="margin-top:0; flex:1;">إعادة الأسئلة الغلط فقط ↻</button>
+      <button class="btn-secondary" id="newSessionBtn" style="flex:1;">جلسة جديدة بأسئلة مختلفة</button>
+    </div>
+
+    <div class="section-title"><span class="dot"></span> مراجعة تفصيلية لكل الأسئلة</div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const QUESTION_BANK = [
+  // ================= JAVASCRIPT =================
+  {
+    id: "js-1",
+    track: "js",
+    topic: "Event Loop & Microtask Queue",
+    difficulty: "senior",
+    q: "ما هو الترتيب الدقيق للطباعة في الـ Console عند تشغيل كود JavaScript التالي؟",
+    code: `console.log('1');
+
+setTimeout(() => console.log('2'), 0);
+
+Promise.resolve()
+  .then(() => console.log('3'))
+  .then(() => console.log('4'));
+
+console.log('5');`,
+    options: [
+      "1 → 5 → 3 → 4 → 2",
+      "1 → 5 → 2 → 3 → 4",
+      "1 → 3 → 4 → 5 → 2",
+      "1 → 2 → 3 → 4 → 5"
+    ],
+    answer: 0,
+    ar: "الكود المتزامن (1 و 5) بيتنفذ الأول في الـ Call Stack. بعدين الـ Event Loop بيفضّي الـ Microtask Queue بالكامل (الـ Promises: 3 ثم 4) قبل ما يروح للـ Task Queue اللي فيها setTimeout (2).",
+    enPitch: "Synchronous logs run first (1, 5). Then the Event Loop drains the entire Microtask Queue (Promises 3 and 4) before executing macrotasks like setTimeout (2)."
+  },
+  {
+    id: "js-2",
+    track: "js",
+    topic: "Closures & Block Scope",
+    difficulty: "mid",
+    q: "ماذا سيطبع هذا الـ Loop في الـ Console، ولماذا؟",
+    code: `for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100);
+}`,
+    options: [
+      "3, 3, 3 — لأن var نطاقه function-scoped وكل الـ callbacks بتشاور على نفس المتغير في الذاكرة",
+      "0, 1, 2 — لأن setTimeout بتحفظ نسخة من قيمة i في كل لفة",
+      "undefined, undefined, undefined — بسبب الـ Hoisting",
+      "0, 1, 3 — لأن آخر زيادة بتحصل بعد انتهاء الوقت"
+    ],
+    answer: 0,
+    ar: "متغير var نطاقه function-scoped مش block-scoped، فكل الـ callbacks بيشاوروا على نفس المتغير i في الذاكرة اللي وصلت قيمته لـ 3 بعد ما اللوب خلص. الحل إننا نستخدم let عشان تعمل binding جديد لكل لفة.",
+    enPitch: "Because 'var' is function-scoped, all three closures reference the same variable 'i', which equals 3 once the loop finishes. Switching to 'let' creates a fresh block-scoped binding per iteration."
+  },
+  {
+    id: "js-3",
+    track: "js",
+    topic: "Fetch API Error Handling",
+    difficulty: "mid",
+    q: "عند استخدام fetch('/api/users/999') وردّ السيرفر بحالة 404 Not Found، ماذا يحدث للـ Promise؟",
+    options: [
+      "الـ Promise بتنجح (Resolves) بشكل طبيعي وتكون response.ok === false و response.status === 404",
+      "الـ Promise بترفض تلقائيًا (Rejects) وتنتقل مباشرة لبلوك .catch()",
+      "بترمي SyntaxError أثناء إرسال الطلب",
+      "بتعيد محاولة الطلب 3 مرات افتراضيًا"
+    ],
+    answer: 0,
+    ar: "فخ شهير في الجافاسكريبت: fetch بترفض (reject) بس لو حصل فشل في الشبكة (Network failure). لو السيرفر رد بـ 404 أو 500، الـ Promise بتنجح عادي ولازم انت تفحص response.ok بنفسك.",
+    enPitch: "Native fetch only rejects on network failures, not HTTP error statuses like 404 or 500. You must explicitly check 'if (!response.ok)' and throw an error."
+  },
+  {
+    id: "js-4",
+    track: "js",
+    topic: "Promise.all vs Promise.allSettled",
+    difficulty: "senior",
+    q: "بتجلب بيانات من 3 خدمات (Microservices) مستقلة لعرضها في Dashboard. لو خدمة واحدة وقعت، عاوز تعرض بيانات الخدمتين التانيين عادي. أي دالة تستخدم؟",
+    options: [
+      "Promise.allSettled([p1, p2, p3])",
+      "Promise.all([p1, p2, p3])",
+      "Promise.race([p1, p2, p3])",
+      "استخدام await بشكل متتالي لكل طلب على حدة"
+    ],
+    answer: 0,
+    ar: "دالة Promise.all بتعمل fail-fast (لو واحد فشل الكل بيفشل فورًا). أما Promise.allSettled بتستنى الكل يخلص وبترجع مصفوفة فيها حالة كل واحد (fulfilled أو rejected) فتعرض اللي نجح بأمان.",
+    enPitch: "Promise.all fails fast if any single promise rejects. Promise.allSettled waits for all promises to complete and returns each outcome's status, letting us gracefully render partial dashboard data."
+  },
+  {
+    id: "js-5",
+    track: "js",
+    topic: "Nullish Coalescing (??) vs Logical OR (||)",
+    difficulty: "mid",
+    q: "افترض إن config.timeout قيمته 0 (بمعنى بدون مهلة انتظار). ما الفرق بين (config.timeout || 5000) و (config.timeout ?? 5000)؟",
+    options: [
+      "معامل || هيرجع 5000 لأن الصفر قيمة falsy، بينما ?? هيرجع 0 لأنه بيفحص null و undefined فقط",
+      "الاتنين هيرجعوا 0 لأن الصفر رقم صحيح",
+      "الاتنين هيرجعوا 5000 لأن الصفر يُعامل كقيمة فارغة",
+      "معامل ?? بيرمي TypeError لو الطرف الشمال 0"
+    ],
+    answer: 0,
+    ar: "المعامل || بيعتبر أي قيمة falsy (زي 0 أو '' أو false) غير صالحة فيبدلها بـ 5000. أما ?? (Nullish Coalescing) بيبدل القيمة فقط لو كانت null أو undefined، فبيحافظ على الصفر.",
+    enPitch: "The OR operator treats 0 as falsy and falls back to 5000, introducing a subtle bug. Nullish coalescing (??) only falls back on null or undefined, preserving 0."
+  },
+  {
+    id: "js-6",
+    track: "js",
+    topic: "Temporal Dead Zone (TDZ)",
+    difficulty: "mid",
+    q: "ماذا يحدث عند محاولة قراءة متغير مُعرّف بـ let أو const قبل سطر تعريفه في نفس الـ Block Scope؟",
+    options: [
+      "يرمي ReferenceError لأن المتغير موجود في منطقة الـ Temporal Dead Zone",
+      "يطبع undefined لأن المتغير بيتعمله Hoisting بقيمة undefined",
+      "بيقرأ المتغير من الـ Global Scope الخارجي لو موجود",
+      "يسبب SyntaxError وقت ترجمة الكود"
+    ],
+    answer: 0,
+    ar: "متغيرات let و const بيتعملها hoisting فعلاً في الذاكرة، لكن بتفضل غير مهيأة (uninitialized) في منطقة اسمها Temporal Dead Zone لحد سطر التعريف، وأي وصول ليها قبل السطر ده بيرمي ReferenceError.",
+    enPitch: "let and const are hoisted, but remain uninitialized in the Temporal Dead Zone until their declaration line is evaluated, throwing a ReferenceError if accessed earlier."
+  },
+
+  // ================= REACT =================
+  {
+    id: "react-1",
+    track: "react",
+    topic: "useState Batching & Functional Updates",
+    difficulty: "mid",
+    q: "ما هي قيمة count التي ستظهر بعد الضغط على الزر مرة واحدة في React 18+؟",
+    code: `function Counter() {
+  const [count, setCount] = useState(0);
+  const handleClick = () => {
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(prev => prev + 1);
+  };
+  return <button onClick={handleClick}>{count}</button>;
+}`,
+    options: [
+      "2",
+      "3",
+      "1",
+      "0"
+    ],
+    answer: 0,
+    ar: "أول سطرين بيقروا نفس الـ snapshot بتاع count وهو 0، فالاتنين بيحطوا في طابور التحديث القيمة 1. السطر التالت بيستخدم updater function (prev => prev + 1) فبياخد آخر قيمة في الطابور (1) ويزودها لـ 2!",
+    enPitch: "The first two calls read the stale snapshot count=0 and queue 1. The functional update reads the queued value 1 and increments it to 2."
+  },
+  {
+    id: "react-2",
+    track: "react",
+    topic: "useEffect Dependency Array & Cleanup",
+    difficulty: "senior",
+    q: "لماذا يجب إرجاع دالة تنظيف (Cleanup Function) مثل clearInterval أو AbortController.abort داخل useEffect؟",
+    options: [
+      "لمنع تسرب الذاكرة (Memory Leaks) وتداخل الطلبات (Race Conditions) عند إزالة الـ Component أو قبل إعادة تشغيل الـ Effect",
+      "لإجبار React على إعادة رسم الـ Component بشكل متزامن فورًا",
+      "لأن React بيرمي خطأ وقت التشغيل لو useEffect رجّعت undefined",
+      "لمسح بيانات localStorage تلقائيًا عند التنقل بين الصفحات"
+    ],
+    answer: 0,
+    ar: "الـ Cleanup function بتتنفذ في حالتين: قبل ما الـ effect يشتغل تاني لما الـ dependencies تتغير، وعند عمل unmount للـ component. ده بيمنع تسرب الذاكرة (Memory Leaks) وتداخل الطلبات القديمة مع الجديدة (Race Conditions).",
+    enPitch: "React runs the cleanup function before re-running the effect on dependency changes and on unmount, preventing memory leaks, stale subscriptions, and fetch race conditions."
+  },
+  {
+    id: "react-3",
+    track: "react",
+    topic: "React.memo & useCallback",
+    difficulty: "senior",
+    q: "قمت بتغليف <ExpensiveChild onSelect={handleSelect} /> داخل React.memo، ومع ذلك يعيد الرسم (Re-render) كلما تغيرت الـ State في الأب. ما السبب الأكثر شيوعًا؟",
+    options: [
+      "دالة handleSelect يُعاد إنشاؤها بمرجع (Reference) جديد في الذاكرة مع كل Render للأب، مما يكسر مقارنة الـ Props",
+      "React.memo تعمل فقط مع الـ Class Components",
+      "تغيير الـ State في الأب يتجاوز React.memo دائمًا",
+      "يجب تمرير الـ Props عبر Context لكي تعمل React.memo"
+    ],
+    answer: 0,
+    ar: "في كل render للأب، أي function عادية جواه بتتخلق من جديد بـ reference مختلف في الذاكرة. React.memo بيعمل shallow comparison للـ props، فيلاقي onSelect اتغيرت فيعمل re-render. الحل هو لف handleSelect بـ useCallback.",
+    enPitch: "Every parent render creates a new function reference for handleSelect, failing React.memo's shallow prop check. Wrapping handleSelect in useCallback preserves referential equality."
+  },
+  {
+    id: "react-4",
+    track: "react",
+    topic: "Rules of Hooks",
+    difficulty: "mid",
+    q: "لماذا يمنع React تمامًا استدعاء الـ Hooks داخل شروط if أو حلقات Loops أو دوال متداخلة؟",
+    options: [
+      "لأن React يعتمد على ترتيب استدعاء الـ Hooks الثابت عبر كل Render لربط كل Hook بمكانه في الـ State الداخلية",
+      "لأن الـ Closures في JavaScript لا تعمل داخل جمل الشرط",
+      "لأن الـ Hooks تتحول لخصائص Static وقت الـ Build",
+      "لأن استدعاء الـ Hooks بشروط يسبب حلقات شبكة لا نهائية"
+    ],
+    answer: 0,
+    ar: "React بيخزن الـ state بتاع كل component في Linked List أو مصفوفة داخلية، وبيعرف كل useState أو useEffect بترتيب استدعائه من الأول للتاني. لو شرط غير الترتيب بين ريندر والتاني، الداتا هتتلخبط تمامًا.",
+    enPitch: "React tracks Hook state internally by call order on each render. Calling a Hook conditionally shifts the call indices on subsequent renders and corrupts state alignment."
+  },
+  {
+    id: "react-5",
+    track: "react",
+    topic: "Rendering Lists & Keys",
+    difficulty: "mid",
+    q: "ما المشكلة التي تحدث عند استخدام رقم العنصر (Array Index) كـ key في قائمة ديناميكية يتم حذف أو إعادة ترتيب عناصرها؟",
+    options: [
+      "يعيد React استخدام عناصر الـ DOM والـ State المحلية لعناصر خاطئة لأن الـ key مرتبط بالموقع وليس بهوية العنصر",
+      "يرفض React رسم القائمة ويرمي خطأ فادحًا",
+      "تظهر القائمة بترتيب معكوس",
+      "تتوقف الـ Event Handlers عن العمل تمامًا"
+    ],
+    answer: 0,
+    ar: "لما تستخدم index كـ key وتمسح أول عنصر، العنصر التاني بياخد index 0. React بيفتكر إن عنصر 0 هو نفسه القديم بس الـ props اتغيرت، فبيحتفظ بالـ internal state (زي input value) في المكان الغلط.",
+    enPitch: "Using array indices as keys ties component state to slot positions rather than item identity, causing stale input values or mismatched UI states when items are inserted, deleted, or reordered."
+  },
+
+  // ================= NEXT.JS =================
+  {
+    id: "next-1",
+    track: "nextjs",
+    topic: "Server Components vs Client Components",
+    difficulty: "senior",
+    q: "في Next.js App Router، ماذا يحدث فعليًا عند إضافة 'use client' في أعلى ملف Component؟",
+    options: [
+      "تحدد نقطة الحدود (Boundary) للتفاعل في المتصفح؛ هذا الـ Component وأي ملفات يستوردها تدخل ضمن حزمة JS للمتصفح مع استمرار رسم HTML مبدئي على السيرفر",
+      "تعطّل الـ Server-Side Rendering بالكامل فتُرسل الصفحة كـ HTML فارغ أولاً",
+      "تسمح للـ Component بالاتصال المباشر بقاعدة بيانات PostgreSQL أو MySQL",
+      "تخزن الصفحة بشكل دائم في الـ CDN Edge"
+    ],
+    answer: 0,
+    ar: "توجيه 'use client' بيعرف حدود الـ Client Bundle. الـ component ده وأي حاجة مستوردة جواه بيتبعتوا للمتصفح عشان يشتغلوا بـ useState و onClick، لكن برضو بيتعملهم pre-render لـ HTML مبدئي على السيرفر.",
+    enPitch: "'use client' defines the client boundary: the component and its imports are bundled for the browser to enable hooks and event listeners, while still pre-rendering initial HTML on the server."
+  },
+  {
+    id: "next-2",
+    track: "nextjs",
+    topic: "SSR vs SSG vs ISR",
+    difficulty: "mid",
+    q: "تبني متجرًا إلكترونيًا يضم 50,000 منتج تتغير أسعارها كل 10 دقائق. ما هي أنسب استراتيجية Rendering في Next.js؟",
+    options: [
+      "ISR (Incremental Static Regeneration) باستخدام fetch(..., { next: { revalidate: 600 } })",
+      "SSG ثابت بالكامل بدون Revalidation",
+      "Client-Side Rendering (CSR) فقط باستخدام useEffect",
+      "تصدير الموقع كـ Static HTML Export"
+    ],
+    answer: 0,
+    ar: "الـ ISR بيديك سرعة الصفحات الثابتة (Static) من غير ما تضطر تبني 50 ألف صفحة مع كل تعديل، وبيحدّث الصفحة في الخلفية كل 600 ثانية (10 دقايق) تلقائيًا.",
+    enPitch: "ISR gives us static-like performance at scale without rebuilding 50,000 pages on every price change, automatically revalidating stale pages in the background every 600 seconds."
+  },
+  {
+    id: "next-3",
+    track: "nextjs",
+    topic: "Hydration Mismatch",
+    difficulty: "senior",
+    q: "ما الذي يسبب خطأ 'Hydration failed because the initial UI does not match what was rendered on the server' في Next.js؟",
+    options: [
+      "رسم قيم تعتمد على المتصفح فقط أو غير ثابتة (مثل window.innerWidth أو localStorage أو Date.now()) أثناء أول Render",
+      "استخدام كلاسات Tailwind CSS داخل Server Component",
+      "إرجاع null من ملف layout.tsx",
+      "استخدام async/await داخل Route Handler"
+    ],
+    answer: 0,
+    ar: "الـ Hydration بيقارن الـ HTML اللي جاي من السيرفر بأول render بيحصل في المتصفح. لو استخدمت window أو localStorage أو Date.now() أثناء أول render، النتيجة هتختلف بين السيرفر والمتصفح فيحصل Hydration Mismatch.",
+    enPitch: "Hydration errors occur when the server-rendered HTML differs from the client's first render—commonly caused by reading window, localStorage, or non-deterministic timestamps before useEffect."
+  },
+  {
+    id: "next-4",
+    track: "nextjs",
+    topic: "Server Actions & Environment Variables",
+    difficulty: "mid",
+    q: "ما هي متغيرات البيئة (Environment Variables) التي تكون مكشوفة ومتاحة في كود المتصفح في Next.js؟",
+    options: [
+      "المتغيرات التي تبدأ بالبادئة NEXT_PUBLIC_ فقط",
+      "جميع المتغيرات الموجودة داخل ملف .env.local",
+      "أي متغير يتم استخدامه داخل Server Actions",
+      "المتغيرات التي تبدأ بكلمة SECRET_"
+    ],
+    answer: 0,
+    ar: "للحماية، Next.js بيحجب كل متغيرات .env عن المتصفح وبيخليها متاحة في السيرفر بس، إلا المتغيرات اللي بتبدأ بـ NEXT_PUBLIC_.",
+    enPitch: "Next.js keeps all environment variables server-only by default for security, inlining only variables prefixed with NEXT_PUBLIC_ into the client JavaScript bundle."
+  },
+
+  // ================= PHP & SECURITY =================
+  {
+    id: "php-1",
+    track: "php",
+    topic: "Strict Comparison & Type Juggling",
+    difficulty: "mid",
+    q: "في PHP 8.x، ما هي نتيجة المقارنة ('0e12345' == '0e98765') مقارنةً بـ ('0e12345' === '0e98765')؟",
+    options: [
+      "المقارنة المرنة == تعطي true (بسبب تفسيرها كصيغة علمية تساوي صفر)، بينما === تعطي false",
+      "كلاهما يعطي false في PHP 8",
+      "كلاهما يعطي true",
+      "المقارنة == ترمي TypeError في PHP 8"
+    ],
+    answer: 0,
+    ar: "المقارنة المرنة == بتشوف '0e...' كأنها أرقام بالصيغة العلمية (صفر مرفوع لأي أس = 0) فبتعتبرهم متساويين (ثغرة شهيرة في مقارنة الـ hashes). أما === بتقارن النوع والقيمة فبترجع false.",
+    enPitch: "Loose comparison (==) interprets '0e...' strings as scientific notation equal to zero, evaluating to true—a classic hash-comparison vulnerability. Strict comparison (===) checks type and value, returning false."
+  },
+  {
+    id: "php-2",
+    track: "php",
+    topic: "Interfaces vs Traits in PHP OOP",
+    difficulty: "mid",
+    q: "ما هو الفرق المعماري الجوهري بين الـ Interface والـ Trait في PHP؟",
+    options: [
+      "الـ Interface يحدد عقدًا سلوكيًا (Contract) لتحقيق Polymorphism، بينما الـ Trait يوفر إعادة استخدام أفقي للكود (Code Reuse) بين كلاسات غير مرتبطة",
+      "يمكن للكلاس تطبيق أكثر من Interface ولكن Trait واحد فقط",
+      "يمكن إنشاء كائن مباشرة من الـ Trait باستخدام new بينما لا يمكن ذلك مع Interface",
+      "الـ Interface يمكن أن يحتوي على خصائص private بينما الـ Trait لا يمكنه"
+    ],
+    answer: 0,
+    ar: "الـ Interface هو عقد (Contract) بيحدد التوقيعات (Signatures) عشان نحقق Polymorphism و Dependency Inversion. أما الـ Trait فهو آلية نسخ أفقي للكود (Copy-paste في وقت الـ compile) لتفادي تكرار نفس الدوال بين كلاسات مختلفة.",
+    enPitch: "An Interface defines a contract enabling polymorphism and loose coupling, whereas a Trait is a mechanism for horizontal code reuse across unrelated classes without inheritance."
+  },
+  {
+    id: "php-3",
+    track: "php",
+    topic: "RESTful HTTP Methods (PUT vs PATCH)",
+    difficulty: "mid",
+    q: "عند تصميم REST API Endpoint لتحديث رقم هاتف المستخدم فقط دون إرسال كامل بيانات المستخدم، أي HTTP Method هي الأدق دلاليًا؟",
+    options: [
+      "PATCH — لأنها مخصصة للتعديل الجزئي (Partial Update) على المورد",
+      "PUT — لأن PUT مصممة للتعديلات الجزئية",
+      "POST — لأن تحديث الحقول عملية غير متماثلة",
+      "GET — مع تمرير البيانات في الـ Query Parameters"
+    ],
+    answer: 0,
+    ar: "ميثود PUT مصممة لاستبدال الكيان (Resource) بالكامل، بينما PATCH مخصصة للتعديل الجزئي (Partial Update) لحقول محددة فقط.",
+    enPitch: "PUT semantics require replacing the entire resource representation, whereas PATCH is specifically designed for partial updates of selected fields."
+  },
+  {
+    id: "php-4",
+    track: "php",
+    topic: "Web Security (CSRF vs XSS)",
+    difficulty: "senior",
+    q: "ما الفرق بين هجمات CSRF و XSS، وكيف تحمي كوكيز HttpOnly منهما؟",
+    options: [
+      "XSS يحقن JS خبيث في موقعك و HttpOnly يمنع JS من قراءة الكوكي؛ أما CSRF فيخدع متصفح المستخدم لإرسال طلب مزيف، و HttpOnly وحدها لا تمنعه (نحتاج CSRF Token أو SameSite)",
+      "كوكيز HttpOnly تمنع هجمات XSS و CSRF بالكامل",
+      "CSRF يحقن أوامر SQL في الفورم، بينما XSS يسرق كلمات المرور من قاعدة البيانات",
+      "XSS يؤثر على السيرفر فقط، بينما CSRF يؤثر على تطبيقات الموبايل فقط"
+    ],
+    answer: 0,
+    ar: "خاصية HttpOnly بتمنع JavaScript (document.cookie) من قراءة الكوكي فبتحمي التوكن من السرقة عبر XSS. لكن في هجوم CSRF المتصفح بيبعت الكوكي تلقائيًا مع الطلب المزيف، فبنحتاج CSRF Token أو SameSite=Strict/Lax.",
+    enPitch: "HttpOnly prevents JavaScript from reading cookies via XSS, but browsers still attach HttpOnly cookies automatically on cross-site requests—so CSRF requires anti-CSRF tokens or SameSite cookie attributes."
+  },
+
+  // ================= LARAVEL =================
+  {
+    id: "lar-1",
+    track: "laravel",
+    topic: "Eloquent N+1 Query Problem",
+    difficulty: "mid",
+    q: "كيف تحل دالة ->with('author') في Laravel Eloquent مشكلة N+1 عند جلب 100 مقال؟",
+    options: [
+      "تنفذ استعلامين فقط (واحد للمقالات وواحد باستخدام WHERE IN لجلب كل المؤلفين دفعة واحدة) بدلًا من 101 استعلام",
+      "تستخدم SQL INNER JOIN وتدمج كل الأعمدة في جدول واحد",
+      "تخزن جميع المؤلفين في Redis تلقائيًا",
+      "تحمّل بيانات المؤلفين في الخلفية عبر Queue Workers"
+    ],
+    answer: 0,
+    ar: "الـ Eager Loading باستخدام with() بيجمع كل الـ author_ids من الـ 100 بوست، وينفذ استعلام تاني واحد فقط باستخدام WHERE id IN (...) ويربطهم في الذاكرة، فبيقلل الاستعلامات من 101 لـ 2 فقط.",
+    enPitch: "Eager loading with 'with()' collects all foreign keys from the initial query and runs a single 'WHERE IN' query for the related models, reducing 101 queries down to 2."
+  },
+  {
+    id: "lar-2",
+    track: "laravel",
+    topic: "Laravel Service Container (bind vs singleton)",
+    difficulty: "senior",
+    q: "ما الفرق بين $this->app->bind() و $this->app->singleton() داخل Service Provider في Laravel؟",
+    options: [
+      "bind() تنشئ كائنًا (Instance) جديدًا في كل مرة يُطلب فيها من الـ Container، بينما singleton() تنشئه مرة واحدة وتعيد نفس الكائن طوال دورة حياة الـ Request",
+      "bind() تعمل مع الـ Interfaces فقط، بينما singleton() تعمل مع الكلاسات العادية فقط",
+      "singleton() تحفظ الكائن في الذاكرة عبر كل الطلبات المختلفة لجميع المستخدمين",
+      "bind() تخزن الكلاس في OPcache بينما singleton() لا تفعل ذلك"
+    ],
+    answer: 0,
+    ar: "دالة bind() بتعمل object جديد كل مرة تطلب فيها الكلاس من الـ Container. أما singleton() بتعمل instance واحدة بس أول مرة وتعيد استخدامها في باقي دورة حياة الـ Request الواحد.",
+    enPitch: "bind() instantiates a new object on every container resolution, whereas singleton() instantiates it once and reuses that same instance for the remainder of the request lifecycle."
+  },
+  {
+    id: "lar-3",
+    track: "laravel",
+    topic: "Queues, Jobs & Database Transactions",
+    difficulty: "senior",
+    q: "قمت بإرسال SendOrderReceiptJob داخل بلوك DB::transaction(). أحيانًا يلتقط الـ Queue Worker المهمة بسرعة ويرمي 'ModelNotFoundException' للطلب. لماذا يحدث ذلك وكيف تحله؟",
+    options: [
+      "الـ Worker عالج المهمة قبل أن تعمل قاعدة البيانات COMMIT للـ Transaction؛ الحل هو استخدام ->afterCommit() عند عمل dispatch",
+      "الـ Queue Workers لا يمكنها القراءة من قاعدة البيانات الرئيسية",
+      "سمة SerializesModels تقوم بحذف السجل بعد الإرسال",
+      "يجب استخدام sync driver دائمًا عند استخدام DB::transaction()"
+    ],
+    answer: 0,
+    ar: "الـ Worker أسرع من الـ Commit! الـ Job اتبعت لـ Redis والـ Worker سحبه قبل ما الداتابيز تعمل COMMIT للـ Transaction، فملقاش الصف في الجدول. الحل هو استدعاء ->afterCommit() عند عمل dispatch.",
+    enPitch: "A race condition occurs when the worker picks up the job before the database transaction commits. Calling '->afterCommit()' ensures the job is only pushed to the queue after the transaction succeeds."
+  },
+  {
+    id: "lar-4",
+    track: "laravel",
+    topic: "Mass Assignment Protection",
+    difficulty: "mid",
+    q: "لماذا يرمي Laravel استثناء MassAssignmentException إذا مررت $request->all() إلى User::create() دون ضبط $fillable أو $guarded؟",
+    options: [
+      "لحماية التطبيق من قيام مهاجم بحقن أعمدة حساسة مثل is_admin أو role ضمن بيانات الطلب",
+      "لأن Eloquent لا يستطيع إدخال أكثر من 5 أعمدة في المرة الواحدة",
+      "لأن $request->all() تُرجع نص JSON بدلًا من Array",
+      "لفرض قيود المفاتيح الأجنبية (Foreign Keys) في قاعدة البيانات"
+    ],
+    answer: 0,
+    ar: "حماية ضد ثغرة Mass Assignment: لو يوزر بعت حقل إضافي في الـ Request زي is_admin=1 أو balance=99999، لارافيل بيمنع تمريره للداتابيز إلا لو انت مصرح بالحقل ده في $fillable.",
+    enPitch: "Mass assignment protection prevents malicious users from injecting unauthorized attributes like 'is_admin' or 'role' into request payloads to overwrite protected database columns."
+  },
+  {
+    id: "lar-5",
+    track: "laravel",
+    topic: "Gates vs Policies",
+    difficulty: "mid",
+    q: "متى يُفضل تنظيم منطق الصلاحيات داخل Laravel Policy بدلًا من استخدام Gates منفصلة؟",
+    options: [
+      "عندما تكون قواعد الصلاحيات مرتبطة بـ Model محدد وعمليات الـ CRUD الخاصة به (view, create, update, delete)",
+      "عند التحقق من صلاحيات عامة غير مرتبطة بأي Model (مثل دخول لوحة تحكم الأدمن)",
+      "فقط عند استخدام API Tokens بدلًا من الـ Sessions",
+      "عند الرغبة في تجاوز الـ Authentication Middleware"
+    ],
+    answer: 0,
+    ar: "الـ Policies مصممة لتنظيم صلاحيات CRUD المرتبطة بـ Model معين (زي PostPolicy أو OrderPolicy). أما الـ Gates فهي أنسب للصلاحيات العامة اللي مش مرتبطة بـ Model محدد.",
+    enPitch: "Policies organize authorization cleanly around a specific Eloquent model's resource actions (view, update, delete), whereas Gates are ideal for standalone actions not tied to a particular model."
+  },
+
+  // ================= DATABASE, REDIS & ARCHITECTURE =================
+  {
+    id: "db-1",
+    track: "db_arch",
+    topic: "Composite Indexes (Leftmost Prefix Rule)",
+    difficulty: "senior",
+    q: "أنشأت فهرسًا مركبًا (Composite Index) على الأعمدة (tenant_id, status, created_at). أي استعلام من التالي لن يتمكن من الاستفادة من هذا الفهرس بكفاءة؟",
+    options: [
+      "SELECT * FROM orders WHERE status = 'paid' ORDER BY created_at DESC",
+      "SELECT * FROM orders WHERE tenant_id = 5",
+      "SELECT * FROM orders WHERE tenant_id = 5 AND status = 'paid'",
+      "SELECT * FROM orders WHERE tenant_id = 5 AND status = 'paid' AND created_at > '2026-01-01'"
+    ],
+    answer: 0,
+    ar: "قاعدة الـ Leftmost Prefix في الـ B+Tree: الفهرس المركب يبدأ بـ tenant_id. لو بحثت بـ status و created_at من غير tenant_id، الداتابيز مش هتقدر تستخدم الفهرس بكفاءة وهتعمل Full Table Scan.",
+    enPitch: "Because B+Tree composite indexes follow the leftmost prefix rule, querying 'status' without the leading 'tenant_id' column skips the index and triggers a full table scan."
+  },
+  {
+    id: "db-2",
+    track: "db_arch",
+    topic: "Concurrency Control & Race Conditions",
+    difficulty: "senior",
+    q: "طلبان متزامنان في نفس اللحظة يحاولان شراء آخر قطعة متبقية في المخزون (stock = 1). كيف تمنع بيع القطعة مرتين وتحول المخزون للسالب في Laravel/SQL؟",
+    options: [
+      "استخدام Pessimistic Locking داخل Transaction عبر lockForUpdate()، أو تحديث شرطي ذري: WHERE id = ? AND stock > 0",
+      "التحقق بـ if ($product->stock > 0) في كود PHP قبل استدعاء $product->decrement('stock')",
+      "وضع كود الحفظ داخل بلوك try/catch",
+      "إضافة فهرس B-Tree عادي على عمود stock"
+    ],
+    answer: 0,
+    ar: "فحص الشرط في PHP لوحده بيعمل Race Condition (TOCTOU). الحل الاحترافي إما Pessimistic Lock بـ lockForUpdate() جوه Transaction، أو Atomic Conditional Update (UPDATE products SET stock = stock - 1 WHERE id = ? AND stock > 0) وفحص عدد الصفوف المتأثرة.",
+    enPitch: "Checking stock in PHP creates a TOCTOU race condition. We prevent overselling either with pessimistic row locking (lockForUpdate inside a transaction) or an atomic conditional update checking affected rows."
+  },
+  {
+    id: "db-3",
+    track: "db_arch",
+    topic: "Offset Pagination vs Cursor Pagination",
+    difficulty: "senior",
+    q: "لماذا يصبح الترقيم التقليدي (LIMIT 20 OFFSET 100000) بطيئًا جدًا في الجداول الضخمة، وكيف يحل Cursor Pagination هذه المشكلة؟",
+    options: [
+      "OFFSET يجبر قاعدة البيانات على قراءة وتجاهل 100,000 صف أولاً، بينما Cursor Pagination يستخدم شرط WHERE مفهرس للقفز مباشرة في O(log N)",
+      "OFFSET يقوم بقفل الجدول بالكامل أثناء القراءة",
+      "Cursor Pagination يخزن جميع الصفحات في localStorage بالمتصفح",
+      "OFFSET لا يمكن دمجه مع جملة ORDER BY"
+    ],
+    answer: 0,
+    ar: "في OFFSET 100000، الداتابيز بتضطر تقرا وترتب 100,020 صف وبعدين ترمي أول 100,000! أما الـ Cursor Pagination بيستخدم WHERE id < cursor مع الفهرس فبينط مباشرة للمكان المطلوب في أجزاء من الثانية.",
+    enPitch: "Large OFFSET values still force the database to scan and discard all preceding rows. Cursor pagination uses an indexed WHERE comparison on the last seen pointer, achieving fast O(log N) seeks."
+  },
+  {
+    id: "db-4",
+    track: "db_arch",
+    topic: "Cache Stampede & Atomic Locks",
+    difficulty: "senior",
+    q: "عند انتهاء صلاحية مفتاح Cache عليه ضغط عالٍ جدًا، آلاف الطلبات المتزامنة تخطئ الكاش وتضرب قاعدة البيانات دفعة واحدة (Cache Stampede). كيف تمنع ذلك في Laravel/Redis؟",
+    options: [
+      "استخدام Cache::lock() (قفل ذري) أو Cache::flexible() بحيث يقوم Worker واحد فقط بإعادة بناء الكاش بينما ينتظر الباقون أو يأخذون نسخة مؤقتة",
+      "تعطيل خاصية الحفظ على القرص (AOF/RDB) في Redis",
+      "استخدام Cache::flush() مع كل طلب",
+      "التحويل من Redis إلى File Cache Driver"
+    ],
+    answer: 0,
+    ar: "ظاهرة الـ Cache Stampede بتحصل لما الكاش يقع فجأة وكل الترافيك يضرب الداتابيز في نفس اللحظة. الحل هو Atomic Lock (Cache::lock) بحيث request واحد بس يعيد بناء الكاش، أو Stale-While-Revalidate (Cache::flexible).",
+    enPitch: "To prevent a cache stampede, we use Redis atomic locks (Cache::lock) so only a single process recomputes the cache entry, or stale-while-revalidate (Cache::flexible) to serve stale data while refreshing asynchronously."
+  },
+  {
+    id: "db-5",
+    track: "db_arch",
+    topic: "SOLID Principles — Dependency Inversion",
+    difficulty: "mid",
+    q: "تريد أن يدعم CheckoutService بوابة دفع Stripe اليوم، وتتمكن غدًا من إضافة Moyasar أو Paymob دون تعديل كود CheckoutService نفسه. أي مبدأ SOLID يطبق ذلك؟",
+    options: [
+      "Dependency Inversion Principle (الاعتماد على PaymentGatewayInterface مربوط في الـ Service Container بدلًا من كلاس Stripe مباشر)",
+      "Interface Segregation Principle",
+      "Liskov Substitution Principle فقط",
+      "Single Inheritance Principle"
+    ],
+    answer: 0,
+    ar: "مبدأ Dependency Inversion (مع Open/Closed): الـ CheckoutService يعتمد على PaymentGatewayInterface مش على كلاس Stripe مباشرة، ونربط التنفيذ الفعلي في الـ Service Container.",
+    enPitch: "Dependency Inversion Principle: CheckoutService should depend on a PaymentGatewayInterface abstraction rather than a concrete Stripe SDK, letting us swap gateways like Moyasar via container bindings."
+  }
+];
+
+// State
+let activeQuestions = [];
+let currentIndex = 0;
+let userAnswers = {};
+let userNotes = {};
+let checkedState = {};
+let timerInterval = null;
+let secondsRemaining = 0;
+
+// DOM Elements
+const setupScreen = document.getElementById('setupScreen');
+const quizScreen = document.getElementById('quizScreen');
+const resultsScreen = document.getElementById('resultsScreen');
+
+document.querySelectorAll('.track-option input').forEach(cb => {
+  cb.addEventListener('change', () => {
+    cb.closest('.track-option').classList.toggle('selected', cb.checked);
+  });
+});
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  const selectedTracks = Array.from(document.querySelectorAll('.track-option input:checked')).map(i => i.value);
+  if (selectedTracks.length === 0) {
+    alert('اختار مسار واحد على الأقل عشان تبدأ الانترفيو!');
+    return;
+  }
+
+  const diff = document.getElementById('difficultyFilter').value;
+  let pool = QUESTION_BANK.filter(q => selectedTracks.includes(q.track));
+  if (diff !== 'all') {
+    pool = pool.filter(q => q.difficulty === diff);
+  }
+
+  if (pool.length === 0) {
+    alert('مفيش أسئلة مطابقة للفلتر ده، جرب تختار مستوى صعوبة "ميكس".');
+    return;
+  }
+
+  const countVal = document.getElementById('questionCount').value;
+  pool = shuffle(pool);
+  activeQuestions = countVal === 'all' ? pool : pool.slice(0, parseInt(countVal, 10));
+
+  startSession();
+});
+
+function startSession() {
+  currentIndex = 0;
+  userAnswers = {};
+  userNotes = {};
+  checkedState = {};
+
+  setupScreen.classList.add('hidden');
+  resultsScreen.classList.add('hidden');
+  quizScreen.classList.remove('hidden');
+
+  document.getElementById('qTotal').textContent = activeQuestions.length;
+  secondsRemaining = Math.ceil(activeQuestions.length * 90);
+  startTimer();
+  renderQuestion();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    secondsRemaining--;
+    if (secondsRemaining <= 0) {
+      clearInterval(timerInterval);
+      finishInterview();
+      return;
+    }
+    updateTimerUI();
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const mins = Math.floor(secondsRemaining / 60);
+  const secs = secondsRemaining % 60;
+  document.getElementById('timerDisplay').textContent =
+    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function renderQuestion() {
+  const q = activeQuestions[currentIndex];
+  const mode = document.getElementById('feedbackMode').value;
+  const isChecked = !!checkedState[q.id];
+
+  document.getElementById('qCurrent').textContent = currentIndex + 1;
+  const pct = ((currentIndex + 1) / activeQuestions.length) * 100;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+
+  let score = 0;
+  activeQuestions.forEach(item => {
+    if (checkedState[item.id] && userAnswers[item.id] === item.answer) score++;
+  });
+  document.getElementById('liveScore').textContent = score;
+
+  const isFrontend = ['js', 'react', 'nextjs'].includes(q.track);
+  const trackNames = {
+    js: 'JavaScript',
+    react: 'React',
+    nextjs: 'Next.js',
+    php: 'PHP & Security',
+    laravel: 'Laravel',
+    db_arch: 'DB, Redis & Arch'
+  };
+  document.getElementById('qMeta').innerHTML = `
+    <span class="tag ${isFrontend ? 'cat-frontend' : 'cat-backend'}">${trackNames[q.track]}</span>
+    <span class="tag">${q.topic}</span>
+    <span class="tag ${q.difficulty === 'senior' ? 'lvl-senior' : ''}">${q.difficulty === 'senior' ? 'مستوى Senior' : 'مستوى Mid-Level'}</span>
+  `;
+
+  document.getElementById('qText').textContent = q.q;
+
+  const codeEl = document.getElementById('qCode');
+  if (q.code) {
+    codeEl.textContent = q.code;
+    codeEl.classList.remove('hidden');
+  } else {
+    codeEl.classList.add('hidden');
+  }
+
+  if (!q._shuffledOptions) {
+    const indexed = q.options.map((text, idx) => ({ text, origIdx: idx }));
+    q._shuffledOptions = shuffle(indexed);
+  }
+
+  const optionsList = document.getElementById('optionsList');
+  optionsList.innerHTML = '';
+  const letters = ['أ', 'ب', 'ج', 'د'];
+
+  q._shuffledOptions.forEach((optObj, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    const selectedOrig = userAnswers[q.id];
+
+    if (selectedOrig === optObj.origIdx) {
+      btn.classList.add('selected');
+    }
+
+    if (isChecked) {
+      btn.disabled = true;
+      if (optObj.origIdx === q.answer) {
+        btn.classList.add('correct');
+      } else if (selectedOrig === optObj.origIdx && optObj.origIdx !== q.answer) {
+        btn.classList.add('wrong');
+      }
+    }
+
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${escapeHtml(optObj.text)}</span>`;
+    btn.addEventListener('click', () => {
+      if (isChecked) return;
+      userAnswers[q.id] = optObj.origIdx;
+      renderQuestion();
+    });
+    optionsList.appendChild(btn);
+  });
+
+  const noteInput = document.getElementById('userNote');
+  noteInput.value = userNotes[q.id] || '';
+  noteInput.oninput = () => { userNotes[q.id] = noteInput.value; };
+
+  const expBox = document.getElementById('explanationBox');
+  if (isChecked) {
+    document.getElementById('explanationAr').textContent = q.ar;
+    document.getElementById('englishPitch').innerHTML = `<strong>🎙️ How to say it in English:</strong> "${escapeHtml(q.enPitch)}"`;
+    expBox.classList.add('visible');
+  } else {
+    expBox.classList.remove('visible');
+  }
+
+  document.getElementById('prevBtn').disabled = currentIndex === 0;
+
+  const checkBtn = document.getElementById('checkBtn');
+  if (mode === 'instant' && !isChecked) {
+    checkBtn.classList.remove('hidden');
+  } else {
+    checkBtn.classList.add('hidden');
+  }
+
+  const isLast = currentIndex === activeQuestions.length - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('finishBtn').classList.toggle('hidden', !isLast);
+}
+
+document.getElementById('checkBtn').addEventListener('click', () => {
+  const q = activeQuestions[currentIndex];
+  if (userAnswers[q.id] === undefined) {
+    alert('اختار إجابة الأول قبل ما تأكد!');
+    return;
+  }
+  checkedState[q.id] = true;
+  renderQuestion();
+});
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (currentIndex < activeQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
+});
+
+document.getElementById('finishBtn').addEventListener('click', finishInterview);
+
+function finishInterview() {
+  clearInterval(timerInterval);
+  quizScreen.classList.add('hidden');
+  resultsScreen.classList.remove('hidden');
+
+  let correctCount = 0;
+  const trackStats = {};
+  const trackLabels = {
+    js: 'JavaScript',
+    react: 'React',
+    nextjs: 'Next.js',
+    php: 'PHP & Security',
+    laravel: 'Laravel',
+    db_arch: 'DB & Architecture'
+  };
+
+  activeQuestions.forEach(q => {
+    if (!trackStats[q.track]) trackStats[q.track] = { total: 0, correct: 0 };
+    trackStats[q.track].total++;
+    if (userAnswers[q.id] === q.answer) {
+      correctCount++;
+      trackStats[q.track].correct++;
+    }
+  });
+
+  const pct = Math.round((correctCount / activeQuestions.length) * 100);
+  document.getElementById('finalPct').textContent = `${pct}%`;
+  document.getElementById('finalFraction').textContent = `${correctCount} / ${activeQuestions.length}`;
+
+  const verdictEl = document.getElementById('finalVerdict');
+  const adviceEl = document.getElementById('finalAdvice');
+  if (pct >= 85) {
+    verdictEl.textContent = 'أداء ممتاز — جاهز لانترفيو Senior Full-Stack 🔥';
+    adviceEl.textContent = 'مستواك التقني قوي جدًا. ركّز دلوقتي على قراءة الـ English Pitch بصوت عالي عشان تعبر عن أفكارك بنفس القوة بالإنجليزي.';
+  } else if (pct >= 65) {
+    verdictEl.textContent = 'مستوى جيد جدًا — محتاج تظبيط بعض التفاصيل 💪';
+    adviceEl.textContent = 'الأساسيات عندك قوية، راجع الأسئلة اللي غلطت فيها تحت وعيدها تاني لحد ما تقفلها 100%.';
+  } else {
+    verdictEl.textContent = 'بداية كويسة — محتاج مراجعة مركزة على المفاهيم دي 📚';
+    adviceEl.textContent = 'ممتاز إنك اكتشفت النقط دي دلوقتي قبل الانترفيو الحقيقي. اقرأ الشرح تحت كل سؤال وجرب تعيد الأسئلة الغلط.';
+  }
+
+  const breakdownEl = document.getElementById('trackBreakdown');
+  breakdownEl.innerHTML = '';
+  Object.entries(trackStats).forEach(([track, st]) => {
+    const tPct = Math.round((st.correct / st.total) * 100);
+    breakdownEl.innerHTML += `
+      <div class="stat-card">
+        <div class="lbl">${trackLabels[track]}</div>
+        <div class="val" style="color:${tPct >= 70 ? 'var(--success)' : 'var(--warning)'}">${st.correct}/${st.total} (${tPct}%)</div>
+      </div>
+    `;
+  });
+
+  const wrongQuestions = activeQuestions.filter(q => userAnswers[q.id] !== q.answer);
+  const retakeBtn = document.getElementById('retakeWrongBtn');
+  if (wrongQuestions.length === 0) {
+    retakeBtn.classList.add('hidden');
+  } else {
+    retakeBtn.classList.remove('hidden');
+    retakeBtn.textContent = `إعادة الأسئلة الغلط فقط (${wrongQuestions.length} سؤال) ↻`;
+    retakeBtn.onclick = () => {
+      activeQuestions = shuffle(wrongQuestions);
+      activeQuestions.forEach(q => delete q._shuffledOptions);
+      startSession();
+    };
+  }
+
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+  activeQuestions.forEach((q, idx) => {
+    const isCorrect = userAnswers[q.id] === q.answer;
+    const userChoiceText = userAnswers[q.id] !== undefined ? q.options[userAnswers[q.id]] : 'لم يتم الإجابة';
+    const correctText = q.options[q.answer];
+    const note = userNotes[q.id];
+
+    reviewList.innerHTML += `
+      <div class="review-item ${isCorrect ? 'is-correct' : 'is-wrong'}">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px; color:var(--text-dim);">
+          <span>سؤال #${idx + 1} &middot; ${q.topic}</span>
+          <strong style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">${isCorrect ? '✔ إجابة صحيحة' : '✘ إجابة خاطئة'}</strong>
+        </div>
+        <div style="direction:rtl; text-align:right; font-weight:700; margin-bottom:10px; font-family:'Tajawal',sans-serif; font-size:16px;">${escapeHtml(q.q)}</div>
+        <div style="font-size:14.5px; margin-bottom:6px; direction:rtl; text-align:right;">
+          <span style="color:var(--text-dim)">إجابتك:</span>
+          <span style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">${escapeHtml(userChoiceText)}</span>
+        </div>
+        ${!isCorrect ? `
+        <div style="font-size:14.5px; margin-bottom:10px; direction:rtl; text-align:right;">
+          <span style="color:var(--text-dim)">الإجابة الصحيحة:</span>
+          <span style="color:var(--success)">${escapeHtml(correctText)}</span>
+        </div>` : ''}
+        ${note ? `<div style="background:var(--bg); padding:10px; border-radius:8px; font-size:13.5px; margin-bottom:10px; direction:rtl; text-align:right;"><strong>ملاحظتك:</strong> ${escapeHtml(note)}</div>` : ''}
+        <p style="font-size:14.5px; line-height:1.7; color:var(--text); margin-bottom:8px;">${escapeHtml(q.ar)}</p>
+        <div style="direction:ltr; text-align:left; font-size:13px; color:var(--accent-react);"><strong>🎙️ English Pitch:</strong> "${escapeHtml(q.enPitch)}"</div>
+      </div>
+    `;
+  });
+}
+
+document.getElementById('newSessionBtn').addEventListener('click', () => {
+  resultsScreen.classList.add('hidden');
+  setupScreen.classList.remove('hidden');
+});
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+</body>
+</html>
