@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript, React & Next.js Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0e0c17;
+    --bg-elev: #161320;
+    --card: #1a1728;
+    --card-hover: #201c30;
+    --border: #2c2740;
+    --border-soft: #23202f;
+    --text: #ece9f5;
+    --text-dim: #9891ad;
+    --text-faint: #6b6480;
+    --php: #f0d84f;
+    --php-soft: rgba(240,216,79,0.12);
+    --laravel: #61dafb;
+    --laravel-soft: rgba(97,218,251,0.13);
+    --stage1: #f0d84f;
+    --stage2: #61dafb;
+    --stage2-soft: rgba(97,218,251,0.12);
+    --stage3: #a78bfa;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(136,146,216,0.10), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 85% 0%, rgba(255,91,69,0.08), transparent 60%);
+    color: var(--text);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    padding-bottom: 80px;
+  }
+  .wrap{ max-width:1400px; margin:0 auto; padding: 0 28px; }
+
+  /* HEADER */
+  header{ padding: 56px 28px 36px; text-align:center; position:relative; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--text-faint); margin-bottom:18px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background: var(--laravel); box-shadow:0 0 10px var(--laravel); }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size: clamp(32px, 5.4vw, 58px);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    max-width: 900px;
+    margin: 0 auto 16px;
+  }
+  h1 .accent-php{ color: var(--php); }
+  h1 .accent-laravel{ color: var(--laravel); }
+  .sub{
+    color: var(--text-dim);
+    font-size:16px;
+    max-width:560px;
+    margin: 0 auto 34px;
+    line-height:1.6;
+  }
+
+  .stats-row{
+    display:flex; justify-content:center; gap:0;
+    flex-wrap:wrap;
+    max-width:640px;
+    margin: 0 auto 40px;
+    border:1px solid var(--border-soft);
+    border-radius: 12px;
+    overflow:hidden;
+    background: var(--bg-elev);
+  }
+  .stat{
+    flex:1; min-width:130px;
+    padding:16px 12px;
+    text-align:center;
+    border-right:1px solid var(--border-soft);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:22px; color:var(--text); }
+  .stat .lbl{ font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-faint); margin-top:4px; }
+
+  /* CONTROLS */
+  .controls{
+    max-width: 900px; margin: 0 auto 8px;
+    display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+    justify-content:center;
+  }
+  .search-box{
+    flex:1; min-width:260px; max-width:440px;
+    position:relative;
+  }
+  .search-box input{
+    width:100%;
+    background: var(--bg-elev);
+    border:1px solid var(--border);
+    color: var(--text);
+    padding: 12px 16px 12px 40px;
+    border-radius:10px;
+    font-family:'Inter', sans-serif;
+    font-size:14.5px;
+    outline:none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-box input:focus{ border-color: var(--php); box-shadow: 0 0 0 3px var(--php-soft); }
+  .search-box::before{
+    content:"⌕";
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    color: var(--text-faint); font-size:17px; pointer-events:none;
+  }
+  .btn{
+    background: var(--bg-elev);
+    border:1px solid var(--border);
+    color: var(--text-dim);
+    padding: 11px 18px;
+    border-radius:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    cursor:pointer;
+    transition: all .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ color:var(--text); border-color: var(--text-faint); background: var(--card-hover); }
+  .match-count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--text-faint);
+    min-height:16px;
+    text-align:center;
+    margin: 10px 0 30px;
+  }
+  .match-count b{ color: var(--laravel); }
+
+  .overall-progress{
+    max-width:900px; margin: 22px auto 0;
+    display:flex; align-items:center; gap:14px;
+  }
+  .overall-progress .bar{
+    flex:1; height:8px; border-radius:20px;
+    background: var(--bg-elev);
+    border:1px solid var(--border-soft);
+    overflow:hidden;
+  }
+  .overall-progress .bar-fill{
+    height:100%;
+    width:0%;
+    background: linear-gradient(90deg, var(--php), var(--laravel));
+    transition: width .35s ease;
+  }
+  .overall-progress .pct{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; color: var(--text-dim);
+    white-space:nowrap; min-width:110px; text-align:right;
+  }
+  .overall-progress .pct b{ color: var(--text); }
+
+  /* STAGE HEADERS */
+  .stage{
+    margin-bottom: 54px;
+  }
+  .stage-head{
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom: 22px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .stage-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color: var(--bg);
+    background: var(--stage-color, var(--php));
+    width:28px; height:28px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .stage-title{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:21px; }
+  .stage-desc{ color:var(--text-faint); font-size:13px; margin-left:auto; text-align:right; font-family:'JetBrains Mono', monospace; }
+
+  .branch-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap:16px;
+  }
+
+  /* BRANCH CARD */
+  .branch{
+    background: var(--card);
+    border:1px solid var(--border-soft);
+    border-radius: var(--radius);
+    overflow:hidden;
+    transition: border-color .2s ease;
+    align-self:start;
+  }
+  .branch:hover{ border-color: var(--border); }
+  .branch-head{
+    display:flex; align-items:center; gap:12px;
+    padding: 16px 18px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .branch-head .chev{
+    width:16px; height:16px; flex-shrink:0;
+    color: var(--text-faint);
+    transition: transform .2s ease;
+  }
+  .branch.open .branch-head .chev{ transform: rotate(90deg); }
+  .branch-head .icon{
+    width:8px; height:8px; border-radius:2px;
+    background: var(--stage-color, var(--php));
+    flex-shrink:0;
+    transform: rotate(45deg);
+  }
+  .branch-head .name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15.5px;
+    flex:1;
+  }
+  .branch-head .count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color: var(--text-faint);
+    background: var(--bg-elev);
+    padding:2px 8px;
+    border-radius:20px;
+    white-space:nowrap;
+    transition: color .15s ease;
+  }
+  .branch-head .count.complete{ color: var(--stage-color, var(--php)); }
+  .branch-progress{
+    height:3px;
+    background: var(--border-soft);
+    position:relative;
+    overflow:hidden;
+  }
+  .branch-progress-fill{
+    height:100%;
+    background: var(--stage-color, var(--php));
+    width:0%;
+    transition: width .3s ease;
+  }
+  .branch-body{
+    max-height:0;
+    overflow:hidden;
+    transition: max-height .28s ease;
+  }
+  .branch.open .branch-body{ max-height: 4000px; transition: max-height .5s ease; }
+  .branch-inner{ padding: 0 18px 18px 18px; }
+
+  /* NESTED TREE */
+  ul.tree{ list-style:none; }
+  ul.tree ul.tree{
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px dashed var(--border);
+    margin-top:2px;
+  }
+  .node{ margin: 2px 0; }
+  .node-row{
+    display:flex; align-items:center; gap:8px;
+    padding: 5px 8px;
+    border-radius:6px;
+    cursor:default;
+    font-size:13.5px;
+    color: var(--text-dim);
+    transition: background .12s ease, color .12s ease;
+  }
+  .node-row.has-children{ cursor:pointer; color: var(--text); font-weight:500; }
+  .node-row:hover{ background: var(--bg-elev); color: var(--text); }
+  .node-row .twisty{
+    width:12px; flex-shrink:0; text-align:center;
+    color: var(--text-faint); font-size:10px;
+    transition: transform .15s ease;
+  }
+  .node.open > .node-row .twisty{ transform: rotate(90deg); }
+  .node-row .leaf-dot{
+    width:5px; height:5px; border-radius:50%;
+    background: var(--border); flex-shrink:0;
+  }
+  .node-row.done{ color: var(--text-faint); }
+  .node-row.done .label{ text-decoration: line-through; text-decoration-color: var(--border); }
+  .node-row.done code.inline{ opacity:0.55; }
+
+  .chk{
+    width:15px; height:15px; flex-shrink:0;
+    border:1.5px solid var(--border);
+    border-radius:4px;
+    background: var(--bg-elev);
+    cursor:pointer;
+    position:relative;
+    transition: all .12s ease;
+  }
+  .chk:hover{ border-color: var(--text-faint); }
+  .chk.checked{ background: var(--stage-color, var(--php)); border-color: var(--stage-color, var(--php)); }
+  .chk.checked::after{
+    content:"";
+    position:absolute; left:4px; top:1px;
+    width:4px; height:8px;
+    border:solid var(--bg);
+    border-width:0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .chk.indeterminate{ background: transparent; border-color: var(--stage-color, var(--php)); }
+  .chk.indeterminate::after{
+    content:"";
+    position:absolute; left:3px; top:6px;
+    width:7px; height:2px;
+    background: var(--stage-color, var(--php));
+    border:none;
+  }
+  .node > ul.tree{ max-height:0; overflow:hidden; transition: max-height .25s ease; }
+  .node.open > ul.tree{ max-height:2000px; }
+  code.inline{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color: var(--laravel);
+  }
+  mark{
+    background: var(--laravel-soft);
+    color: var(--laravel);
+    border-radius:3px;
+    padding: 0 2px;
+  }
+  .node-row.dimmed{ opacity:0.25; }
+  .branch.filter-hidden{ display:none; }
+
+  /* INFO ICON */
+  .info-icon{
+    width:18px; height:18px; flex-shrink:0;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color: var(--text-faint);
+    background: transparent;
+    border: 1px solid var(--border);
+    cursor:pointer;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:11px;
+    font-weight:600;
+    transition: all .15s ease;
+    margin-inline-start: auto;
+    flex: 0 0 auto;
+  }
+  .info-icon:hover{
+    color: var(--bg);
+    background: var(--stage-color, var(--php));
+    border-color: var(--stage-color, var(--php));
+  }
+
+  /* MODAL */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background: rgba(6,5,12,0.72);
+    backdrop-filter: blur(3px);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index:1000;
+    padding: 20px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-card{
+    background: var(--card);
+    border:1px solid var(--border);
+    border-radius: 18px;
+    max-width: 660px;
+    width:100%;
+    max-height: 86vh;
+    overflow-y:auto;
+    padding: 30px 32px 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: modalIn .18s ease;
+    direction: rtl;
+  }
+  @keyframes modalIn{
+    from{ opacity:0; transform: translateY(8px) scale(0.98); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  .modal-head{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:16px;
+    margin-bottom:14px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .modal-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:21px;
+    color: var(--text);
+    direction:ltr;
+    text-align:right;
+    line-height:1.3;
+  }
+  .modal-title code{
+    font-family:'JetBrains Mono', monospace;
+    color: var(--laravel);
+    background: var(--laravel-soft);
+    padding: 3px 10px;
+    border-radius:7px;
+    font-size:18px;
+  }
+  .modal-close{
+    width:28px; height:28px; flex-shrink:0;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-dim);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px;
+    line-height:1;
+    transition: all .15s ease;
+  }
+  .modal-close:hover{ color: var(--text); border-color: var(--text-faint); }
+
+  .modal-head-actions{ display:flex; gap:8px; flex-shrink:0; }
+  .modal-edit-btn{
+    width:28px; height:28px; flex-shrink:0;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-dim);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: all .15s ease;
+  }
+  .modal-edit-btn:hover{ color: var(--text); border-color: var(--text-faint); }
+  .modal-edit-btn svg{ width:13px; height:13px; }
+  .modal-edit-btn.active{ color: var(--bg); background: var(--stage-color, var(--php)); border-color: var(--stage-color, var(--php)); }
+
+  .edited-badge{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.04em;
+    color: var(--stage-color, var(--php));
+    background: color-mix(in srgb, var(--stage-color, var(--php)) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--stage-color, var(--php)) 35%, transparent);
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-inline-start: 8px;
+    white-space:nowrap;
+  }
+
+  .edit-form{ direction: rtl; }
+  .edit-field{ margin-bottom:16px; }
+  .edit-field label{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color: var(--text-faint);
+    margin-bottom:8px;
+  }
+  .edit-field textarea, .edit-field input{
+    width:100%;
+    background: var(--bg-elev);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:11px 13px;
+    color: var(--text);
+    font-family:'Tajawal', sans-serif;
+    font-size:14.5px;
+    line-height:1.7;
+    resize:vertical;
+    outline:none;
+  }
+  .edit-field textarea:focus, .edit-field input:focus{
+    border-color: var(--stage-color, var(--php));
+  }
+  .edit-field .code-input{
+    font-family:'JetBrains Mono', monospace;
+    direction:ltr;
+    text-align:left;
+    font-size:13px;
+  }
+  .edit-field .hint{
+    font-family:'Tajawal', sans-serif;
+    font-size:12px;
+    color: var(--text-faint);
+    margin-top:6px;
+  }
+  .edit-actions{
+    display:flex; gap:10px; margin-top:6px;
+  }
+  .edit-save-btn{
+    flex:1;
+    background: var(--stage-color, var(--php));
+    color: var(--bg);
+    border:none;
+    border-radius:10px;
+    padding:11px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    transition: opacity .15s ease;
+  }
+  .edit-save-btn:hover{ opacity:0.88; }
+  .edit-reset-btn{
+    background: transparent;
+    color: var(--laravel);
+    border:1px solid rgba(255,91,69,0.3);
+    border-radius:10px;
+    padding:11px 16px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    cursor:pointer;
+    transition: all .15s ease;
+    white-space:nowrap;
+  }
+  .edit-reset-btn:hover{ background: var(--laravel-soft); }
+  .modal-body{
+    font-family:'Tajawal', sans-serif;
+    font-size:15.5px;
+    line-height:1.9;
+    color: var(--text);
+  }
+  .modal-body code{
+    font-family:'JetBrains Mono', monospace;
+    direction:ltr;
+    display:inline-block;
+    background: var(--bg-elev);
+    color: var(--stage2);
+    padding: 1px 7px;
+    border-radius:5px;
+    font-size:13.5px;
+    unicode-bidi: plaintext;
+  }
+
+  .modal-section{ margin-bottom:22px; }
+  .modal-section:last-child{ margin-bottom:0; }
+  .modal-section-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color: var(--text-faint);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:11px;
+    direction: rtl;
+  }
+  .modal-section-label .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--stage-color, var(--php));
+    flex-shrink:0;
+  }
+  .modal-desc{ color: var(--text); font-size:16px; line-height:1.85; }
+  .modal-points{
+    list-style:none;
+    display:flex; flex-direction:column; gap:11px;
+  }
+  .modal-points li{
+    position:relative;
+    padding-inline-end: 20px;
+    color: var(--text-dim);
+    font-size:15px;
+    line-height:1.7;
+  }
+  .modal-points li::before{
+    content:"◂";
+    position:absolute;
+    right:0; top:2px;
+    color: var(--stage-color, var(--php));
+    font-size:11px;
+  }
+
+  /* CODE BLOCK with syntax highlighting */
+  .modal-example{
+    position:relative;
+    background: #100e1a;
+    border: 1px solid var(--border);
+    border-radius:12px;
+    padding: 18px 18px;
+    direction: ltr;
+    text-align: left;
+    overflow-x:auto;
+  }
+  .modal-example .copy-btn{
+    position:absolute;
+    top:10px; left:10px;
+    width:28px; height:28px;
+    border-radius:7px;
+    border:1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    color: var(--text-faint);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition: all .15s ease;
+    z-index:2;
+  }
+  .modal-example .copy-btn:hover{ color:var(--text); border-color: var(--text-faint); background: rgba(255,255,255,0.07); }
+  .modal-example .copy-btn svg{ width:14px; height:14px; }
+  .modal-example pre{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13.5px;
+    line-height:1.75;
+    white-space:pre;
+    margin:0;
+    padding-left: 38px;
+    color: #d6d3e0;
+  }
+  /* syntax token colors */
+  .tok-kw{ color: #ffb454; font-weight:600; }      /* keywords: function, return, public... */
+  .tok-fn{ color: #ff7edb; }                        /* user/declared function names */
+  .tok-builtin{ color: #5ad4d4; }                   /* built-in function calls */
+  .tok-var{ color: #6fb3ff; }                       /* $variables */
+  .tok-str{ color: #a3e08a; }                        /* strings */
+  .tok-num{ color: #f3e37c; }                        /* numbers */
+  .tok-class{ color: #ffd479; }                      /* Capitalized class/type names */
+  .tok-cmt{ color: #6b6480; font-style:italic; }      /* comments */
+  .tok-punc{ color: #8f8aa3; }                        /* punctuation */
+
+  footer{
+    text-align:center;
+    margin-top:60px;
+    padding-top:28px;
+    border-top:1px solid var(--border-soft);
+    color: var(--text-faint);
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.03em;
+  }
+
+  @media (max-width: 640px){
+    header{ padding: 40px 18px 24px; }
+    .wrap{ padding:0 16px; }
+    .stage-desc{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow"><span class="dot"></span> LEARNING PATH &middot; FRONTEND ENGINEERING</div>
+  <h1><span class="accent-php">JavaScript</span>, <span class="accent-laravel">React</span> &amp; Next.js<br>Roadmap</h1>
+  <p class="sub">13 branches, 3 stages, 290+ topics — من أساسيات الجافاسكريبت لحد React وNext.js في الإنتاج. دوس على أيقونة "؟" جنب أي توبيك عشان تاخد شرح بسيط باللهجة المصرية. تيك التوبيك لما تخلصه — التقدّم بيتحفظ لوحده.</p>
+  <div class="stats-row" id="statsRow"></div>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search topics — e.g. useEffect, closures, server components..." autocomplete="off">
+    </div>
+    <button class="btn" id="expandAllBtn">EXPAND ALL</button>
+    <button class="btn" id="collapseAllBtn">COLLAPSE ALL</button>
+    <button class="btn" id="resetBtn" style="color:var(--laravel); border-color:rgba(255,91,69,0.3);">RESET PROGRESS</button>
+  </div>
+  <div class="overall-progress" id="overallProgress"></div>
+  <div class="match-count" id="matchCount"></div>
+
+  <div id="stages"></div>
+
+  <footer>JavaScript, React &amp; Next.js Roadmap &middot; generated for Momen</footer>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div class="modal-head-actions">
+        <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+        <button class="modal-edit-btn" id="modalEditBtn" title="عدّل الشرح بنفسك">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+        </button>
+      </div>
+      <div class="modal-title" id="modalTitle"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"name": "JavaScript, React & Next.js Roadmap", "children": [{"name": "JavaScript Fundamentals", "children": [{"name": "Variables & Data Types", "children": [{"name": "var", "children": []}, {"name": "let", "children": []}, {"name": "const", "children": []}, {"name": "String", "children": []}, {"name": "Number", "children": []}, {"name": "Boolean", "children": []}, {"name": "Array", "children": []}, {"name": "Object", "children": []}, {"name": "null", "children": []}, {"name": "undefined", "children": []}, {"name": "Symbol", "children": []}, {"name": "BigInt", "children": []}, {"name": "typeof", "children": []}]}, {"name": "Operators", "children": [{"name": "Arithmetic Operators", "children": []}, {"name": "Assignment Operators", "children": []}, {"name": "==", "children": []}, {"name": "===", "children": []}, {"name": "!=", "children": []}, {"name": "!==", "children": []}, {"name": "&&", "children": []}, {"name": "||", "children": []}, {"name": "!", "children": []}, {"name": "??", "children": []}, {"name": "Ternary Operator", "children": []}, {"name": "Spread Operator", "children": []}, {"name": "Rest Operator", "children": []}]}, {"name": "Conditions", "children": [{"name": "if", "children": []}, {"name": "else if", "children": []}, {"name": "else", "children": []}, {"name": "switch", "children": []}, {"name": "Truthy and Falsy", "children": []}]}, {"name": "Loops", "children": [{"name": "for", "children": []}, {"name": "while", "children": []}, {"name": "do while", "children": []}, {"name": "for...of", "children": []}, {"name": "for...in", "children": []}, {"name": "break", "children": []}, {"name": "continue", "children": []}]}, {"name": "Functions", "children": [{"name": "Function Declaration", "children": []}, {"name": "Function Expression", "children": []}, {"name": "Arrow Functions", "children": []}, {"name": "Parameters", "children": []}, {"name": "Default Parameters", "children": []}, {"name": "Rest Parameters", "children": []}, {"name": "Return Values", "children": []}, {"name": "Higher Order Functions", "children": []}, {"name": "Closures", "children": []}, {"name": "IIFE", "children": []}, {"name": "this Keyword", "children": []}]}, {"name": "Arrays", "children": [{"name": "map()", "children": []}, {"name": "filter()", "children": []}, {"name": "reduce()", "children": []}, {"name": "forEach()", "children": []}, {"name": "find()", "children": []}, {"name": "findIndex()", "children": []}, {"name": "some()", "children": []}, {"name": "every()", "children": []}, {"name": "sort()", "children": []}, {"name": "includes()", "children": []}, {"name": "slice()", "children": []}, {"name": "splice()", "children": []}, {"name": "concat()", "children": []}, {"name": "join()", "children": []}, {"name": "Array Destructuring", "children": []}]}, {"name": "Objects", "children": [{"name": "Property Access", "children": []}, {"name": "Object Destructuring", "children": []}, {"name": "Object Spread", "children": []}, {"name": "Object.keys()", "children": []}, {"name": "Object.values()", "children": []}, {"name": "Object.entries()", "children": []}, {"name": "Optional Chaining", "children": []}, {"name": "Computed Property Names", "children": []}, {"name": "Shorthand Properties", "children": []}]}, {"name": "Scope & Hoisting", "children": [{"name": "Global Scope", "children": []}, {"name": "Function Scope", "children": []}, {"name": "Block Scope", "children": []}, {"name": "Hoisting", "children": []}, {"name": "Temporal Dead Zone", "children": []}]}, {"name": "Error Handling", "children": [{"name": "try", "children": []}, {"name": "catch", "children": []}, {"name": "finally", "children": []}, {"name": "throw", "children": []}, {"name": "Error Object", "children": []}, {"name": "Custom Errors", "children": []}]}]}, {"name": "Asynchronous JavaScript", "children": [{"name": "The Event Loop", "children": [{"name": "Call Stack", "children": []}, {"name": "Task Queue", "children": []}, {"name": "Microtask Queue", "children": []}, {"name": "setTimeout", "children": []}, {"name": "setInterval", "children": []}]}, {"name": "Callbacks", "children": [{"name": "Callback Functions", "children": []}, {"name": "Callback Hell", "children": []}]}, {"name": "Promises", "children": [{"name": "Promise Constructor", "children": []}, {"name": "then()", "children": []}, {"name": "catch()", "children": []}, {"name": "finally()", "children": []}, {"name": "Promise.all()", "children": []}, {"name": "Promise.race()", "children": []}, {"name": "Promise.allSettled()", "children": []}, {"name": "Promise Chaining", "children": []}]}, {"name": "Async / Await", "children": [{"name": "async Function", "children": []}, {"name": "await Keyword", "children": []}, {"name": "Error Handling with try/catch", "children": []}, {"name": "Sequential vs Parallel Await", "children": []}]}, {"name": "Fetch API", "children": [{"name": "fetch()", "children": []}, {"name": "Request Options", "children": []}, {"name": "Response Object", "children": []}, {"name": "JSON Parsing", "children": []}, {"name": "Error Handling", "children": []}]}]}, {"name": "DOM & Browser APIs", "children": [{"name": "DOM Selection", "children": [{"name": "getElementById", "children": []}, {"name": "querySelector", "children": []}, {"name": "querySelectorAll", "children": []}]}, {"name": "DOM Manipulation", "children": [{"name": "innerHTML", "children": []}, {"name": "textContent", "children": []}, {"name": "createElement", "children": []}, {"name": "appendChild", "children": []}, {"name": "removeChild", "children": []}, {"name": "classList", "children": []}]}, {"name": "Events", "children": [{"name": "addEventListener", "children": []}, {"name": "Event Object", "children": []}, {"name": "Event Bubbling", "children": []}, {"name": "Event Capturing", "children": []}, {"name": "Event Delegation", "children": []}, {"name": "preventDefault", "children": []}]}, {"name": "Forms", "children": [{"name": "Form Elements", "children": []}, {"name": "Form Validation", "children": []}, {"name": "FormData", "children": []}]}, {"name": "Storage", "children": [{"name": "localStorage", "children": []}, {"name": "sessionStorage", "children": []}, {"name": "Cookies", "children": []}]}]}, {"name": "ES6+ Modern Features", "children": [{"name": "Template Literals", "children": []}, {"name": "Destructuring", "children": []}, {"name": "Spread & Rest", "children": []}, {"name": "Classes", "children": [{"name": "constructor", "children": []}, {"name": "extends", "children": []}, {"name": "super", "children": []}, {"name": "Static Methods", "children": []}, {"name": "Private Fields", "children": []}, {"name": "Getters and Setters", "children": []}]}, {"name": "Modules", "children": [{"name": "export", "children": []}, {"name": "import", "children": []}, {"name": "Default Export", "children": []}, {"name": "Named Export", "children": []}]}, {"name": "Generators & Iterators", "children": [{"name": "function*", "children": []}, {"name": "yield", "children": []}, {"name": "Iterator Protocol", "children": []}]}, {"name": "Map & Set", "children": [{"name": "Map", "children": []}, {"name": "Set", "children": []}, {"name": "WeakMap", "children": []}, {"name": "WeakSet", "children": []}]}, {"name": "Nullish Coalescing", "children": []}, {"name": "Optional Chaining", "children": []}]}, {"name": "React Fundamentals", "children": [{"name": "JSX", "children": [{"name": "JSX Syntax", "children": []}, {"name": "Expressions in JSX", "children": []}, {"name": "Fragments", "children": []}, {"name": "Conditional Rendering", "children": []}, {"name": "Rendering Lists", "children": []}]}, {"name": "Components", "children": [{"name": "Function Components", "children": []}, {"name": "Props", "children": []}, {"name": "Children Prop", "children": []}, {"name": "Component Composition", "children": []}, {"name": "PropTypes", "children": []}]}, {"name": "State", "children": [{"name": "useState", "children": []}, {"name": "State Updates", "children": []}, {"name": "Lifting State Up", "children": []}, {"name": "Immutability", "children": []}]}, {"name": "Events in React", "children": [{"name": "Synthetic Events", "children": []}, {"name": "Event Handlers", "children": []}, {"name": "Passing Arguments", "children": []}]}, {"name": "Forms in React", "children": [{"name": "Controlled Components", "children": []}, {"name": "Uncontrolled Components", "children": []}, {"name": "useRef for Forms", "children": []}]}]}, {"name": "React Hooks", "children": [{"name": "useState", "children": []}, {"name": "useEffect", "children": [{"name": "Dependency Array", "children": []}, {"name": "Cleanup Function", "children": []}, {"name": "Effect Timing", "children": []}]}, {"name": "useContext", "children": []}, {"name": "useRef", "children": []}, {"name": "useMemo", "children": []}, {"name": "useCallback", "children": []}, {"name": "useReducer", "children": []}, {"name": "Custom Hooks", "children": []}, {"name": "Rules of Hooks", "children": []}]}, {"name": "React Patterns & State Management", "children": [{"name": "Composition vs Inheritance", "children": []}, {"name": "Render Props", "children": []}, {"name": "Higher Order Components", "children": []}, {"name": "Compound Components", "children": []}, {"name": "Context API", "children": [{"name": "createContext", "children": []}, {"name": "Provider", "children": []}, {"name": "Consumer", "children": []}]}, {"name": "Prop Drilling", "children": []}, {"name": "Redux Basics", "children": [{"name": "Store", "children": []}, {"name": "Actions", "children": []}, {"name": "Reducers", "children": []}, {"name": "Dispatch", "children": []}]}, {"name": "React Query", "children": []}]}, {"name": "React Performance & Routing", "children": [{"name": "React.memo", "children": []}, {"name": "Code Splitting", "children": []}, {"name": "Lazy Loading", "children": [{"name": "React.lazy", "children": []}, {"name": "Suspense", "children": []}]}, {"name": "Virtualization", "children": []}, {"name": "React Router", "children": [{"name": "Routes and Route", "children": []}, {"name": "Link", "children": []}, {"name": "useNavigate", "children": []}, {"name": "useParams", "children": []}, {"name": "Nested Routes", "children": []}]}]}, {"name": "Next.js Fundamentals", "children": [{"name": "Project Structure", "children": [{"name": "app directory", "children": []}, {"name": "pages directory", "children": []}, {"name": "public folder", "children": []}, {"name": "components folder", "children": []}]}, {"name": "Routing", "children": [{"name": "File-based Routing", "children": []}, {"name": "Pages Router", "children": []}, {"name": "App Router", "children": []}, {"name": "Dynamic Routes", "children": []}, {"name": "Route Groups", "children": []}, {"name": "Catch-all Routes", "children": []}]}, {"name": "Layouts", "children": [{"name": "Root Layout", "children": []}, {"name": "Nested Layouts", "children": []}]}, {"name": "Navigation", "children": [{"name": "Link Component", "children": []}, {"name": "useRouter", "children": []}, {"name": "usePathname", "children": []}]}]}, {"name": "Next.js Rendering", "children": [{"name": "Server-Side Rendering", "children": []}, {"name": "Static Site Generation", "children": []}, {"name": "Incremental Static Regeneration", "children": []}, {"name": "Client-Side Rendering", "children": []}, {"name": "Server Components", "children": []}, {"name": "Client Components", "children": []}, {"name": "Hydration", "children": []}]}, {"name": "Next.js Data Fetching", "children": [{"name": "fetch in Server Components", "children": []}, {"name": "getServerSideProps", "children": []}, {"name": "getStaticProps", "children": []}, {"name": "getStaticPaths", "children": []}, {"name": "Route Handlers", "children": []}, {"name": "Server Actions", "children": []}, {"name": "Caching Strategies", "children": []}]}, {"name": "Next.js App Router Features", "children": [{"name": "loading.js", "children": []}, {"name": "error.js", "children": []}, {"name": "not-found.js", "children": []}, {"name": "Metadata API", "children": []}, {"name": "Middleware", "children": []}, {"name": "Streaming", "children": []}]}, {"name": "Next.js Optimization & Deployment", "children": [{"name": "Image Optimization", "children": []}, {"name": "Font Optimization", "children": []}, {"name": "Script Optimization", "children": []}, {"name": "Environment Variables", "children": []}, {"name": "Bundle Analysis", "children": []}, {"name": "Vercel Deployment", "children": []}]}]};
+const EXPLANATIONS = {"JavaScript Fundamentals": {"d": "الأساسيات اللي أي حاجة تانية في الجافاسكريبت مبنية عليها، من المتغيرات لحد التعامل مع الأخطاء.", "e": null, "p": []}, "Variables & Data Types": {"d": "الطرق اللي بتخزن بيها قيمة في الجافاسكريبت، وأنواع البيانات اللي القيمة دي ممكن تكون منها.", "e": null, "p": []}, "var": {"d": "أقدم طريقة تعريف متغير، نطاقها function مش block، وبتتعمل لها hoisting بقيمة undefined.", "e": "var x = 5;\nif(true){ var x = 10; }\nconsole.log(x); // 10", "p": ["تجنبها في الكود الحديث، استخدم let أو const بدالها عشان مشاكل الـ scope"]}, "let": {"d": "طريقة تعريف متغير نطاقه block، وبتقدر تغيّر قيمته بعدين.", "e": "let count = 0;\ncount = count + 1;", "p": ["استخدمها لأي متغير عارف إنه هيتغيّر قيمته بعدين"]}, "const": {"d": "طريقة تعريف متغير نطاقه block، لكن قيمته ثابتة ومتقدرش تعيد تعيينها بعد التعريف.", "e": "const PI = 3.14;\n// PI = 4; // Error!\n\nconst user = { name: 'Momen' };\nuser.name = 'Ahmed'; // ده مسموح، بتغيّر خاصية جوه الكائن مش المتغير نفسه", "p": ["استخدمها كافتراضي دايمًا، ومتحولش لـ let إلا لما فعلاً محتاج تغيّر المتغير نفسه"]}, "String": {"d": "نوع بيانات للنصوص، أي كلام بين علامتي تنصيص أو backticks.", "e": "const name = \"Momen\";\nconst greeting = `مرحبا ${name}`;", "p": []}, "Number": {"d": "نوع بيانات للأرقام، بما فيها الأعداد الصحيحة والعشرية، مفيش فرق بينهم زي بعض اللغات.", "e": "const price = 99.99;\nconst count = 5;", "p": []}, "Boolean": {"d": "نوع بيانات بيكون إما true أو false، أساسي في أي شرط.", "e": "const isLoggedIn = true;\nif(isLoggedIn){ ... }", "p": []}, "Array": {"d": "قايمة مرتبة من القيم، ممكن تحتوي على أي نوع بيانات حتى مختلط.", "e": "const colors = ['red', 'green', 'blue'];\nconst mixed = [1, 'two', true];", "p": []}, "Object": {"d": "مجموعة من الخصائص (key-value pairs)، بتستخدمه لتمثيل كائن له صفات متعددة.", "e": "const user = {\n  name: 'Momen',\n  role: 'VP Tech'\n};", "p": []}, "null": {"d": "قيمة بتقول عمدًا إن المتغير فاضي أو مفيش فيه حاجة، مختلفة عن undefined.", "e": "let user = null; // فاضي عمدًا لحد ما يتسجل يوزر", "p": []}, "undefined": {"d": "القيمة الافتراضية لأي متغير اتعرف من غير ما يتحدد له قيمة.", "e": "let x;\nconsole.log(x); // undefined", "p": ["الفرق عن null: undefined بتحصل تلقائي، null بتحطها انت عمدًا"]}, "Symbol": {"d": "نوع بيانات بيولّد قيمة فريدة تمامًا، مفيد لما عايز مفتاح object مش هيتصادم مع أي مفتاح تاني.", "e": "const id = Symbol('id');\nconst obj = { [id]: 123 };", "p": []}, "BigInt": {"d": "نوع بيانات للأرقام الكبيرة جدًا اللي نوع Number العادي مش هيقدر يمثلها بدقة.", "e": "const big = 9007199254740993n;", "p": []}, "typeof": {"d": "operator بيرجعلك نوع القيمة كـ string، بتستخدمه للتحقق من نوع متغير وقت التشغيل.", "e": "typeof 'hello'; // \"string\"\ntypeof 5;       // \"number\"\ntypeof true;    // \"boolean\"", "p": ["typeof null بترجع \"object\" وده bug تاريخي في اللغة نفسها، خد بالك منه"]}, "Operators": {"d": "الأدوات اللي بتستخدمها عشان تقارن أو تحسب أو تسند قيم للمتغيرات.", "e": null, "p": []}, "Arithmetic Operators": {"d": "عمليات الحساب العادية.", "e": "const total = price + tax;\nconst rest = 10 % 3; // = 1\nconst power = 2 ** 3; // = 8", "p": []}, "Assignment Operators": {"d": "عمليات بتحط قيمة في متغير.", "e": "let count = 0;\ncount += 1; // زي count = count + 1", "p": []}, "==": {"d": "بيقارن القيمة بس من غير ما يهتم بالنوع، بيحاول يحول الأنواع عشان يقارن.", "e": "'5' == 5 // true", "p": ["الأفضل تتجنبها، النتيجة أحيانًا غير متوقعة بسبب type coercion"]}, "===": {"d": "بيقارن القيمة والنوع مع بعض من غير أي تحويل ضمني.", "e": "'5' === 5 // false", "p": ["الأفضل تستخدمها دايمًا بدل =="]}, "!=": {"d": "عكس ==، بتتأكد إن القيمتين مش متساويين من غير اهتمام بالنوع.", "e": "5 != '6' // true", "p": []}, "!==": {"d": "عكس ===، بتتأكد إن القيمتين مختلفين في القيمة أو النوع.", "e": "5 !== '5' // true", "p": []}, "&&": {"d": "AND المنطقية، الشرط بيبقى صح لو كل الشروط اللي جنبها صح.", "e": "if(age > 18 && isActive){ ... }", "p": []}, "||": {"d": "OR المنطقية، الشرط بيبقى صح لو شرط واحد بس من الاتنين صح.", "e": "const name = user.name || 'Guest';", "p": ["بتستخدم كمان كطريقة قديمة لحط قيمة افتراضية، لكن ?? أدق"]}, "!": {"d": "NOT، بتعكس القيمة المنطقية.", "e": "if(!isActive){ ... }", "p": []}, "??": {"d": "Nullish Coalescing، بترجع القيمة اليمين بس لو الشمال null أو undefined بالظبط.", "e": "const name = user.name ?? 'Guest';\n// لو user.name = '' (فاضية)، هتفضل '' مش 'Guest'", "p": ["أدق من || لأنها مش بتستبدل 0 أو '' أو false، بس null/undefined"]}, "Ternary Operator": {"d": "طريقة مختصرة لـ if/else في سطر واحد.", "e": "const status = isActive ? 'مفعّل' : 'موقوف';", "p": []}, "Spread Operator": {"d": "بتفكك عناصر array أو object لعناصر منفصلة باستخدام ...", "e": "const nums = [1, 2, 3];\nconst copy = [...nums, 4]; // [1,2,3,4]\n\nconst user = { name: 'Momen' };\nconst updated = { ...user, role: 'VP' };", "p": []}, "Rest Operator": {"d": "بتجمع باقي العناصر في array واحد، عكس الـ Spread تمامًا في السياق ده.", "e": "function sum(...numbers){\n  return numbers.reduce((a,b) => a+b, 0);\n}\nsum(1,2,3); // 6", "p": []}, "Conditions": {"d": "الشروط اللي بتخلي الكود ياخد قرار حسب حالة معينة.", "e": null, "p": []}, "if": {"d": "بينفذ كود معين لو الشرط صح.", "e": "if(age >= 18){\n  console.log('كبير');\n}", "p": []}, "else if": {"d": "شرط تاني بتتحقق منه لو الشرط اللي فوقه غلط.", "e": "if(x > 10){}\nelse if(x > 5){}\nelse{}", "p": []}, "else": {"d": "الكود اللي بينفذ لو كل الشروط اللي فوق فشلت.", "e": "if(isActive){}\nelse{ console.log('مش مفعّل'); }", "p": []}, "switch": {"d": "بديل لسلسلة if/else لما عندك قيمة واحدة عايز تقارنها بحالات كتير.", "e": "switch(status){\n  case 'active': console.log('نشط'); break;\n  default: console.log('غير معروف');\n}", "p": ["متنساش break بعد كل case وإلا هيكمل للـ case اللي بعده"]}, "Truthy and Falsy": {"d": "أي قيمة في الجافاسكريبت بتتحول تلقائي لـ true أو false جوه شرط، حتى لو مش boolean أصلاً.", "e": "// Falsy: 0, '', null, undefined, NaN, false\n// كل حاجة تانية truthy\nif('hello'){ } // true\nif(0){ } // false", "p": ["افتكر القيم الـ falsy الستة دي غيبًا، بتتكرر كتير في bugs غير متوقعة"]}, "Loops": {"d": "التكرار، بتستخدمه عشان تنفذ نفس الكود أكتر من مرة.", "e": null, "p": []}, "for": {"d": "loop بتحدد فيه عدد مرات التكرار مسبقًا.", "e": "for(let i = 0; i < 10; i++){\n  console.log(i);\n}", "p": []}, "while": {"d": "بيكرر الكود طول ما الشرط لسه صح.", "e": "while(count < 5){\n  count++;\n}", "p": ["لو نسيت تحدّث الشرط جوه الـ loop هتدخل infinite loop"]}, "do while": {"d": "زي while بس بينفذ الكود مرة واحدة الأول قبل ما يتحقق من الشرط.", "e": "do{\n  console.log(x);\n} while(x < 5);", "p": []}, "for...of": {"d": "بتلف بيها على قيم أي iterable زي array أو string، وبترجعلك القيمة مباشرة.", "e": "for(const color of ['red','green','blue']){\n  console.log(color);\n}", "p": []}, "for...in": {"d": "بتلف بيها على مفاتيح (keys) object، مش قيمه.", "e": "const user = { name: 'Momen', role: 'VP' };\nfor(const key in user){\n  console.log(key, user[key]);\n}", "p": ["استخدم for...of للـ arrays وfor...in للـ objects، متلخبطش بينهم"]}, "break": {"d": "بتوقف الـ loop خالص وتخرج منه فورًا.", "e": "for(const item of items){\n  if(item === 'stop') break;\n}", "p": []}, "continue": {"d": "بتقفز الدورة الحالية وتكمل اللي بعدها.", "e": "for(const item of items){\n  if(item === null) continue;\n}", "p": []}, "Functions": {"d": "بلوك كود له اسم بتقدر تناديه أكتر من مرة، بياخد مدخلات وممكن يرجع نتيجة.", "e": null, "p": []}, "Function Declaration": {"d": "أسلوب تعريف function بكلمة function، بتتعمل لها hoisting بالكامل فتقدر تناديها قبل ما تتعرف في الكود.", "e": "function greet(name){\n  return `مرحبا ${name}`;\n}\ngreet('Momen');", "p": []}, "Function Expression": {"d": "function بتتخزن في متغير، ومبيتعملش لها hoisting زي الـ declaration.", "e": "const greet = function(name){\n  return `مرحبا ${name}`;\n};", "p": []}, "Arrow Functions": {"d": "صيغة مختصرة للـ function باستخدام =>، ومبتاخدش نسختها الخاصة من this.", "e": "const double = (x) => x * 2;\nconst greet = (name) => {\n  return `مرحبا ${name}`;\n};", "p": ["مبتصلحش تستخدمها كـ method جوه object لو محتاج this يشاور على الـ object نفسه"]}, "Parameters": {"d": "الأسماء اللي بتستقبل بيها القيم لما الـ function تتنادى.", "e": "function add(a, b){ return a + b; }", "p": []}, "Default Parameters": {"d": "لو مبعتش قيمة للـ parameter، هياخد القيمة الافتراضية.", "e": "function greet(name = 'Guest'){\n  return `مرحبا ${name}`;\n}\ngreet(); // مرحبا Guest", "p": []}, "Rest Parameters": {"d": "بتجمع كل القيم الزيادة اللي اتبعتت للـ function في array واحد.", "e": "function sum(...numbers){\n  return numbers.reduce((a,b) => a+b);\n}\nsum(1,2,3,4); // 10", "p": []}, "Return Values": {"d": "القيمة اللي الـ function بترجعها بعد ما تخلص شغلها.", "e": "function double(n){ return n * 2; }\n// لو مفيش return، الـ function بترجع undefined تلقائي", "p": []}, "Higher Order Functions": {"d": "function بتاخد function تانية كـ parameter أو بترجع function، زي map وfilter.", "e": "function createMultiplier(factor){\n  return (n) => n * factor;\n}\nconst double = createMultiplier(2);\ndouble(5); // 10", "p": []}, "Closures": {"d": "قدرة الـ function إنها تفتكر المتغيرات اللي كانت حواليها وقت ما اتعرفت، حتى لو الـ function الخارجية خلصت شغلها.", "e": "function counter(){\n  let count = 0;\n  return () => {\n    count++;\n    return count;\n  };\n}\nconst increment = counter();\nincrement(); // 1\nincrement(); // 2", "p": ["أساسية جدًا في الجافاسكريبت، مبنية عليها حاجات كتير زي useState في React"]}, "IIFE": {"d": "Function بتتنفذ فورًا أول ما تتعرف، بدون ما تحتاج تناديها بعدين.", "e": "(function(){\n  console.log('اتنفذت فورًا');\n})();", "p": ["كانت بتستخدم كتير عشان تعزل المتغيرات، دلوقتي الـ modules بتعمل نفس الغرض"]}, "this Keyword": {"d": "بتشاور على الكائن اللي الـ function بتتنفذ في سياقه، وقيمتها بتتغيّر حسب طريقة نداء الـ function.", "e": "const user = {\n  name: 'Momen',\n  greet(){ return `أنا ${this.name}`; }\n};\nuser.greet(); // أنا Momen", "p": ["في arrow functions، this بتاخد قيمتها من السكوب اللي حواليها مش من مكان النداء"]}, "Arrays": {"d": "الـ methods الجاهزة اللي الجافاسكريبت بتوفرها للتعامل مع الـ arrays.", "e": null, "p": []}, "map()": {"d": "بترجع array جديدة فيها نتيجة تطبيق function على كل عنصر.", "e": "const nums = [1, 2, 3];\nconst doubled = nums.map(n => n * 2); // [2,4,6]", "p": []}, "filter()": {"d": "بترجع array جديدة فيها بس العناصر اللي بتحقق شرط معين.", "e": "const nums = [1, 2, 3, 4, 5];\nconst evens = nums.filter(n => n % 2 === 0); // [2,4]", "p": []}, "reduce()": {"d": "بتقلل الـ array لقيمة واحدة عن طريق تجميع العناصر خطوة خطوة.", "e": "const nums = [1, 2, 3, 4];\nconst total = nums.reduce((sum, n) => sum + n, 0); // 10", "p": []}, "forEach()": {"d": "بتنفذ function على كل عنصر في الـ array، من غير ما ترجع array جديدة.", "e": "['a','b','c'].forEach(item => console.log(item));", "p": ["استخدم map لو محتاج array جديدة، forEach لو بس عايز تنفذ فعل"]}, "find()": {"d": "بترجع أول عنصر بيحقق شرط معين، أو undefined لو مفيش.", "e": "const users = [{id:1},{id:2}];\nconst user = users.find(u => u.id === 2);", "p": []}, "findIndex()": {"d": "بترجع index أول عنصر بيحقق شرط معين، أو -1 لو مفيش.", "e": "const idx = [10,20,30].findIndex(n => n === 20); // 1", "p": []}, "some()": {"d": "بترجع true لو عنصر واحد على الأقل بيحقق الشرط.", "e": "[1,2,3].some(n => n > 2); // true", "p": []}, "every()": {"d": "بترجع true لو كل العناصر بتحقق الشرط.", "e": "[1,2,3].every(n => n > 0); // true", "p": []}, "sort()": {"d": "بترتب عناصر الـ array في مكانها، افتراضيًا بترتبهم كـ strings.", "e": "const nums = [10, 1, 21];\nnums.sort((a,b) => a - b); // [1,10,21]", "p": ["من غير compare function، sort() بترتب أبجديًا حتى للأرقام، فـ [10,1,21] بتطلع [1,10,21] غلط، لازم تديها compare function"]}, "includes()": {"d": "بتتأكد هل قيمة موجودة في الـ array ولا لأ.", "e": "[1,2,3].includes(2); // true", "p": []}, "slice()": {"d": "بترجع نسخة من جزء من الـ array من غير ما تغيّر الأصلية.", "e": "const nums = [1,2,3,4,5];\nnums.slice(1,3); // [2,3]", "p": []}, "splice()": {"d": "بتضيف أو تشيل عناصر من الـ array مباشرة، وبتغيّر الأصلية نفسها.", "e": "const nums = [1,2,3,4];\nnums.splice(1, 2); // بيشيل عنصرين من index 1، nums بقت [1,4]", "p": ["خد بالك، splice بتغيّر الـ array الأصلية، عكس slice"]}, "concat()": {"d": "بتدمج أكتر من array في array جديدة.", "e": "[1,2].concat([3,4]); // [1,2,3,4]", "p": []}, "join()": {"d": "بتحول عناصر الـ array لـ string واحد، بفاصل تحدده.", "e": "['a','b','c'].join('-'); // \"a-b-c\"", "p": []}, "Array Destructuring": {"d": "طريقة تستخرج بيها قيم من array وتحطها في متغيرات منفصلة في سطر واحد.", "e": "const [first, second] = ['a', 'b', 'c'];\n// first = 'a', second = 'b'", "p": []}, "Objects": {"d": "طرق التعامل مع الكائنات وقراءة أو تعديل خصائصها.", "e": null, "p": []}, "Property Access": {"d": "طريقتين تقرا بيهم قيمة خاصية جوه object: بالنقطة أو بالأقواس المربعة.", "e": "const user = { name: 'Momen' };\nuser.name;       // 'Momen'\nuser['name'];    // نفس الحاجة، مفيدة لما اسم الخاصية متغير", "p": []}, "Object Destructuring": {"d": "طريقة تستخرج بيها خصائص من object وتحطها في متغيرات مباشرة.", "e": "const user = { name: 'Momen', role: 'VP' };\nconst { name, role } = user;", "p": []}, "Object Spread": {"d": "بتنسخ خصائص object في object جديد، مفيدة لعمل نسخة معدّلة من غير ما تغيّر الأصلي.", "e": "const user = { name: 'Momen' };\nconst updated = { ...user, role: 'VP' };", "p": []}, "Object.keys()": {"d": "بترجع array فيها أسماء كل خصائص الـ object.", "e": "Object.keys({a:1, b:2}); // ['a', 'b']", "p": []}, "Object.values()": {"d": "بترجع array فيها قيم كل خصائص الـ object.", "e": "Object.values({a:1, b:2}); // [1, 2]", "p": []}, "Object.entries()": {"d": "بترجع array فيها أزواج [مفتاح, قيمة] لكل خاصية، مفيدة لما عايز تلف على الاتنين مع بعض.", "e": "Object.entries({a:1, b:2});\n// [['a',1], ['b',2]]", "p": []}, "Optional Chaining": {"d": "بتقرا خاصية جوه object بأمان حتى لو الـ object نفسه أو أي خطوة في السلسلة null أو undefined، بدل ما يطلع error.", "e": "const city = user?.address?.city;\n// لو user أو address مش موجودين، هترجع undefined بدل ما توقّف البرنامج", "p": []}, "Computed Property Names": {"d": "بتستخدم متغير كاسم خاصية جوه object literal، عن طريق أقواس مربعة.", "e": "const key = 'name';\nconst obj = { [key]: 'Momen' }; // { name: 'Momen' }", "p": []}, "Shorthand Properties": {"d": "لو اسم الخاصية زي اسم المتغير بالظبط، تقدر تختصر وتكتبه مرة واحدة.", "e": "const name = 'Momen';\nconst user = { name }; // بدل { name: name }", "p": []}, "Scope & Hoisting": {"d": "فين المتغير متاح تستخدمه، وإزاي الجافاسكريبت بتتعامل مع التعريفات قبل ما تتنفذ فعليًا.", "e": null, "p": []}, "Global Scope": {"d": "المتغير متاح في أي مكان في الكود.", "e": null, "p": ["استخدامها كتير مش أفضل حاجة، بتصعّب تتبع الكود"]}, "Function Scope": {"d": "المتغير (المُعرّف بـ var) متاح جوه الـ function كلها، مش بس جوه الـ block اللي اتعرف فيه.", "e": null, "p": []}, "Block Scope": {"d": "المتغير (المُعرّف بـ let أو const) متاح بس جوه الـ block { } اللي اتعرف فيه.", "e": "if(true){\n  let x = 5;\n}\n// x مش متاحة هنا", "p": []}, "Hoisting": {"d": "الجافاسكريبت بترفع تعريفات المتغيرات والـ functions لأعلى الـ scope قبل ما تنفذ الكود فعليًا.", "e": "console.log(x); // undefined، مش error\nvar x = 5;", "p": ["let وconst بيتعمللهم hoisting برضو، لكن من غير قيمة أولية زي var"]}, "Temporal Dead Zone": {"d": "الفترة من بداية الـ scope لحد سطر تعريف متغير let/const، لو حاولت تستخدمه فيها هيطلع error.", "e": "console.log(x); // ReferenceError\nlet x = 5;", "p": []}, "Error Handling": {"d": "طريقة تتعامل بيها مع الأخطاء اللي ممكن تحصل من غير ما البرنامج يقع.", "e": null, "p": []}, "try": {"d": "البلوك اللي بتحط فيه الكود اللي ممكن يطلع منه خطأ.", "e": "try {\n  JSON.parse(invalidJson);\n}", "p": []}, "catch": {"d": "البلوك اللي بيمسك الخطأ ويتعامل معاه بدل ما البرنامج يقع.", "e": "try {\n  JSON.parse(invalidJson);\n} catch(error) {\n  console.log('حصل خطأ:', error.message);\n}", "p": []}, "finally": {"d": "كود بينفذ دايمًا بعد try/catch سواء حصل error ولا لأ.", "e": "try {\n  fetchData();\n} catch(e) {\n  console.log(e);\n} finally {\n  hideLoadingSpinner();\n}", "p": []}, "throw": {"d": "بترمي error يدويًا عشان توقف التنفيذ العادي وتوديه لـ catch.", "e": "function divide(a, b){\n  if(b === 0) throw new Error('القسمة على صفر ممنوعة');\n  return a / b;\n}", "p": []}, "Error Object": {"d": "الكائن اللي بيتقذف لما يحصل خطأ، فيه message وname وstack trace.", "e": "try {\n  throw new Error('حاجة غلط');\n} catch(e){\n  console.log(e.message); // 'حاجة غلط'\n}", "p": []}, "Custom Errors": {"d": "كلاس بترثه من Error عشان تعمل نوع error خاص بمشروعك.", "e": "class ValidationError extends Error {\n  constructor(message){\n    super(message);\n    this.name = 'ValidationError';\n  }\n}\nthrow new ValidationError('البيانات غلط');", "p": []}, "Asynchronous JavaScript": {"d": "الطريقة اللي الجافاسكريبت بتتعامل بيها مع عمليات بتاخد وقت، زي طلبات الشبكة، من غير ما توقف باقي الكود.", "e": null, "p": []}, "The Event Loop": {"d": "الآلية اللي بتخلي الجافاسكريبت single-threaded تقدر تعالج كود async من غير ما توقف.", "e": null, "p": ["فهمها كويس بيوضحلك ليه setTimeout(fn, 0) مش بينفذ فورًا"]}, "Call Stack": {"d": "المكان اللي الجافاسكريبت بتتبع فيه أنهي function شغالة دلوقتي.", "e": null, "p": []}, "Task Queue": {"d": "الطابور اللي فيه الكود المؤجل زي setTimeout callbacks، بينتظر لحد ما الـ call stack يفضى.", "e": null, "p": []}, "Microtask Queue": {"d": "طابور زي Task Queue بس بينفذ قبله، فيه Promise callbacks.", "e": null, "p": ["Microtasks بتتنفذ كلها قبل ما أي Task تاخد دورها، ده بيفرق في ترتيب التنفيذ"]}, "setTimeout": {"d": "بتأجل تنفيذ function لمدة معينة بالميلي ثانية.", "e": "setTimeout(() => {\n  console.log('بعد 2 ثانية');\n}, 2000);", "p": []}, "setInterval": {"d": "بتكرر تنفيذ function كل مدة معينة لحد ما توقفها.", "e": "const id = setInterval(() => {\n  console.log('كل ثانية');\n}, 1000);\nclearInterval(id); // عشان توقفها", "p": []}, "Callbacks": {"d": "الطريقة القديمة للتعامل مع الكود الغير متزامن، function بتتبعت كـ parameter عشان تتنفذ بعد ما عملية معينة تخلص.", "e": null, "p": []}, "Callback Functions": {"d": "function بتتبعتلك كـ argument عشان تتنفذ لما حاجة معينة تخلص.", "e": "fetchData(function(result){\n  console.log(result);\n});", "p": []}, "Callback Hell": {"d": "لما تحتاج تنفذ كذا عملية async ورا بعض، بتلاقي نفسك بتعشش callbacks جوه بعض بشكل صعب القراءة.", "e": "getUser(id, function(user){\n  getOrders(user.id, function(orders){\n    getDetails(orders[0], function(details){\n      // مبروك، وصلت لأعمق nesting\n    });\n  });\n});", "p": ["Promises وasync/await اتعملوا أساسًا عشان يحلوا المشكلة دي"]}, "Promises": {"d": "كائن بيمثل قيمة هتكون متاحة في المستقبل، نتيجة عملية async.", "e": null, "p": []}, "Promise Constructor": {"d": "بتعمل بيه Promise جديد يدويًا، بتحدد جواه إمتى ينجح (resolve) أو يفشل (reject).", "e": "const promise = new Promise((resolve, reject) => {\n  if(success) resolve('تم!');\n  else reject('حصل خطأ');\n});", "p": []}, "then()": {"d": "بتستقبل بيها القيمة لما الـ Promise تنجح.", "e": "fetchData().then(data => console.log(data));", "p": []}, "catch()": {"d": "بتستقبل بيها الخطأ لو الـ Promise فشلت.", "e": "fetchData()\n  .then(data => console.log(data))\n  .catch(error => console.log(error));", "p": []}, "finally()": {"d": "بتنفذ كود مهما كانت نتيجة الـ Promise، نجحت ولا فشلت.", "e": "fetchData()\n  .then(data => console.log(data))\n  .catch(error => console.log(error))\n  .finally(() => hideSpinner());", "p": []}, "Promise.all()": {"d": "بتستنى كذا Promise يخلصوا كلهم مع بعض، ولو واحد فشل الكل بيفشل.", "e": "Promise.all([fetchUser(), fetchOrders()])\n  .then(([user, orders]) => { ... });", "p": ["استخدمها لما محتاج كل النتايج مع بعض قبل ما تكمل"]}, "Promise.race()": {"d": "بترجع نتيجة أول Promise يخلص، سواء نجح أو فشل.", "e": "Promise.race([fetchData(), timeout(3000)])\n  .then(result => console.log(result));", "p": []}, "Promise.allSettled()": {"d": "بتستنى كل الـ Promises يخلصوا، وبترجعلك نتيجة كل واحد سواء نجح أو فشل من غير ما توقف على أول فشل.", "e": "Promise.allSettled([fetchUser(), fetchOrders()])\n  .then(results => {\n    results.forEach(r => console.log(r.status));\n  });", "p": []}, "Promise Chaining": {"d": "ربط كذا then() ورا بعض، كل واحدة بتاخد نتيجة اللي قبلها.", "e": "fetchUser(id)\n  .then(user => fetchOrders(user.id))\n  .then(orders => console.log(orders));", "p": []}, "Async / Await": {"d": "صيغة أحدث وأوضح للتعامل مع Promises، بتخلي الكود الـ async شكله زي الكود العادي المتزامن.", "e": null, "p": []}, "async Function": {"d": "function بتتعرف بكلمة async، وبترجع Promise تلقائي حتى لو مكتوبة زي كود عادي.", "e": "async function getUser(id){\n  const response = await fetch(`/api/users/${id}`);\n  return response.json();\n}", "p": []}, "await Keyword": {"d": "بتستنى بيها نتيجة Promise قبل ما تكمل الكود اللي بعدها، وبتشتغل بس جوه async function.", "e": "async function getData(){\n  const data = await fetch('/api/data');\n  console.log(data); // متأكد إنها اتحملت خلاص\n}", "p": []}, "Error Handling with try/catch": {"d": "طريقة التعامل مع الأخطاء جوه async/await، بتستخدم try/catch العادية بدل catch().", "e": "async function getData(){\n  try {\n    const res = await fetch('/api/data');\n    return await res.json();\n  } catch(error) {\n    console.log('فشل الطلب:', error);\n  }\n}", "p": []}, "Sequential vs Parallel Await": {"d": "لو كتبت await ورا بعض بيتنفذوا واحد ورا التاني (بطيء)، لو عايزهم مع بعض استخدم Promise.all.", "e": "// متتابع (بطيء): كل واحدة بتستنى اللي قبلها\nconst user = await fetchUser();\nconst orders = await fetchOrders();\n\n// متوازي (أسرع): الاتنين بيتنفذوا مع بعض\nconst [user2, orders2] = await Promise.all([fetchUser(), fetchOrders()]);", "p": []}, "Fetch API": {"d": "الطريقة القياسية في المتصفح لعمل طلبات شبكة (HTTP requests).", "e": null, "p": []}, "fetch()": {"d": "بتبعت بيها طلب لعنوان معين، وبترجع Promise فيها الرد.", "e": "fetch('/api/products')\n  .then(res => res.json())\n  .then(data => console.log(data));", "p": []}, "Request Options": {"d": "الإعدادات اللي بتحطها كـ parameter تاني للـ fetch، زي method وheaders وbody.", "e": "fetch('/api/products', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'موبايل' })\n});", "p": []}, "Response Object": {"d": "الكائن اللي fetch بترجعه، فيه حالة الرد وbody اللي محتاج تحوله بنفسك.", "e": "fetch('/api/products').then(response => {\n  console.log(response.status); // 200\n  console.log(response.ok);     // true\n});", "p": []}, "JSON Parsing": {"d": "تحويل رد الـ fetch من نص خام لـ object جافاسكريبت تقدر تتعامل معاه.", "e": "fetch('/api/products')\n  .then(res => res.json())\n  .then(data => console.log(data));", "p": []}, "DOM & Browser APIs": {"d": "الطرق اللي بتتفاعل بيها الجافاسكريبت مع صفحة HTML في المتصفح.", "e": null, "p": []}, "DOM Selection": {"d": "طرق اختيار عنصر أو مجموعة عناصر من الصفحة عشان تتعامل معاهم.", "e": null, "p": []}, "getElementById": {"d": "بتختار عنصر واحد بالـ id بتاعه.", "e": "const title = document.getElementById('title');", "p": []}, "querySelector": {"d": "بتختار أول عنصر بيطابق CSS selector معين.", "e": "const btn = document.querySelector('.submit-btn');", "p": ["أكتر مرونة من getElementById لأنها بتفهم أي CSS selector"]}, "querySelectorAll": {"d": "بترجع كل العناصر اللي بتطابق CSS selector معين.", "e": "const items = document.querySelectorAll('.list-item');\nitems.forEach(item => console.log(item));", "p": []}, "DOM Manipulation": {"d": "طرق تغيير محتوى أو شكل عناصر الصفحة بالجافاسكريبت.", "e": null, "p": []}, "innerHTML": {"d": "بتقرا أو تحدّد محتوى HTML جوه عنصر.", "e": "element.innerHTML = '<strong>مهم</strong>';", "p": ["احذر منها لو المحتوى جاي من اليوزر، ممكن تفتح ثغرة XSS، استخدم textContent بدالها للنص العادي"]}, "textContent": {"d": "بتقرا أو تحدّد النص جوه عنصر من غير ما تفسّر أي HTML.", "e": "element.textContent = userInput; // آمن حتى لو فيه HTML tags", "p": []}, "createElement": {"d": "بتنشئ عنصر HTML جديد جوه الجافاسكريبت.", "e": "const li = document.createElement('li');\nli.textContent = 'عنصر جديد';", "p": []}, "appendChild": {"d": "بتضيف عنصر كـ child لعنصر تاني في الصفحة.", "e": "const list = document.querySelector('ul');\nlist.appendChild(li);", "p": []}, "removeChild": {"d": "بتشيل عنصر child من عنصر أب.", "e": "list.removeChild(li);", "p": []}, "classList": {"d": "بتتحكم في الـ CSS classes بتاعة عنصر: تضيف، تشيل، تبدّل.", "e": "element.classList.add('active');\nelement.classList.remove('hidden');\nelement.classList.toggle('open');", "p": []}, "Events": {"d": "طريقة التفاعل مع أفعال اليوزر، زي الضغط أو الكتابة.", "e": null, "p": []}, "addEventListener": {"d": "بتربط function بحدث معين على عنصر، عشان تتنفذ لما الحدث ده يحصل.", "e": "button.addEventListener('click', () => {\n  console.log('اتدوس!');\n});", "p": []}, "Event Object": {"d": "الكائن اللي بيتبعت تلقائي للـ event handler، فيه تفاصيل عن الحدث اللي حصل.", "e": "input.addEventListener('input', (event) => {\n  console.log(event.target.value);\n});", "p": []}, "Event Bubbling": {"d": "الحدث بيحصل على عنصر بيصعد ويحصل برضو على العناصر الأب اللي فوقه، من الداخل للخارج.", "e": "// لو دُست على button جوه div، الحدث بيحصل على button الأول وبعدين على div", "p": []}, "Event Capturing": {"d": "عكس الـ bubbling، الحدث بينزل من العنصر الأب لحد العنصر اللي اتدوس عليه، من الخارج للداخل.", "e": "element.addEventListener('click', handler, true); // true = capturing phase", "p": []}, "Event Delegation": {"d": "بدل ما تحط event listener على كل عنصر لوحده، بتحطه على الأب وتستخدم event bubbling عشان تعرف أنهي child اتدوس عليه.", "e": "list.addEventListener('click', (event) => {\n  if(event.target.tagName === 'LI'){\n    console.log('اتدوس على:', event.target.textContent);\n  }\n});", "p": ["مفيدة جدًا لما عندك عناصر بتتضاف ديناميكيًا بعد ما الصفحة تحمل"]}, "preventDefault": {"d": "بتوقف السلوك الافتراضي للمتصفح لحدث معين، زي منع فورم من إنه يعمل reload للصفحة.", "e": "form.addEventListener('submit', (event) => {\n  event.preventDefault();\n  // كمل الـ submit بالجافاسكريبت بدل الطريقة العادية\n});", "p": []}, "Forms": {"d": "طرق التعامل مع فورمات HTML وقراءة بياناتها بالجافاسكريبت.", "e": null, "p": []}, "Form Elements": {"d": "عناصر الفورم اللي بتقرا منها القيم، زي input وselect وtextarea.", "e": "const email = document.querySelector('#email').value;", "p": []}, "Form Validation": {"d": "التحقق من صحة بيانات الفورم قبل ما تبعتها، إما بالمتصفح أو بالجافاسكريبت.", "e": "if(!email.includes('@')){\n  alert('إيميل غير صحيح');\n  return;\n}", "p": []}, "FormData": {"d": "كائن بيخليك تجمع بيانات الفورم كلها بسهولة، خصوصًا لما فيه ملفات مرفوعة.", "e": "const formData = new FormData(formElement);\nfetch('/api/submit', { method: 'POST', body: formData });", "p": []}, "Storage": {"d": "طرق حفظ بيانات في المتصفح نفسه من غير سيرفر.", "e": null, "p": []}, "localStorage": {"d": "تخزين بيانات في المتصفح بتفضل موجودة حتى بعد ما تقفل التاب أو المتصفح.", "e": "localStorage.setItem('theme', 'dark');\nconst theme = localStorage.getItem('theme');", "p": ["بتخزن نصوص بس، لو عايز تخزن object استخدم JSON.stringify/parse"]}, "sessionStorage": {"d": "زي localStorage بس بتتمسح أول ما تقفل التاب.", "e": "sessionStorage.setItem('draft', 'محتوى مؤقت');", "p": []}, "Cookies": {"d": "طريقة قديمة لتخزين بيانات صغيرة، بترتبت مع كل request للسيرفر تلقائي.", "e": "document.cookie = 'lang=ar; max-age=3600';", "p": ["localStorage أسهل للاستخدام لو مش محتاج البيانات تترسل للسيرفر تلقائي"]}, "ES6+ Modern Features": {"d": "الإضافات الحديثة على الجافاسكريبت اللي خلت الكود أنضف وأقصر.", "e": null, "p": []}, "Template Literals": {"d": "طريقة كتابة strings باستخدام backticks بتخليك تحط متغيرات جواها مباشرة.", "e": "const name = 'Momen';\nconst msg = `مرحبا ${name}, عندك ${count} رسايل جديدة`;", "p": []}, "Destructuring": {"d": "استخراج قيم من array أو خصائص من object وحطها في متغيرات مباشرة.", "e": "const { name, role } = user;\nconst [first, second] = list;", "p": []}, "Spread & Rest": {"d": "نفس العلامة (...) بمعنيين مختلفين حسب السياق: spread بتفكك، rest بتجمع.", "e": "// Spread: بتفكك\nconst copy = [...arr];\n// Rest: بتجمع\nfunction sum(...nums){}", "p": []}, "Classes": {"d": "صيغة أوضح لعمل constructor functions والوراثة، بديل حديث لـ prototype القديم.", "e": null, "p": []}, "constructor": {"d": "method بتتنفذ تلقائي لما تعمل instance جديدة من الكلاس.", "e": "class User {\n  constructor(name){\n    this.name = name;\n  }\n}\nconst u = new User('Momen');", "p": []}, "extends": {"d": "بترث بيها كلاس من كلاس تاني.", "e": "class Admin extends User { ... }", "p": []}, "super": {"d": "بتنادي بيها constructor أو method من الكلاس الأب.", "e": "class Admin extends User {\n  constructor(name, level){\n    super(name);\n    this.level = level;\n  }\n}", "p": []}, "Static Methods": {"d": "method بتتنادى من الكلاس نفسه من غير ما تعمل instance.", "e": "class MathHelper {\n  static square(n){ return n * n; }\n}\nMathHelper.square(4); // 16", "p": []}, "Private Fields": {"d": "خصائص بتبدأ بـ # ومتقدرش توصلها من برا الكلاس خالص.", "e": "class Account {\n  #balance = 0;\n  deposit(amount){ this.#balance += amount; }\n}", "p": []}, "Getters and Setters": {"d": "methods بتخليك تتحكم في طريقة قراءة أو تعديل خاصية زي إنها property عادية.", "e": "class Circle {\n  constructor(radius){ this.radius = radius; }\n  get area(){ return Math.PI * this.radius ** 2; }\n}\nconst c = new Circle(5);\nc.area; // بتتنادى من غير ()", "p": []}, "Modules": {"d": "طريقة تقسّم بيها الكود لملفات منفصلة وتشارك الكود بينهم.", "e": null, "p": []}, "export": {"d": "بتصدّر بيها متغير أو function أو كلاس عشان ملفات تانية تقدر تستورده.", "e": "// math.js\nexport function add(a, b){ return a + b; }", "p": []}, "import": {"d": "بتستورد بيها حاجة اتعملها export من ملف تاني.", "e": "// app.js\nimport { add } from './math.js';\nadd(2, 3); // 5", "p": []}, "Default Export": {"d": "كل ملف ممكن يكون له export واحد بس default، بتستورده من غير أقواس مجعدة.", "e": "// User.js\nexport default class User { ... }\n\n// app.js\nimport User from './User.js';", "p": []}, "Named Export": {"d": "export بيتصدّر باسمه، وممكن يكون فيه أكتر من واحد في نفس الملف.", "e": "export const PI = 3.14;\nexport function add(a,b){ return a+b; }\n\nimport { PI, add } from './utils.js';", "p": []}, "Generators & Iterators": {"d": "طريقة خاصة تتحكم فيها في تدفق التنفيذ، بتقدر توقف وتكمل function وقت ما تحب.", "e": null, "p": []}, "function*": {"d": "طريقة تعريف generator function، بترجع iterator بدل ما تنفذ الكود مرة واحدة.", "e": "function* countUp(){\n  yield 1;\n  yield 2;\n  yield 3;\n}", "p": []}, "yield": {"d": "بتوقف تنفيذ الـ generator وترجع قيمة، وبتكمل من نفس المكان لما تتنادى تاني.", "e": "const gen = countUp();\ngen.next().value; // 1\ngen.next().value; // 2", "p": []}, "Iterator Protocol": {"d": "القواعد اللي بتخلي أي كائن قابل للف عليه بـ for...of، عن طريق method اسمها Symbol.iterator.", "e": null, "p": []}, "Map & Set": {"d": "أنواع بيانات جديدة لتخزين مجموعات من القيم، بديل أحيانًا أفضل من الـ objects والـ arrays.", "e": null, "p": []}, "Map": {"d": "تخزين key-value، بس المفتاح ممكن يكون أي نوع بيانات مش نص بس زي الـ object العادي.", "e": "const map = new Map();\nmap.set('name', 'Momen');\nmap.get('name'); // 'Momen'", "p": []}, "Set": {"d": "تخزين مجموعة قيم فريدة من غير تكرار.", "e": "const set = new Set([1, 2, 2, 3]);\n// Set(3) {1, 2, 3}", "p": ["مفيدة جدًا لإزالة التكرار من array: [...new Set(arr)]"]}, "WeakMap": {"d": "زي Map بس المفاتيح لازم تكون objects، والـ garbage collector بيقدر يمسحها لو محدش بيستخدمها.", "e": null, "p": []}, "WeakSet": {"d": "زي Set بس بتخزن objects بس، ونفس فكرة الـ garbage collection بتاعة WeakMap.", "e": null, "p": []}, "Nullish Coalescing": {"d": "?? بترجع القيمة اليمين بس لو الشمال null أو undefined بالظبط.", "e": "const name = user.name ?? 'Guest';", "p": []}, "React Fundamentals": {"d": "الأساسيات اللي أي تطبيق React مبني عليها.", "e": null, "p": []}, "JSX": {"d": "صيغة بتخليك تكتب حاجة شكلها HTML جوه الجافاسكريبت، وReact بيحولها لكود جافاسكريبت عادي.", "e": null, "p": []}, "JSX Syntax": {"d": "القواعد الأساسية لكتابة JSX، لازم عنصر واحد يلف كل حاجة، والـ attributes بتتكتب camelCase.", "e": "function App(){\n  return (\n    <div className=\"container\">\n      <h1>مرحبا</h1>\n    </div>\n  );\n}", "p": ["className بدل class لأن class كلمة محجوزة في الجافاسكريبت"]}, "Expressions in JSX": {"d": "بتحط قيمة جافاسكريبت جوه JSX باستخدام أقواس مجعدة {}.", "e": "const name = 'Momen';\nreturn <h1>مرحبا {name}</h1>;", "p": []}, "Fragments": {"d": "بتخليك ترجع أكتر من عنصر من غير ما تلفهم بـ div زيادة مش محتاجه.", "e": "return (\n  <>\n    <h1>عنوان</h1>\n    <p>محتوى</p>\n  </>\n);", "p": []}, "Conditional Rendering": {"d": "عرض جزء من الواجهة بس لو شرط معين صح.", "e": "return (\n  <div>\n    {isLoggedIn ? <p>أهلاً بيك</p> : <p>سجّل دخول الأول</p>}\n  </div>\n);", "p": []}, "Rendering Lists": {"d": "عرض مجموعة عناصر من array باستخدام map()، مع الحاجة لخاصية key فريدة لكل عنصر.", "e": "return (\n  <ul>\n    {products.map(p => <li key={p.id}>{p.name}</li>)}\n  </ul>\n);", "p": []}, "Components": {"d": "القطع اللي منها بتبني واجهة React، كل واحدة مسؤولة عن جزء معين.", "e": null, "p": []}, "Function Components": {"d": "الطريقة القياسية دلوقتي لعمل component، مجرد function بترجع JSX.", "e": "function Welcome({ name }){\n  return <h1>مرحبا {name}</h1>;\n}", "p": []}, "Props": {"d": "البيانات اللي بتتبعت من component لـ component تاني جواه، للقراءة بس ماينفعش تتعدل من جوه الـ component المستقبِل.", "e": "function Welcome({ name }){\n  return <h1>مرحبا {name}</h1>;\n}\n<Welcome name=\"Momen\" />", "p": []}, "Children Prop": {"d": "خاصية خاصة بتمثل أي حاجة بتحطها بين فتح وقفل الـ component.", "e": "function Card({ children }){\n  return <div className=\"card\">{children}</div>;\n}\n<Card><p>محتوى الكارت</p></Card>", "p": []}, "Component Composition": {"d": "بناء واجهات معقدة عن طريق تجميع components صغيرة مع بعض بدل component واحد ضخم.", "e": "function Page(){\n  return (\n    <div>\n      <Header />\n      <Content />\n      <Footer />\n    </div>\n  );\n}", "p": []}, "PropTypes": {"d": "مكتبة بتتحقق من نوع الـ props وقت التشغيل وتديك تحذير لو النوع غلط.", "e": "Welcome.propTypes = {\n  name: PropTypes.string.isRequired\n};", "p": ["لو مشروعك بـ TypeScript غالبًا هتستغني عنها، الأنواع بتتحقق من نفسها"]}, "State": {"d": "البيانات اللي component بيتذكرها وبتتغيّر بمرور الوقت، وأي تغيير فيها بيخلي React يعيد الرسم.", "e": null, "p": []}, "useState": {"d": "الـ hook اللي بيدّي component ذاكرة، بترجع القيمة الحالية وfunction تقدر تحدّثها بيها.", "e": "function Counter(){\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(count + 1)}>\n      {count}\n    </button>\n  );\n}", "p": ["نداء setCount بيخلي الـ component يعيد الرسم بالقيمة الجديدة تلقائي"]}, "State Updates": {"d": "تحديث الـ state بيخلي React يجدول إعادة رسم، مش بيحصل فورًا في نفس السطر.", "e": "setCount(count + 1);\nconsole.log(count); // لسه القيمة القديمة! التحديث مش فوري", "p": ["لو محتاج تحدّث state بناءً على القيمة القديمة، استخدم صيغة function: setCount(prev => prev + 1)"]}, "Lifting State Up": {"d": "لو كذا component محتاجين نفس الـ state، بتحطها في أقرب أب مشترك وتبعتها لهم كـ props.", "e": "function Parent(){\n  const [value, setValue] = useState('');\n  return (\n    <>\n      <Input value={value} onChange={setValue} />\n      <Display value={value} />\n    </>\n  );\n}", "p": []}, "Immutability": {"d": "قاعدة أساسية في React: متعدلش الـ state مباشرة، اعمل نسخة جديدة معدّلة وابعتها لـ setState.", "e": "// غلط\nstate.items.push(newItem);\nsetItems(state.items);\n\n// صح\nsetItems([...state.items, newItem]);", "p": ["لو عدّلت الـ state مباشرة، React ممكن ملاحظش التغيير ومايعملش إعادة رسم"]}, "Events in React": {"d": "طريقة التعامل مع أحداث اليوزر جوه React، مشابهة للجافاسكريبت العادي بس بصيغة JSX.", "e": null, "p": []}, "Synthetic Events": {"d": "نظام React الخاص بالأحداث، بيلف حول أحداث المتصفح العادية عشان تشتغل بنفس الطريقة في كل المتصفحات.", "e": null, "p": []}, "Event Handlers": {"d": "الـ functions اللي بتتنفذ لما حدث معين يحصل، بتتبعت كـ prop بصيغة onEventName.", "e": "<button onClick={() => console.log('اتدوس')}>دوس هنا</button>", "p": []}, "Passing Arguments": {"d": "لو محتاج تبعت قيمة إضافية للـ event handler، بتلفه في arrow function.", "e": "<button onClick={() => deleteItem(item.id)}>احذف</button>", "p": ["متكتبش onClick={deleteItem(item.id)} من غير arrow function، هتنفذ الدالة فورًا مش عند الضغط"]}, "Forms in React": {"d": "طرق التعامل مع فورمات جوه React، فيها اختلاف عن HTML العادي.", "e": null, "p": []}, "Controlled Components": {"d": "الـ input بتاخد قيمتها من الـ state، وأي تغيير فيها بيحدّث الـ state عن طريق onChange.", "e": "function Form(){\n  const [name, setName] = useState('');\n  return (\n    <input value={name} onChange={e => setName(e.target.value)} />\n  );\n}", "p": ["دي الطريقة الموصى بيها في أغلب الحالات، عشان React يبقى مصدر الحقيقة الوحيد للقيمة"]}, "Uncontrolled Components": {"d": "الـ input بتدير قيمتها بنفسها زي HTML العادي، وبتقرا القيمة بس وقت الحاجة عن طريق ref.", "e": "function Form(){\n  const inputRef = useRef();\n  const handleSubmit = () => console.log(inputRef.current.value);\n  return <input ref={inputRef} />;\n}", "p": []}, "useRef for Forms": {"d": "استخدام useRef عشان توصل لعنصر DOM مباشرة من غير ما تعمل re-render، مفيد للـ uncontrolled inputs.", "e": "const inputRef = useRef(null);\n<input ref={inputRef} />\ninputRef.current.focus();", "p": []}, "React Hooks": {"d": "functions بتخليك تستخدم مميزات React زي الـ state من جوه function components.", "e": null, "p": []}, "useEffect": {"d": "الـ hook اللي بتنفذ بيه side effects بعد ما الـ component يترسم، زي جلب بيانات أو الاشتراك في حدث.", "e": "useEffect(() => {\n  fetchData().then(setData);\n}, []); // [] يعني هيتنفذ مرة واحدة بس بعد أول render", "p": []}, "Dependency Array": {"d": "الـ array التاني في useEffect، بتحدد إمتى الـ effect المفروض يعيد التنفيذ.", "e": "useEffect(() => {\n  console.log('userId اتغيّر');\n}, [userId]); // بينفذ تاني بس لو userId اتغيّر", "p": ["فضية [] يعني مرة واحدة بس، من غيرها خالص يعني كل render، لازم تفهم الفرق"]}, "Cleanup Function": {"d": "function بترجعها من جوه useEffect، بتتنفذ قبل الـ effect التاني أو لما الـ component يتشال، مفيدة لإلغاء اشتراكات.", "e": "useEffect(() => {\n  const timer = setInterval(() => tick(), 1000);\n  return () => clearInterval(timer); // cleanup\n}, []);", "p": []}, "Effect Timing": {"d": "useEffect بينفذ بعد ما الـ browser يرسم الشاشة، مش قبلها، عكس بعض الأفكار الشائعة الغلط.", "e": null, "p": []}, "useContext": {"d": "بتقرا بيه قيمة من Context من غير ما تمررها يدويًا عبر كل مستوى من الـ props.", "e": "const theme = useContext(ThemeContext);", "p": []}, "useRef": {"d": "بيديك قيمة بتفضل موجودة بين كل render من غير ما تسبب إعادة رسم لما تتغيّر، وبيستخدم كمان للوصول لعناصر DOM.", "e": "const countRef = useRef(0);\ncountRef.current++; // بتتغيّر من غير ما تعمل re-render", "p": []}, "useMemo": {"d": "بيحفظلك نتيجة حساب تقيل ومبيعيدش حسابها إلا لو الـ dependencies اتغيّرت.", "e": "const total = useMemo(() => {\n  return items.reduce((sum, i) => sum + i.price, 0);\n}, [items]);", "p": ["استخدمها بس للحسابات التقيلة فعلاً، مش كل حاجة محتاجة useMemo"]}, "useCallback": {"d": "زي useMemo بس بتحفظ نسخة function نفسها، مفيدة لما بتبعت function كـ prop لـ component بتستخدم React.memo.", "e": "const handleClick = useCallback(() => {\n  doSomething(id);\n}, [id]);", "p": []}, "useReducer": {"d": "بديل لـ useState لما الـ state معقد أو التحديثات ليها منطق كتير، بيشتغل بنفس فكرة reducer بتاعة Redux.", "e": "function reducer(state, action){\n  switch(action.type){\n    case 'increment': return { count: state.count + 1 };\n    default: return state;\n  }\n}\nconst [state, dispatch] = useReducer(reducer, { count: 0 });\ndispatch({ type: 'increment' });", "p": []}, "Custom Hooks": {"d": "function بتبدأ بـ use وبتستخدم hooks تانية جواها، بتخليك تشارك منطق stateful بين components مختلفة.", "e": "function useWindowWidth(){\n  const [width, setWidth] = useState(window.innerWidth);\n  useEffect(() => {\n    const handler = () => setWidth(window.innerWidth);\n    window.addEventListener('resize', handler);\n    return () => window.removeEventListener('resize', handler);\n  }, []);\n  return width;\n}", "p": []}, "Rules of Hooks": {"d": "قاعدتين أساسيتين: منادّيش hook جوه شرط أو loop، ومنادّيش hook إلا من جوه component أو custom hook.", "e": "// غلط\nif(condition){\n  useState(0);\n}\n\n// صح\nconst [x, setX] = useState(0);\nif(condition){ ... }", "p": ["السبب: React بيتتبع الـ hooks بترتيب النداء، فأي شرط ممكن يغيّر الترتيب ده"]}, "React Patterns & State Management": {"d": "طرق تنظيم كود React وإدارة البيانات المشتركة بين components.", "e": null, "p": []}, "Composition vs Inheritance": {"d": "React بينصح باستخدام composition (تجميع components) بدل الوراثة لمشاركة السلوك.", "e": "function Card({ children }){\n  return <div className=\"card\">{children}</div>;\n}\n// بدل ما تعمل class يرث من Card", "p": []}, "Render Props": {"d": "نمط قديم شوية بتبعت فيه function كـ prop، والـ component بينادي عليها عشان يحدد إيه اللي يترسم.", "e": "<DataProvider render={data => <List items={data} />} />", "p": ["الـ hooks بقت غالبًا تحل نفس المشكلة بشكل أبسط"]}, "Higher Order Components": {"d": "function بتاخد component وترجع component جديد بمميزات إضافية.", "e": "function withLoading(Component){\n  return function(props){\n    if(props.isLoading) return <Spinner />;\n    return <Component {...props} />;\n  };\n}", "p": []}, "Compound Components": {"d": "مجموعة components بتشتغل مع بعض وبتشارك state ضمني، زي Select وSelect.Option.", "e": "<Tabs>\n  <Tabs.Tab label=\"الأول\">محتوى 1</Tabs.Tab>\n  <Tabs.Tab label=\"الثاني\">محتوى 2</Tabs.Tab>\n</Tabs>", "p": []}, "Context API": {"d": "طريقة React المدمجة لمشاركة بيانات بين components من غير ما تمررها يدويًا في كل مستوى.", "e": null, "p": []}, "createContext": {"d": "بتنشئ بيها context جديد.", "e": "const ThemeContext = createContext('light');", "p": []}, "Provider": {"d": "الـ component اللي بيوفر القيمة للـ context، وأي component جواه يقدر يقراها.", "e": "<ThemeContext.Provider value=\"dark\">\n  <App />\n</ThemeContext.Provider>", "p": []}, "Consumer": {"d": "الطريقة القديمة لقراءة قيمة context، دلوقتي useContext أسهل وأشهر.", "e": "<ThemeContext.Consumer>\n  {theme => <p>الثيم: {theme}</p>}\n</ThemeContext.Consumer>", "p": []}, "Prop Drilling": {"d": "مشكلة تمرير prop عبر كذا مستوى component بس عشان توصل لمستوى عميق محتاجها، حتى لو المستويات النص مش محتاجاها.", "e": null, "p": ["الحل غالبًا Context API أو مكتبة state management"]}, "Redux Basics": {"d": "مكتبة إدارة state خارجية، بتخلي كل الـ state في مكان واحد (store) وبتتغيّر بطريقة موحدة.", "e": null, "p": []}, "Store": {"d": "المكان المركزي اللي كل الـ state بتعيش فيه في Redux.", "e": "const store = configureStore({ reducer: rootReducer });", "p": []}, "Actions": {"d": "object بيوصف إيه اللي حصل، بيتبعت للـ store عشان يحدّث الـ state.", "e": "const increment = { type: 'counter/increment' };", "p": []}, "Reducers": {"d": "function بتاخد الـ state الحالي والـ action، وبترجع state جديد.", "e": "function counterReducer(state = 0, action){\n  switch(action.type){\n    case 'counter/increment': return state + 1;\n    default: return state;\n  }\n}", "p": []}, "Dispatch": {"d": "الطريقة الوحيدة تحدّث بيها الـ state في Redux، بتبعت action للـ store.", "e": "store.dispatch({ type: 'counter/increment' });", "p": []}, "React Query": {"d": "مكتبة متخصصة في جلب وتخزين بيانات السيرفر، بتدير caching وrefetching وloading states تلقائي.", "e": "const { data, isLoading } = useQuery({\n  queryKey: ['products'],\n  queryFn: () => fetch('/api/products').then(r => r.json())\n});", "p": ["بتوفرلك كتير من الكود اليدوي اللي كنت هتكتبه بـ useState وuseEffect"]}, "React Performance & Routing": {"d": "تحسين أداء تطبيق React، والتنقل بين صفحات مختلفة.", "e": null, "p": []}, "React.memo": {"d": "بيمنع component من إعادة الرسم لو الـ props بتاعته متغيرتش، تحسين أداء.", "e": "const ProductCard = React.memo(function ProductCard({ product }){\n  return <div>{product.name}</div>;\n});", "p": ["استخدمها للـ components اللي بتترسم كتير أو تقيلة، مش كل component محتاجها"]}, "Code Splitting": {"d": "تقسيم كود التطبيق لأجزاء أصغر، بتتحمل بس وقت الحاجة ليها، بدل ما تحمل الكود كله مرة واحدة.", "e": null, "p": []}, "Lazy Loading": {"d": "تحميل component بس لما تحتاجه فعليًا، مش من أول ما الصفحة تفتح.", "e": null, "p": []}, "React.lazy": {"d": "بيخليك تحمل component بشكل ديناميكي بدل ما تستورده مباشرة في الأول.", "e": "const Settings = React.lazy(() => import('./Settings'));", "p": []}, "Suspense": {"d": "component بيوريك fallback (زي spinner) لحد ما الـ component المحمّل بـ lazy يخلص تحميله.", "e": "<Suspense fallback={<Spinner />}>\n  <Settings />\n</Suspense>", "p": []}, "Virtualization": {"d": "رسم بس العناصر الظاهرة في الشاشة من قايمة طويلة جدًا، بدل ما ترسم آلاف العناصر مرة واحدة.", "e": null, "p": ["مفيدة جدًا لقوايم فيها آلاف العناصر، بتحسن الأداء بشكل كبير"]}, "React Router": {"d": "المكتبة الأشهر للتنقل بين صفحات مختلفة في تطبيق React، من غير ما تعمل reload كامل للصفحة.", "e": null, "p": []}, "Routes and Route": {"d": "بتحدد بيهم أنهي component يترسم لأنهي مسار URL.", "e": "<Routes>\n  <Route path=\"/\" element={<Home />} />\n  <Route path=\"/about\" element={<About />} />\n</Routes>", "p": []}, "Link": {"d": "component بديل لـ <a> بيغير الصفحة من غير ما يعمل reload كامل.", "e": "<Link to=\"/products\">المنتجات</Link>", "p": []}, "useNavigate": {"d": "hook بيخليك تنتقل لصفحة تانية برمجيًا، زي بعد ما فورم ينجح.", "e": "const navigate = useNavigate();\nnavigate('/dashboard');", "p": []}, "useParams": {"d": "hook بيخليك تقرا قيم من الـ URL نفسه، زي رقم منتج في /products/5", "e": "// route: /products/:id\nconst { id } = useParams();", "p": []}, "Nested Routes": {"d": "routes جوه routes، بتخليك تعمل layouts مشتركة لمجموعة صفحات.", "e": "<Route path=\"/dashboard\" element={<DashboardLayout />}>\n  <Route path=\"stats\" element={<Stats />} />\n  <Route path=\"settings\" element={<Settings />} />\n</Route>", "p": []}, "Next.js Fundamentals": {"d": "الأساسيات اللي أي مشروع Next.js مبني عليها، فوق React مباشرة.", "e": null, "p": []}, "Project Structure": {"d": "شكل تنظيم فولدرات مشروع Next.js.", "e": null, "p": []}, "app directory": {"d": "فولدر الراوتنج الحديث في Next.js (App Router)، كل فولدر جواه بيمثل جزء من الـ URL.", "e": "app/\n  page.tsx        -> /\n  about/page.tsx  -> /about\n  layout.tsx      -> layout مشترك", "p": []}, "pages directory": {"d": "فولدر الراوتنج القديم (Pages Router)، كل ملف جواه بيمثل صفحة مباشرة.", "e": "pages/\n  index.js       -> /\n  about.js       -> /about\n  api/users.js   -> /api/users", "p": ["Next.js الحديث بينصح بـ app directory، بس pages لسه مدعومة ومستخدمة في مشاريع كتير قديمة"]}, "public folder": {"d": "فولدر للملفات الثابتة زي الصور والخطوط، بتتاح مباشرة من الروت بدون /public في الرابط.", "e": "public/logo.png -> يتاح على /logo.png", "p": []}, "components folder": {"d": "مش فولدر رسمي مطلوب من Next.js، انت اللي بتعمله بنفسك عشان تنظم الـ components القابلة لإعادة الاستخدام.", "e": "components/\n  Button.tsx\n  Header.tsx", "p": ["أيوه، هتعمله بنفسك يدويًا، Next.js مبيفرضش اسم أو مكان معين ليه"]}, "Routing": {"d": "طريقة تحديد أنهي component يترسم لأنهي مسار URL في Next.js.", "e": null, "p": []}, "File-based Routing": {"d": "مبدأ Next.js الأساسي: بنية الفولدرات نفسها بتحدد شكل الـ URLs، من غير ما تكتب route config يدوي.", "e": null, "p": []}, "Pages Router": {"d": "النظام القديم (لسه مدعوم)، كل ملف جوه pages/ بيبقى صفحة تلقائي.", "e": null, "p": []}, "App Router": {"d": "النظام الحديث المُوصى بيه، بيعتمد على فولدر app/ وبيدعم Server Components والـ layouts المتداخلة.", "e": null, "p": []}, "Dynamic Routes": {"d": "جزء متغير في مسار الصفحة، بتحطه بين أقواس مربعة في اسم الفولدر.", "e": "app/products/[id]/page.tsx\n// /products/42 -> params.id = '42'", "p": []}, "Route Groups": {"d": "فولدر بين أقواس عادية () بيخليك تنظم الـ routes من غير ما يأثر على شكل الـ URL نفسه.", "e": "app/(marketing)/about/page.tsx\n// الـ URL لسه /about، مش /(marketing)/about", "p": []}, "Catch-all Routes": {"d": "مسار بياخد أي عدد من الأجزاء بعده، بتحطه بـ [...slug].", "e": "app/docs/[...slug]/page.tsx\n// بيطابق /docs/a و/docs/a/b و/docs/a/b/c", "p": []}, "Layouts": {"d": "قوالب مشتركة بتلف صفحات معينة، زي header وfooter ثابتين.", "e": null, "p": []}, "Root Layout": {"d": "الـ layout الإجباري اللي بيلف كل صفحات التطبيق، بيحتوي على تاجات html وbody.", "e": "// app/layout.tsx\nexport default function RootLayout({ children }){\n  return (\n    <html lang=\"ar\">\n      <body>{children}</body>\n    </html>\n  );\n}", "p": []}, "Nested Layouts": {"d": "layout إضافي جوه فولدر فرعي، بيلف بس الصفحات اللي جواه، وبيتلف هو نفسه جوه الـ Root Layout.", "e": "app/dashboard/layout.tsx\n// بيلف كل صفحات app/dashboard/* بس", "p": []}, "Navigation": {"d": "طرق التنقل بين صفحات مختلفة في Next.js.", "e": null, "p": []}, "Link Component": {"d": "component بديل لـ <a>، بيعمل prefetch للصفحة تلقائي وينقلك من غير reload كامل.", "e": "import Link from 'next/link';\n<Link href=\"/products\">المنتجات</Link>", "p": []}, "useRouter": {"d": "hook بيدّيك وصول لمعلومات الراوتر زي التنقل البرمجي أو query params.", "e": "'use client';\nimport { useRouter } from 'next/navigation';\nconst router = useRouter();\nrouter.push('/dashboard');", "p": []}, "usePathname": {"d": "hook بيرجعلك مسار الصفحة الحالي، مفيد لتحديد الرابط النشط في navbar مثلاً.", "e": "'use client';\nimport { usePathname } from 'next/navigation';\nconst pathname = usePathname(); // '/products'", "p": []}, "Next.js Rendering": {"d": "الطرق المختلفة اللي Next.js بيقدر يرسم بيها الصفحة، كل واحدة ليها استخدام مختلف.", "e": null, "p": []}, "Server-Side Rendering": {"d": "الصفحة بتترسم على السيرفر مع كل request جديد، مفيدة للمحتوى اللي بيتغيّر باستمرار.", "e": null, "p": ["استخدمها للمحتوى اللي لازم يكون up-to-date مع كل زيارة، زي داشبورد شخصي"]}, "Static Site Generation": {"d": "الصفحة بتترسم مرة واحدة وقت الـ build، وبترجع نفس الـ HTML لكل زوار، أسرع طريقة موجودة.", "e": null, "p": ["استخدمها للمحتوى اللي مبيتغيرش كتير، زي صفحات المدونة أو الهبوط"]}, "Incremental Static Regeneration": {"d": "صفحات ثابتة (SSG) بس بتتحدّث تلقائي بعد فترة زمنية معينة من غير ما تحتاج rebuild كامل للموقع.", "e": "export const revalidate = 60; // هيتحدّث كل 60 ثانية كحد أقصى", "p": []}, "Client-Side Rendering": {"d": "الصفحة بترسم HTML فاضي الأول، وبعدين الجافاسكريبت بيجيب البيانات ويرسم المحتوى في المتصفح.", "e": null, "p": []}, "Server Components": {"d": "الافتراضي في App Router، بيترسموا على السيرفر ومبيبعتوش جافاسكريبت زيادة للمتصفح، أخف وأسرع.", "e": "// component عادي، من غير 'use client'، بيتنفذ على السيرفر\nasync function Products(){\n  const data = await fetch('...');\n  return <div>{data}</div>;\n}", "p": ["مينفعش تستخدم فيهم useState أو useEffect أو أي hook محتاج المتصفح"]}, "Client Components": {"d": "components بتحتاج تفاعل من اليوزر (زي state أو events)، بتتحدد بـ 'use client' في أول الملف.", "e": "'use client';\nimport { useState } from 'react';\nfunction Counter(){\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count+1)}>{count}</button>;\n}", "p": []}, "Hydration": {"d": "العملية اللي React بيربط بيها الجافاسكريبت بالـ HTML اللي اترسم على السيرفر، عشان الصفحة تبقى تفاعلية.", "e": null, "p": []}, "Next.js Data Fetching": {"d": "الطرق المختلفة لجلب بيانات في Next.js حسب نوع الرسم اللي محتاجه.", "e": null, "p": []}, "fetch in Server Components": {"d": "بتنادي fetch مباشرة جوه Server Component بـ await، من غير الحاجة لـ useEffect.", "e": "async function Products(){\n  const res = await fetch('https://api.example.com/products');\n  const products = await res.json();\n  return <div>{products.map(p => <p key={p.id}>{p.name}</p>)}</div>;\n}", "p": []}, "getServerSideProps": {"d": "function في Pages Router بتجيب بيانات على السيرفر مع كل request، قبل ما ترسم الصفحة.", "e": "export async function getServerSideProps(){\n  const res = await fetch('...');\n  const data = await res.json();\n  return { props: { data } };\n}", "p": ["ده جزء من Pages Router القديم، في App Router بتستخدم fetch مباشرة في Server Component"]}, "getStaticProps": {"d": "function في Pages Router بتجيب بيانات وقت الـ build، للصفحات الثابتة.", "e": "export async function getStaticProps(){\n  const res = await fetch('...');\n  return { props: { data: await res.json() }, revalidate: 60 };\n}", "p": []}, "getStaticPaths": {"d": "بتحدد مسبقًا أنهي مسارات ديناميكية المفروض تتعمل لها صفحات ثابتة وقت الـ build.", "e": "export async function getStaticPaths(){\n  const products = await getProducts();\n  return {\n    paths: products.map(p => ({ params: { id: p.id } })),\n    fallback: false\n  };\n}", "p": []}, "Route Handlers": {"d": "الطريقة الحديثة لعمل API endpoints في App Router، بتحط ملف route.js جوه فولدر api.", "e": "// app/api/products/route.js\nexport async function GET(){\n  const products = await getProducts();\n  return Response.json(products);\n}", "p": []}, "Server Actions": {"d": "functions بتتنفذ على السيرفر بس بتقدر تنادّيها مباشرة من component، زي إن الفورم يبعت بيانات من غير API endpoint منفصل.", "e": "async function createProduct(formData){\n  'use server';\n  await db.products.create({ name: formData.get('name') });\n}\n\n<form action={createProduct}>\n  <input name=\"name\" />\n</form>", "p": []}, "Caching Strategies": {"d": "Next.js بيعمل cache لطلبات fetch تلقائي، وبتقدر تتحكم في السلوك ده بخيارات زي cache وrevalidate.", "e": "fetch(url, { cache: 'no-store' }); // مفيش caching خالص\nfetch(url, { next: { revalidate: 3600 } }); // يتحدّث كل ساعة", "p": []}, "Next.js App Router Features": {"d": "ملفات خاصة بيتعرف عليها App Router تلقائي بناءً على اسمها.", "e": null, "p": []}, "loading.js": {"d": "بيتعرض تلقائي أثناء تحميل الصفحة أو البيانات بتاعتها.", "e": "// app/dashboard/loading.js\nexport default function Loading(){\n  return <Spinner />;\n}", "p": []}, "error.js": {"d": "بيتعرض تلقائي لو حصل خطأ في الصفحة، بدل ما تقع الصفحة كلها.", "e": "'use client';\nexport default function Error({ error, reset }){\n  return <button onClick={reset}>حاول تاني</button>;\n}", "p": []}, "not-found.js": {"d": "بيتعرض تلقائي لما مستخدم يزور مسار مش موجود أو تنادي notFound() يدويًا.", "e": "// app/products/[id]/not-found.js\nexport default function NotFound(){\n  return <h1>المنتج مش موجود</h1>;\n}", "p": []}, "Metadata API": {"d": "طريقة تحدد بيها عنوان الصفحة ووصفها وأي meta tags تانية للـ SEO.", "e": "export const metadata = {\n  title: 'المنتجات - متجري',\n  description: 'تصفح كل منتجاتنا'\n};", "p": []}, "Middleware": {"d": "كود بيتنفذ قبل ما الـ request يوصل للصفحة، مفيد للتحويلات أو التحقق من الصلاحيات.", "e": "// middleware.js\nexport function middleware(request){\n  if(!isAuthenticated(request)){\n    return NextResponse.redirect('/login');\n  }\n}", "p": []}, "Streaming": {"d": "إرسال أجزاء من الصفحة لليوزر أول ما تجهز، بدل ما تستنى كل حاجة تخلص قبل ما تبعت أي حاجة.", "e": null, "p": ["Suspense بيشتغل مع الميزة دي عشان يعرض أجزاء الصفحة بشكل تدريجي"]}, "Next.js Optimization & Deployment": {"d": "أدوات Next.js لتحسين الأداء ونشر التطبيق.", "e": null, "p": []}, "Image Optimization": {"d": "component next/image بيحسّن الصور تلقائي: حجم مناسب، lazy loading، وصيغ حديثة زي WebP.", "e": "import Image from 'next/image';\n<Image src=\"/logo.png\" width={200} height={100} alt=\"شعار\" />", "p": []}, "Font Optimization": {"d": "next/font بيحمّل الخطوط ويحسّنها تلقائي، ومبيبعتش طلبات خارجية زيادة للمتصفح.", "e": "import { Cairo } from 'next/font/google';\nconst cairo = Cairo({ subsets: ['arabic'] });", "p": []}, "Script Optimization": {"d": "component next/script بيتحكم في إمتى وإزاي سكريبتات خارجية (زي Google Analytics) بتتحمل.", "e": "import Script from 'next/script';\n<Script src=\"https://example.com/analytics.js\" strategy=\"lazyOnload\" />", "p": []}, "Environment Variables": {"d": "متغيرات بتخزن فيها إعدادات حساسة، بتتحط في ملف .env.local ومحتاجة NEXT_PUBLIC_ في الأول لو عايزها تبقى متاحة في المتصفح.", "e": "// .env.local\nDATABASE_URL=postgres://...\nNEXT_PUBLIC_API_URL=https://api.example.com", "p": ["أي متغير من غير NEXT_PUBLIC_ بيفضل سري وميوصلش للمتصفح خالص"]}, "Bundle Analysis": {"d": "أداة بتوريك حجم كل جزء من كود التطبيق بعد الـ build، عشان تكتشف مكتبات كبيرة بتبطّئ الموقع.", "e": "npm install @next/bundle-analyzer", "p": []}, "Vercel Deployment": {"d": "الطريقة الأسهل لنشر مشروع Next.js، Vercel هي الشركة اللي بتعمل Next.js نفسه.", "e": "vercel --prod", "p": ["تقدر تنشر على أي سيرفر تاني برضو، Vercel مش الخيار الوحيد بس هو الأسهل والأكتر تكامل"]}};
+const PATH_OVERRIDES = {"Asynchronous JavaScript␟Fetch API␟Error Handling": {"d": "التعامل مع أخطاء fetch له فخ شهير: fetch مبترفضش (reject) إلا لو فشل الاتصال نفسه، مش لو السيرفر رجّع 404 أو 500.", "e": "fetch('/api/products')\n  .then(res => {\n    if(!res.ok){\n      throw new Error(`HTTP error: ${res.status}`);\n    }\n    return res.json();\n  })\n  .catch(error => console.log('فشل الطلب:', error));", "p": ["لازم تتحقق من res.ok بنفسك، fetch مش هيعتبر 404 أو 500 خطأ تلقائي زي ما بتتوقع"]}};
+
+// Group top-level branches into meaningful learning stages
+const STAGES = [
+  {
+    title: "JavaScript Core",
+    desc: "language, async & the DOM",
+    color: "var(--stage1)",
+    branches: ["JavaScript Fundamentals", "Asynchronous JavaScript", "DOM & Browser APIs", "ES6+ Modern Features"]
+  },
+  {
+    title: "React",
+    desc: "components, hooks & state",
+    color: "var(--stage2)",
+    branches: ["React Fundamentals", "React Hooks", "React Patterns & State Management", "React Performance & Routing"]
+  },
+  {
+    title: "Next.js",
+    desc: "rendering, routing & shipping",
+    color: "var(--stage3)",
+    branches: ["Next.js Fundamentals", "Next.js Rendering", "Next.js Data Fetching", "Next.js App Router Features", "Next.js Optimization & Deployment"]
+  }
+];
+
+function countNodes(n){
+  let c = 1;
+  for(const ch of n.children) c += countNodes(ch);
+  return c;
+}
+
+const branchByName = {};
+DATA.children.forEach(b => branchByName[b.name] = b);
+
+const totalTopics = countNodes(DATA) - 1; // exclude root
+const totalBranches = DATA.children.length;
+
+// ---- PROGRESS TRACKING (persisted in localStorage) ----
+const STORAGE_KEY = 'jsReactNextRoadmapProgress_v1';
+let checkedIds = new Set();
+try{
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  checkedIds = new Set(saved);
+}catch(e){ checkedIds = new Set(); }
+
+function saveProgress(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(checkedIds))); }
+  catch(e){ /* storage unavailable, progress won't persist */ }
+}
+
+// stats row
+const statsRow = document.getElementById('statsRow');
+[
+  [totalBranches, "Branches"],
+  [totalTopics, "Total Topics"],
+  [STAGES.length, "Stages"],
+].forEach(([num,lbl]) => {
+  const d = document.createElement('div');
+  d.className = 'stat';
+  d.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div>`;
+  statsRow.appendChild(d);
+});
+
+function isCodeLike(name){
+  return /[(){}$_]|^[A-Z_]+$|::/.test(name) && name.length < 30 && !/ /.test(name.replace(/[()]/g,''));
+}
+
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function makeId(path){
+  return path.join('␟');
+}
+
+function renderNode(node, path){
+  const nodePath = path.concat([node.name]);
+  const id = makeId(nodePath);
+
+  const li = document.createElement('li');
+  li.className = 'node';
+  const hasChildren = node.children && node.children.length > 0;
+
+  const row = document.createElement('div');
+  row.className = 'node-row' + (hasChildren ? ' has-children' : '');
+  row.dataset.name = node.name.toLowerCase();
+  row.dataset.id = id;
+
+  // checkbox
+  const chk = document.createElement('span');
+  chk.className = 'chk';
+  const isDone = checkedIds.has(id);
+  if(isDone){ chk.classList.add('checked'); row.classList.add('done'); }
+  chk.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if(checkedIds.has(id)){
+      checkedIds.delete(id);
+      chk.classList.remove('checked');
+      row.classList.remove('done');
+    } else {
+      checkedIds.add(id);
+      chk.classList.add('checked');
+      row.classList.add('done');
+    }
+    saveProgress();
+    updateAllProgress();
+  });
+  row.appendChild(chk);
+
+  const twisty = document.createElement('span');
+  twisty.className = 'twisty';
+  twisty.textContent = hasChildren ? '▸' : '';
+  if(!hasChildren){
+    twisty.innerHTML = '';
+    const dot = document.createElement('span');
+    dot.className = 'leaf-dot';
+    row.appendChild(dot);
+  } else {
+    row.appendChild(twisty);
+  }
+
+  const label = document.createElement('span');
+  label.className = 'label';
+  const codeLike = isCodeLike(node.name);
+  if(codeLike){
+    label.innerHTML = `<code class="inline">${escapeHtml(node.name)}</code>`;
+  } else {
+    label.textContent = node.name;
+  }
+  row.appendChild(label);
+
+  // info icon -> opens Arabic explanation popup
+  if(EXPLANATIONS[node.name]){
+    const info = document.createElement('span');
+    info.className = 'info-icon';
+    info.textContent = '؟';
+    info.title = 'اعرف التوبيك ده باختصار';
+    info.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(node.name, id);
+    });
+    row.appendChild(info);
+  }
+
+  li.appendChild(row);
+
+  if(hasChildren){
+    const ul = document.createElement('ul');
+    ul.className = 'tree';
+    node.children.forEach(ch => ul.appendChild(renderNode(ch, nodePath)));
+    li.appendChild(ul);
+
+    row.addEventListener('click', (e) => {
+      if(e.target === chk) return;
+      li.classList.toggle('open');
+    });
+  }
+
+  return li;
+}
+
+function renderBranch(branchData, stageColor){
+  const branch = document.createElement('div');
+  branch.className = 'branch';
+  branch.dataset.name = branchData.name.toLowerCase();
+  branch.style.setProperty('--stage-color', stageColor);
+
+  const total = countNodes(branchData) - 1;
+
+  const head = document.createElement('div');
+  head.className = 'branch-head';
+  head.innerHTML = `
+    <svg class="chev" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="icon"></span>
+    <span class="name">${branchData.name}</span>
+    <span class="count" data-total="${total}">0/${total}</span>
+  `;
+  head.addEventListener('click', () => branch.classList.toggle('open'));
+
+  if(EXPLANATIONS[branchData.name]){
+    const info = document.createElement('span');
+    info.className = 'info-icon';
+    info.textContent = '؟';
+    info.title = 'اعرف الفرع ده باختصار';
+    info.style.marginInlineStart = '0';
+    info.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(branchData.name);
+    });
+    head.appendChild(info);
+  }
+
+  const progressBar = document.createElement('div');
+  progressBar.className = 'branch-progress';
+  progressBar.innerHTML = `<div class="branch-progress-fill"></div>`;
+
+  const body = document.createElement('div');
+  body.className = 'branch-body';
+  const inner = document.createElement('div');
+  inner.className = 'branch-inner';
+  const ul = document.createElement('ul');
+  ul.className = 'tree';
+  branchData.children.forEach(ch => ul.appendChild(renderNode(ch, [branchData.name])));
+  inner.appendChild(ul);
+  body.appendChild(inner);
+
+  branch.appendChild(head);
+  branch.appendChild(progressBar);
+  branch.appendChild(body);
+  return branch;
+}
+
+const stagesContainer = document.getElementById('stages');
+STAGES.forEach((stage, i) => {
+  const section = document.createElement('div');
+  section.className = 'stage';
+
+  const stageHead = document.createElement('div');
+  stageHead.className = 'stage-head';
+  stageHead.innerHTML = `
+    <span class="stage-num" style="--stage-color:${stage.color}; background:${stage.color};">${i+1}</span>
+    <span class="stage-title">${stage.title}</span>
+    <span class="stage-desc">${stage.desc}</span>
+  `;
+  section.appendChild(stageHead);
+
+  const grid = document.createElement('div');
+  grid.className = 'branch-grid';
+  stage.branches.forEach(bname => {
+    const bdata = branchByName[bname];
+    if(bdata){
+      grid.appendChild(renderBranch(bdata, stage.color));
+    }
+  });
+  section.appendChild(grid);
+  stagesContainer.appendChild(section);
+});
+
+// ---- INFO MODAL ----
+const modalOverlay = document.getElementById('modalOverlay');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+
+function escapeCode(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ---- LIGHTWEIGHT SYNTAX HIGHLIGHTER (JS / JSX / TS-ish) ----
+const KEYWORDS = ['function','return','if','else','for','while','do','break','continue','of','in',
+  'class','extends','super','static','get','set','new','const','let','var','try','catch','finally','throw',
+  'switch','case','default','true','false','null','undefined','typeof','instanceof','async','await','yield',
+  'import','export','from','as','this','delete','void','NaN'];
+const BUILTINS = ['useState','useEffect','useContext','useRef','useMemo','useCallback','useReducer',
+  'map','filter','reduce','forEach','find','findIndex','some','every','sort','includes','slice','splice',
+  'concat','join','fetch','console','JSON','Promise','Object','Array','Math','parseInt','parseFloat',
+  'setTimeout','setInterval','clearInterval','clearTimeout','addEventListener','removeEventListener',
+  'querySelector','querySelectorAll','getElementById','createElement','require'];
+
+const KEYWORD_RE = new RegExp('\\b(' + KEYWORDS.join('|') + ')\\b', 'g');
+const BUILTIN_RE = new RegExp('\\b(' + BUILTINS.join('|') + ')(?=\\(|\\.)', 'g');
+
+
+function highlightCode(raw){
+  const escaped = escapeCode(raw);
+  const placeholders = [];
+  function stash(html){
+    placeholders.push(html);
+    return '\u0000X' + (placeholders.length - 1) + '\u0001';
+  }
+
+  let out = escaped;
+
+  // comments (// ...) to end of line — stash first so nothing inside gets re-tokenized
+  out = out.replace(/\/\/.*$/gm, m => stash(`<span class="tok-cmt">${m}</span>`));
+
+  // strings "..." or '...'
+  out = out.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, m => stash(`<span class="tok-str">${m}</span>`));
+
+  // variables $name
+  out = out.replace(/\$[A-Za-z_][A-Za-z0-9_]*/g, m => stash(`<span class="tok-var">${m}</span>`));
+
+  // built-in function calls
+  out = out.replace(BUILTIN_RE, m => stash(`<span class="tok-builtin">${m}</span>`));
+
+  // keywords
+  out = out.replace(KEYWORD_RE, m => stash(`<span class="tok-kw">${m}</span>`));
+
+  // Capitalized Class::method or new Class(
+  out = out.replace(/\b[A-Z][A-Za-z0-9_]*(?=::|\()/g, m => stash(`<span class="tok-class">${m}</span>`));
+
+  // remaining user/declared function calls: identifier(
+  out = out.replace(/\b[a-zA-Z_][A-Za-z0-9_]*(?=\()/g, m => stash(`<span class="tok-fn">${m}</span>`));
+
+  // numbers (run last, only real standalone numeric literals remain unmarked at this point)
+  out = out.replace(/\b\d+(\.\d+)?\b/g, m => stash(`<span class="tok-num">${m}</span>`));
+
+  // restore placeholders (repeat until none left, since nesting order matters)
+  let changed = true;
+  while(changed){
+    changed = false;
+    out = out.replace(/\u0000X(\d+)\u0001/g, (_, i) => { changed = true; return placeholders[i]; });
+  }
+
+  return out;
+}
+
+const COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+const modalEditBtn = document.getElementById('modalEditBtn');
+
+const CUSTOM_KEY = 'jsReactNextRoadmapCustomEdits_v1';
+let customEdits = {};
+try{ customEdits = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '{}'); }
+catch(e){ customEdits = {}; }
+
+function saveCustomEdits(){
+  try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(customEdits)); }
+  catch(e){ /* storage unavailable */ }
+}
+
+let currentModal = { name: null, pathId: null, key: null };
+
+function resolveInfo(name, pathId){
+  const key = pathId || name;
+  if(customEdits[key]) return { info: customEdits[key], isCustom: true, key };
+  const base = (pathId && PATH_OVERRIDES[pathId]) || EXPLANATIONS[name];
+  return { info: base, isCustom: false, key };
+}
+
+function renderModalView(name, pathId){
+  const { info, isCustom, key } = resolveInfo(name, pathId);
+  currentModal = { name, pathId, key };
+
+  const codeLike = isCodeLike(name);
+  modalTitle.innerHTML = (codeLike ? `<code>${escapeHtml(name)}</code>` : escapeHtml(name))
+    + (isCustom ? '<span class="edited-badge">✎ نسختك</span>' : '');
+  modalEditBtn.classList.remove('active');
+
+  let html = '';
+  if(info && info.d){
+    const desc = info.d.trim().replace(/\.+$/, '');
+    html += `
+      <div class="modal-section">
+        <div class="modal-section-label"><span class="dot"></span>الشرح</div>
+        <div class="modal-desc">${escapeHtml(desc)}.</div>
+      </div>`;
+  }
+  if(info && info.p && info.p.length){
+    html += `
+      <div class="modal-section">
+        <div class="modal-section-label"><span class="dot"></span>نقط مهمة</div>
+        <ul class="modal-points">
+          ${info.p.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+        </ul>
+      </div>`;
+  }
+  if(info && info.e){
+    html += `
+      <div class="modal-section">
+        <div class="modal-section-label"><span class="dot"></span>مثال</div>
+        <div class="modal-example">
+          <button class="copy-btn" data-code="${encodeURIComponent(info.e)}" title="نسخ الكود">${COPY_SVG}</button>
+          <pre>${highlightCode(info.e)}</pre>
+        </div>
+      </div>`;
+  }
+  if(!info || (!info.d && !info.e && (!info.p || !info.p.length))){
+    html += `<div class="modal-section"><div class="modal-desc" style="color:var(--text-faint)">مفيش شرح لسه للنقطة دي. دوس على زرار التعديل فوق وضيف شرحك انت.</div></div>`;
+  }
+  modalBody.innerHTML = html;
+
+  modalBody.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = decodeURIComponent(btn.dataset.code);
+      navigator.clipboard.writeText(code).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = CHECK_SVG;
+        setTimeout(() => { btn.innerHTML = original; }, 1400);
+      }).catch(() => {});
+    });
+  });
+}
+
+function renderModalEdit(name, pathId){
+  const { info, isCustom, key } = resolveInfo(name, pathId);
+  currentModal = { name, pathId, key };
+  modalEditBtn.classList.add('active');
+
+  const d = (info && info.d) || '';
+  const pText = ((info && info.p) || []).join('\n');
+  const e = (info && info.e) || '';
+
+  modalBody.innerHTML = `
+    <div class="edit-form">
+      <div class="edit-field">
+        <label>الشرح</label>
+        <textarea id="editD" rows="3" placeholder="اكتب شرحك للنقطة دي...">${escapeHtml(d)}</textarea>
+      </div>
+      <div class="edit-field">
+        <label>نقط مهمة (كل نقطة في سطر)</label>
+        <textarea id="editP" rows="3" placeholder="نقطة أولى...&#10;نقطة تانية...">${escapeHtml(pText)}</textarea>
+      </div>
+      <div class="edit-field">
+        <label>مثال كود</label>
+        <textarea id="editE" class="code-input" rows="6" placeholder="حط مثال الكود بتاعك هنا...">${escapeHtml(e)}</textarea>
+        <div class="hint">هيتلوّن تلقائي زي أي كود تاني في الصفحة</div>
+      </div>
+      <div class="edit-actions">
+        <button class="edit-save-btn" id="editSaveBtn">حفظ</button>
+        ${isCustom ? '<button class="edit-reset-btn" id="editResetBtn">رجوع للأصلي</button>' : ''}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('editSaveBtn').addEventListener('click', () => {
+    const newD = document.getElementById('editD').value.trim();
+    const newP = document.getElementById('editP').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const newE = document.getElementById('editE').value.trim();
+    customEdits[key] = { d: newD, p: newP, e: newE || null };
+    saveCustomEdits();
+    renderModalView(name, pathId);
+  });
+
+  const resetBtn = document.getElementById('editResetBtn');
+  if(resetBtn){
+    resetBtn.addEventListener('click', () => {
+      delete customEdits[key];
+      saveCustomEdits();
+      renderModalView(name, pathId);
+    });
+  }
+}
+
+function openModal(name, pathId){
+  const { info } = resolveInfo(name, pathId);
+  if(!info) return;
+  renderModalView(name, pathId);
+  modalOverlay.classList.add('open');
+}
+
+function closeModal(){
+  modalOverlay.classList.remove('open');
+}
+
+modalEditBtn.addEventListener('click', () => {
+  if(modalEditBtn.classList.contains('active')){
+    renderModalView(currentModal.name, currentModal.pathId);
+  } else {
+    renderModalEdit(currentModal.name, currentModal.pathId);
+  }
+});
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+  if(e.target === modalOverlay) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') closeModal();
+});
+
+// ---- PROGRESS UPDATES ----
+function updateAllProgress(){
+  document.querySelectorAll('.branch').forEach(branch => {
+    const rows = branch.querySelectorAll('.node-row');
+    const total = rows.length;
+    const done = branch.querySelectorAll('.node-row.done').length;
+    const countEl = branch.querySelector('.count');
+    countEl.textContent = `${done}/${total}`;
+    countEl.classList.toggle('complete', total > 0 && done === total);
+    const fill = branch.querySelector('.branch-progress-fill');
+    fill.style.width = total > 0 ? `${(done/total)*100}%` : '0%';
+  });
+
+  const overallDone = document.querySelectorAll('.node-row.done').length;
+  const pct = totalTopics > 0 ? Math.round((overallDone/totalTopics)*100) : 0;
+  const overallEl = document.getElementById('overallProgress');
+  overallEl.innerHTML = `
+    <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+    <div class="pct"><b>${overallDone}</b> / ${totalTopics} &middot; ${pct}%</div>
+  `;
+}
+updateAllProgress();
+
+// RESET PROGRESS
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if(!confirm('Reset all progress? This clears every checked topic.')) return;
+  checkedIds.clear();
+  saveProgress();
+  document.querySelectorAll('.chk.checked').forEach(c => c.classList.remove('checked'));
+  document.querySelectorAll('.node-row.done').forEach(r => r.classList.remove('done'));
+  updateAllProgress();
+});
+
+// EXPAND / COLLAPSE ALL
+document.getElementById('expandAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.branch').forEach(b => b.classList.add('open'));
+  document.querySelectorAll('.node').forEach(n => n.classList.add('open'));
+});
+document.getElementById('collapseAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.branch').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.node').forEach(n => n.classList.remove('open'));
+});
+
+// SEARCH
+const searchInput = document.getElementById('searchInput');
+const matchCount = document.getElementById('matchCount');
+
+function clearHighlights(){
+  document.querySelectorAll('mark').forEach(m => {
+    const parent = m.parentNode;
+    parent.replaceChild(document.createTextNode(m.textContent), m);
+    parent.normalize();
+  });
+}
+
+function highlightText(el, query){
+  // el is the label span; only plain text nodes (skip code labels safely by re-rendering)
+  const original = el.dataset.orig || el.textContent;
+  el.dataset.orig = original;
+  const idx = original.toLowerCase().indexOf(query);
+  if(idx === -1){ el.textContent = original; return; }
+  const before = original.slice(0, idx);
+  const match = original.slice(idx, idx + query.length);
+  const after = original.slice(idx + query.length);
+  el.innerHTML = '';
+  el.appendChild(document.createTextNode(before));
+  const mark = document.createElement('mark');
+  mark.textContent = match;
+  el.appendChild(mark);
+  el.appendChild(document.createTextNode(after));
+}
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  const allBranches = document.querySelectorAll('.branch');
+
+  if(!q){
+    matchCount.textContent = '';
+    allBranches.forEach(b => {
+      b.classList.remove('filter-hidden');
+      b.classList.remove('open');
+    });
+    document.querySelectorAll('.node-row').forEach(r => {
+      r.classList.remove('dimmed');
+      const label = r.querySelector('.label');
+      if(label && label.dataset.orig){ label.textContent = label.dataset.orig; }
+    });
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('open'));
+    return;
+  }
+
+  let matches = 0;
+
+  allBranches.forEach(branch => {
+    let branchHasMatch = false;
+    const rows = branch.querySelectorAll('.node-row');
+    rows.forEach(row => {
+      const name = row.dataset.name || '';
+      const label = row.querySelector('.label');
+      const isMatch = name.includes(q);
+      if(isMatch){
+        matches++;
+        branchHasMatch = true;
+        row.classList.remove('dimmed');
+        if(label) highlightText(label, q);
+        // open ancestors
+        let node = row.closest('.node');
+        while(node){
+          node.classList.add('open');
+          const parentUl = node.parentElement;
+          node = parentUl ? parentUl.closest('.node') : null;
+        }
+      } else {
+        row.classList.add('dimmed');
+        if(label && label.dataset.orig){ label.textContent = label.dataset.orig; }
+      }
+    });
+
+    // also check branch title itself
+    const branchNameMatch = (branch.dataset.name || '').includes(q);
+    if(branchNameMatch) branchHasMatch = true;
+
+    if(branchHasMatch){
+      branch.classList.remove('filter-hidden');
+      branch.classList.add('open');
+    } else {
+      branch.classList.add('filter-hidden');
+    }
+  });
+
+  matchCount.innerHTML = matches > 0
+    ? `<b>${matches}</b> topic${matches===1?'':'s'} matched`
+    : `no topics matched "${escapeHtml(searchInput.value)}"`;
+});
+</script>
+</body>
+</html>
