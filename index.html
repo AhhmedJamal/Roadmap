@@ -884,20 +884,23 @@
 
         <div class="iv-controls-row">
           <div class="iv-control-group">
+            <label>مصدر الأسئلة</label>
+            <select id="iv-sourceFilter" class="iv-select">
+              <option value="all" selected>الكل (خرائط المذاكرة + سيناريوهات متقدمة)</option>
+              <option value="roadmap">من ملفات الخرائط فقط (PHP / Laravel / JS / React / Next.js)</option>
+              <option value="scenarios">سيناريوهات الانترفيو المتقدمة فقط (29 سؤال)</option>
+              <option value="studied">من النقاط اللي علّمتها كمذاكرة فقط ✓</option>
+              <option value="unstudied">من النقاط اللي لسه مذاكرتهاش</option>
+            </select>
+          </div>
+          <div class="iv-control-group">
             <label>عدد الأسئلة في الجلسة</label>
             <select id="iv-questionCount" class="iv-select">
               <option value="10">10 أسئلة (سريع — 15 دقيقة)</option>
               <option value="20" selected>20 سؤال (انترفيو قياسي — 30 دقيقة)</option>
               <option value="30">30 سؤال (انترفيو شامل — 45 دقيقة)</option>
-              <option value="all">كل الأسئلة المتاحة (ماراثون)</option>
-            </select>
-          </div>
-          <div class="iv-control-group">
-            <label>مستوى الصعوبة</label>
-            <select id="iv-difficultyFilter" class="iv-select">
-              <option value="all" selected>ميكس (Mid-Level + Senior)</option>
-              <option value="mid">Mid-Level</option>
-              <option value="senior">Senior / Production Scenarios</option>
+              <option value="50">50 سؤال (مراجعة مكثفة)</option>
+              <option value="all">كل الأسئلة المتاحة</option>
             </select>
           </div>
           <div class="iv-control-group">
@@ -908,6 +911,7 @@
             </select>
           </div>
         </div>
+        <div id="iv-poolInfo" style="margin-top:14px; font-family:var(--mono); font-size:12px; color:var(--cyan);"></div>
 
         <button class="btn primary iv-start-btn" id="iv-startBtn">ابدأ الانترفيو الآن ←</button>
       </div>
@@ -923,8 +927,14 @@
 
         <div class="iv-card">
           <div class="q-meta" id="iv-qMeta"></div>
-          <div class="q-text" id="iv-qText"></div>
-          <pre class="code hidden" id="iv-qCode" style="margin-bottom:18px;"></pre>
+          <div class="q-text" id="iv-qText" style="white-space:pre-line;"></div>
+          <div id="iv-qHint" class="hidden" style="background:var(--surface-2); border:1px solid var(--line-soft); border-inline-start:3px solid var(--amber); border-radius:10px; padding:11px 14px; margin-bottom:16px; font-size:13.5px; color:var(--dim);"></div>
+          <div id="iv-qCodeWrap" class="hidden" style="margin-bottom:18px;">
+            <div class="code-head" style="margin-bottom:6px;">
+              <div class="code-label" id="iv-qCodeLabel">مثال عملي لتوضيح السؤال</div>
+            </div>
+            <pre class="code" id="iv-qCode"></pre>
+          </div>
 
           <div class="options-list" id="iv-optionsList"></div>
 
@@ -936,7 +946,9 @@
           <div class="explanation-box" id="iv-explanationBox">
             <h4>💡 الشرح والتحليل</h4>
             <p id="iv-explanationAr"></p>
-            <div class="english-pitch" id="iv-englishPitch"></div>
+            <ul class="modal-points hidden" id="iv-explanationPoints" style="margin-top:10px; margin-bottom:10px;"></ul>
+            <pre class="code hidden" id="iv-explanationCode" style="margin-top:12px;"></pre>
+            <div class="english-pitch hidden" id="iv-englishPitch"></div>
           </div>
 
           <div class="nav-actions">
@@ -1217,7 +1229,9 @@ function openRmModal(ctx){
   rmBody.scrollTop = 0;
 }
 
+window.__ROADMAP_REGISTRY = [];
 function mountRoadmap({ prefix, label, DATA, EXPLANATIONS, PATH_OVERRIDES, STAGES, storageKey, customKey }){
+  window.__ROADMAP_REGISTRY.push({ prefix, label, DATA, EXPLANATIONS, PATH_OVERRIDES, storageKey });
   function countNodes(n){
     let c = 1;
     for (const ch of (n.children || [])) c += countNodes(ch);
@@ -2122,19 +2136,250 @@ console.log('5');`,
   const quizScreen = document.getElementById('iv-quizScreen');
   const resultsScreen = document.getElementById('iv-resultsScreen');
 
-  document.querySelectorAll('#iv-tracksGrid .track-option input').forEach(cb => {
-    cb.addEventListener('change', () => {
-      cb.closest('.track-option').classList.toggle('selected', cb.checked);
-    });
-  });
+  function cryptoRand(){
+    if (window.crypto && window.crypto.getRandomValues){
+      const buf = new Uint32Array(1);
+      window.crypto.getRandomValues(buf);
+      return buf[0] / 4294967296;
+    }
+    return Math.random();
+  }
 
   function shuffle(arr){
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--){
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(cryptoRand() * (i + 1));
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+  }
+
+  const BRANCH_TO_TRACK = {
+    'JavaScript Fundamentals': 'js',
+    'Asynchronous JavaScript': 'js',
+    'DOM & Browser APIs': 'js',
+    'ES6+ Modern Features': 'js',
+    'React Fundamentals': 'react',
+    'React Hooks': 'react',
+    'React Patterns & State Management': 'react',
+    'React Performance & Routing': 'react',
+    'Next.js Fundamentals': 'nextjs',
+    'Next.js Rendering': 'nextjs',
+    'Next.js Data Fetching': 'nextjs',
+    'Next.js App Router Features': 'nextjs',
+    'Next.js Optimization & Deployment': 'nextjs',
+    'PHP Fundamentals': 'php',
+    'HTTP & Web Fundamentals': 'php',
+    'PHP OOP': 'php',
+    'Composer & PHP Ecosystem': 'php',
+    'Security': 'php',
+    'Git': 'php',
+    'Laravel Fundamentals': 'laravel',
+    'Eloquent & Database': 'laravel',
+    'Laravel Application Layer': 'laravel',
+    'Authentication & Authorization': 'laravel',
+    'REST API': 'laravel',
+    'Async Processing': 'laravel',
+    'Testing': 'laravel',
+    'Practical Laravel Tasks': 'laravel',
+    'SQL & Database': 'db_arch',
+    'Performance & Scalability': 'db_arch',
+    'Architecture & System Design': 'db_arch'
+  };
+
+  function buildRoadmapQuestions(){
+    const entriesByTrack = { js: [], react: [], nextjs: [], php: [], laravel: [], db_arch: [] };
+    const seenDesc = new Set();
+
+    (window.__ROADMAP_REGISTRY || []).forEach(rm => {
+      function walk(node, pathArr, branchName){
+        const nodePath = pathArr.concat([node.name]);
+        const pathId = nodePath.join('␟');
+        const track = BRANCH_TO_TRACK[branchName];
+        const info = (rm.PATH_OVERRIDES && rm.PATH_OVERRIDES[pathId]) || (rm.EXPLANATIONS && rm.EXPLANATIONS[node.name]);
+        if (track && info && info.d){
+          const desc = info.d.trim();
+          const key = track + '::' + node.name.toLowerCase();
+          if (desc.length >= 24 && !desc.startsWith('الجزء ده بيتكلم عن') && !seenDesc.has(key)){
+            seenDesc.add(key);
+            entriesByTrack[track].push({
+              pathId,
+              storageKey: rm.storageKey,
+              track,
+              branch: branchName,
+              name: node.name,
+              d: desc,
+              e: info.e || null,
+              p: Array.isArray(info.p) ? info.p : []
+            });
+          }
+        }
+        (node.children || []).forEach(ch => walk(ch, nodePath, branchName));
+      }
+      (rm.DATA.children || []).forEach(branch => {
+        (branch.children || []).forEach(ch => walk(ch, [branch.name], branch.name));
+      });
+    });
+
+    const generated = [];
+    Object.entries(entriesByTrack).forEach(([track, items]) => {
+      if (items.length < 4) return;
+      items.forEach((item, idx) => {
+        const sameBranch = items.filter(x => x !== item && x.branch === item.branch && x.d !== item.d && x.name.toLowerCase() !== item.name.toLowerCase());
+        const sameTrack = items.filter(x => x !== item && x.branch !== item.branch && x.d !== item.d && x.name.toLowerCase() !== item.name.toLowerCase());
+        const distractorPool = shuffle(sameBranch).concat(shuffle(sameTrack));
+        const distractors = [];
+        const usedNames = new Set([item.name.toLowerCase()]);
+        const usedDescs = new Set([item.d]);
+        for (const cand of distractorPool){
+          if (distractors.length === 3) break;
+          if (!usedNames.has(cand.name.toLowerCase()) && !usedDescs.has(cand.d)){
+            usedNames.add(cand.name.toLowerCase());
+            usedDescs.add(cand.d);
+            distractors.push(cand);
+          }
+        }
+        if (distractors.length < 3) return;
+
+        const nameInDesc = item.d.toLowerCase().includes(item.name.toLowerCase());
+        const useReverse = !nameInDesc && (cryptoRand() > 0.5);
+
+        function maskTopicInCode(code, topicName){
+          if (!code) return null;
+          const clean = topicName.replace(/\(\)$/, '').trim();
+          if (clean.length < 3) return code;
+          const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          return code.replace(new RegExp(escaped, 'gi'), '____');
+        }
+
+        const contextTip = (item.p && item.p.length) ? item.p[0] : '';
+
+        if (useReverse){
+          generated.push({
+            id: 'rm-' + track + '-' + idx,
+            source: 'roadmap',
+            pathId: item.pathId,
+            storageKey: item.storageKey,
+            track,
+            topic: item.branch,
+            difficulty: 'mid',
+            q: 'أي مفهوم في «' + item.branch + '» ينطبق عليه الوصف التالي؟\n' + item.d,
+            code: item.e ? maskTopicInCode(item.e, item.name) : null,
+            codeLabel: item.e ? 'مثال عملي توضيحي (الكلمة المطلوبة مخفية بـ ____)' : '',
+            hintTip: (!item.e && contextTip) ? contextTip : '',
+            options: [item.name, distractors[0].name, distractors[1].name, distractors[2].name],
+            answer: 0,
+            ar: item.name + ': ' + item.d,
+            points: item.p,
+            exampleCode: item.e,
+            enPitch: ''
+          });
+        } else {
+          generated.push({
+            id: 'rm-' + track + '-' + idx,
+            source: 'roadmap',
+            pathId: item.pathId,
+            storageKey: item.storageKey,
+            track,
+            topic: item.branch + ' · ' + item.name,
+            difficulty: 'mid',
+            q: 'في «' + item.branch + '»، ما هو الوصف الأدق لمفهوم «' + item.name + '»؟',
+            code: item.e || null,
+            codeLabel: item.e ? 'مثال عملي لتوضيح السؤال' : '',
+            hintTip: (!item.e && contextTip) ? contextTip : '',
+            options: [item.d, distractors[0].d, distractors[1].d, distractors[2].d],
+            answer: 0,
+            ar: item.d,
+            points: item.p,
+            exampleCode: item.e,
+            enPitch: ''
+          });
+        }
+      });
+    });
+    return generated;
+  }
+
+  const SCENARIO_QUESTIONS = QUESTION_BANK.map(q => ({ ...q, source: 'scenarios' }));
+  let ROADMAP_QUESTIONS = buildRoadmapQuestions();
+
+  function getStudiedSet(){
+    const studied = new Set();
+    ['phpLaravelRoadmapProgress_v1', 'jsReactNextRoadmapProgress_v1'].forEach(k => {
+      try {
+        const arr = JSON.parse(localStorage.getItem(k) || '[]');
+        if (Array.isArray(arr)) arr.forEach(id => studied.add(id));
+      } catch(_) {}
+    });
+    return studied;
+  }
+
+  function getFilteredPool(){
+    const selectedTracks = Array.from(document.querySelectorAll('#iv-tracksGrid .track-option input:checked')).map(i => i.value);
+    const source = document.getElementById('iv-sourceFilter').value;
+    const studied = getStudiedSet();
+
+    let pool = [];
+    if (source === 'scenarios') pool = SCENARIO_QUESTIONS;
+    else if (source === 'roadmap') pool = ROADMAP_QUESTIONS;
+    else if (source === 'studied') pool = ROADMAP_QUESTIONS.filter(q => studied.has(q.pathId));
+    else if (source === 'unstudied') pool = ROADMAP_QUESTIONS.filter(q => !studied.has(q.pathId));
+    else pool = SCENARIO_QUESTIONS.concat(ROADMAP_QUESTIONS);
+
+    return pool.filter(q => selectedTracks.includes(q.track));
+  }
+
+  function updatePoolInfo(){
+    const pool = getFilteredPool();
+    const rmCount = pool.filter(q => q.source === 'roadmap').length;
+    const scCount = pool.filter(q => q.source === 'scenarios').length;
+    const infoEl = document.getElementById('iv-poolInfo');
+    if (infoEl){
+      infoEl.textContent = 'متاح ' + pool.length + ' سؤال حسب اختيارك (' + rmCount + ' من خرائط المذاكرة + ' + scCount + ' سيناريو متقدم)';
+    }
+  }
+
+  document.querySelectorAll('#iv-tracksGrid .track-option input').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.track-option').classList.toggle('selected', cb.checked);
+      updatePoolInfo();
+    });
+  });
+  document.getElementById('iv-sourceFilter').addEventListener('change', updatePoolInfo);
+  updatePoolInfo();
+
+  const SEEN_KEY = 'devHub:interviewSeen_v1';
+  function loadSeenIds(){
+    try {
+      const arr = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
+      return Array.isArray(arr) ? new Set(arr) : new Set();
+    } catch(_) { return new Set(); }
+  }
+  function saveSeenIds(set){
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify([...set])); } catch(_) {}
+  }
+
+  function pickFreshRandomQuestions(pool, count){
+    const seen = loadSeenIds();
+    const unseen = shuffle(pool.filter(q => !seen.has(q.id)));
+    const previouslySeen = shuffle(pool.filter(q => seen.has(q.id)));
+
+    let chosen;
+    if (count === 'all'){
+      chosen = unseen.concat(previouslySeen);
+    } else {
+      const n = Math.min(parseInt(count, 10), pool.length);
+      if (unseen.length >= n){
+        chosen = unseen.slice(0, n);
+      } else {
+        // Reset seen for this pool so next cycles stay fresh too
+        pool.forEach(q => seen.delete(q.id));
+        chosen = unseen.concat(previouslySeen.slice(0, n - unseen.length));
+      }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    saveSeenIds(seen);
+    return chosen;
   }
 
   document.getElementById('iv-startBtn').addEventListener('click', () => {
@@ -2143,16 +2388,15 @@ console.log('5');`,
       alert('اختار مسار واحد على الأقل عشان تبدأ الانترفيو!');
       return;
     }
-    const diff = document.getElementById('iv-difficultyFilter').value;
-    let pool = QUESTION_BANK.filter(q => selectedTracks.includes(q.track));
-    if (diff !== 'all') pool = pool.filter(q => q.difficulty === diff);
+    // Regenerate roadmap questions fresh each session so question types & distractors randomize too
+    ROADMAP_QUESTIONS = buildRoadmapQuestions();
+    const pool = getFilteredPool();
     if (!pool.length){
-      alert('مفيش أسئلة مطابقة للفلتر ده، جرب تختار مستوى صعوبة "ميكس".');
+      alert('مفيش أسئلة مطابقة للفلتر ده! لو مختار "النقاط اللي علّمتها كمذاكرة فقط"، علّم على بعض النقاط في الخارطة الأول أو اختار مصدر تاني.');
       return;
     }
     const countVal = document.getElementById('iv-questionCount').value;
-    pool = shuffle(pool);
-    activeQuestions = countVal === 'all' ? pool : pool.slice(0, parseInt(countVal, 10));
+    activeQuestions = pickFreshRandomQuestions(pool, countVal);
     activeQuestions.forEach(q => delete q._shuffledOptions);
     startSession();
   });
@@ -2215,16 +2459,27 @@ console.log('5');`,
     document.getElementById('iv-qMeta').innerHTML =
       '<span class="q-pill ' + (isFrontend ? 'cat-frontend' : 'cat-backend') + '">' + trackNames[q.track] + '</span>' +
       '<span class="q-pill">' + esc(q.topic) + '</span>' +
-      '<span class="q-pill ' + (q.difficulty === 'senior' ? 'lvl-senior' : '') + '">' + (q.difficulty === 'senior' ? 'مستوى Senior' : 'مستوى Mid-Level') + '</span>';
+      '<span class="q-pill ' + (q.source === 'scenarios' ? 'lvl-senior' : '') + '">' + (q.source === 'scenarios' ? 'سيناريو متقدم' : 'من الخارطة') + '</span>';
 
     document.getElementById('iv-qText').textContent = q.q;
 
+    const codeWrap = document.getElementById('iv-qCodeWrap');
     const codeEl = document.getElementById('iv-qCode');
+    const codeLabelEl = document.getElementById('iv-qCodeLabel');
     if (q.code){
       codeEl.innerHTML = highlightCode(q.code);
-      codeEl.classList.remove('hidden');
+      codeLabelEl.textContent = q.codeLabel || 'مثال عملي لتوضيح السؤال';
+      codeWrap.classList.remove('hidden');
     } else {
-      codeEl.classList.add('hidden');
+      codeWrap.classList.add('hidden');
+    }
+
+    const hintEl = document.getElementById('iv-qHint');
+    if (q.hintTip){
+      hintEl.innerHTML = '<strong style="color:var(--amber);">💡 سياق عملي: </strong>' + esc(q.hintTip);
+      hintEl.classList.remove('hidden');
+    } else {
+      hintEl.classList.add('hidden');
     }
 
     if (!q._shuffledOptions){
@@ -2261,7 +2516,27 @@ console.log('5');`,
     const expBox = document.getElementById('iv-explanationBox');
     if (isChecked){
       document.getElementById('iv-explanationAr').textContent = q.ar;
-      document.getElementById('iv-englishPitch').innerHTML = '<strong>🎙️ How to say it in English:</strong> "' + esc(q.enPitch) + '"';
+      const ptsEl = document.getElementById('iv-explanationPoints');
+      if (q.points && q.points.length){
+        ptsEl.innerHTML = q.points.map(pt => '<li>' + esc(pt) + '</li>').join('');
+        ptsEl.classList.remove('hidden');
+      } else {
+        ptsEl.classList.add('hidden');
+      }
+      const exCodeEl = document.getElementById('iv-explanationCode');
+      if (q.exampleCode){
+        exCodeEl.innerHTML = highlightCode(q.exampleCode);
+        exCodeEl.classList.remove('hidden');
+      } else {
+        exCodeEl.classList.add('hidden');
+      }
+      const pitchEl = document.getElementById('iv-englishPitch');
+      if (q.enPitch){
+        pitchEl.innerHTML = '<strong>🎙️ How to say it in English:</strong> "' + esc(q.enPitch) + '"';
+        pitchEl.classList.remove('hidden');
+      } else {
+        pitchEl.classList.add('hidden');
+      }
       expBox.classList.add('visible');
     } else {
       expBox.classList.remove('visible');
@@ -2371,7 +2646,8 @@ console.log('5');`,
           (!isCorrect ? '<div style="font-size:14px; margin-bottom:10px;"><span style="color:var(--muted)">الإجابة الصحيحة: </span><span style="color:var(--green)">' + esc(correctText) + '</span></div>' : '') +
           (note ? '<div style="background:var(--surface); border:1px solid var(--line-soft); padding:10px; border-radius:8px; font-size:13.5px; margin-bottom:10px;"><strong>ملاحظتك: </strong>' + esc(note) + '</div>' : '') +
           '<p style="font-size:14px; line-height:1.75; color:var(--dim); margin:0 0 8px;">' + esc(q.ar) + '</p>' +
-          '<div class="english-pitch" style="margin-top:8px; padding-top:8px;"><strong>🎙️ English Pitch:</strong> "' + esc(q.enPitch) + '"</div>' +
+          (q.exampleCode ? '<pre class="code" style="margin:10px 0;">' + highlightCode(q.exampleCode) + '</pre>' : '') +
+          (q.enPitch ? '<div class="english-pitch" style="margin-top:8px; padding-top:8px;"><strong>🎙️ English Pitch:</strong> "' + esc(q.enPitch) + '"</div>' : '') +
         '</div>';
     });
   }
@@ -2379,6 +2655,10 @@ console.log('5');`,
   document.getElementById('iv-newSessionBtn').addEventListener('click', () => {
     resultsScreen.classList.add('hidden');
     setupScreen.classList.remove('hidden');
+    updatePoolInfo();
+  });
+  document.querySelectorAll('.tab-btn[data-tab="interview"], #php-goInterview').forEach(el => {
+    el.addEventListener('click', updatePoolInfo);
   });
 })();
 } catch (err) { console.error('Interview module error:', err); }
