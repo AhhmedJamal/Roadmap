@@ -650,8 +650,7 @@
 
   .code-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
   .code-label{
-    font-family:var(--mono); font-size:10.5px; color:var(--green);
-    text-transform:uppercase; letter-spacing:.1em;
+    font-family:var(--sans); font-size:12px; font-weight:600; color:var(--green);
     display:flex; align-items:center; gap:6px;
   }
   .code-label::before{ content:"›"; }
@@ -2252,7 +2251,76 @@ console.log('5');`,
           return code.replace(new RegExp(escaped, 'gi'), '____');
         }
 
+        function indentBlock(str, spaces = '  '){
+          return str.split('\n').map(l => l.trim() ? spaces + l : '').join('\n');
+        }
+
+        function formatSqlMultiLine(sql){
+          return sql
+            .replace(/\s+(FROM|WHERE|INNER JOIN|LEFT JOIN|RIGHT JOIN|CROSS JOIN|JOIN|GROUP BY|HAVING|ORDER BY|LIMIT|SET|VALUES)\b/gi, '\n$1')
+            .trim();
+        }
+
+        function expandCodeSnippet(raw, track, branch){
+          if (!raw) return null;
+          const trimmed = raw.trim();
+          const lines = trimmed.split('\n');
+          if (lines.length >= 3) return trimmed;
+
+          // SQL queries: format into clean multi-line clauses
+          if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|EXPLAIN)\b/i.test(trimmed)){
+            const formatted = formatSqlMultiLine(trimmed);
+            if (formatted.split('\n').length >= 3) return formatted;
+            return '-- SQL Query (' + branch + ')\n' + formatted + ';';
+          }
+
+          // CLI / Shell / HTTP / .env snippets
+          if (/^(php artisan|git |npm |npx |composer |GET |POST |PUT |PATCH |DELETE |[A-Z0-9_]+=)/i.test(trimmed)){
+            return '// ' + branch + ' example\n' + trimmed + '\n// تأكد من تطبيق الأمر في بيئة المشروع المناسبة';
+          }
+
+          // PHP & Laravel
+          if (track === 'php' || track === 'laravel' || track === 'db_arch'){
+            if (/^(protected|private|public)\s+/.test(trimmed)){
+              return 'class ExampleModel extends Model {\n' + indentBlock(trimmed, '  ') + '\n}';
+            }
+            if (/^Route::/.test(trimmed)){
+              return '// routes/api.php\nRoute::middleware([\'auth:sanctum\'])->group(function () {\n' + indentBlock(trimmed, '  ') + '\n});';
+            }
+            if (/^<form|^<x-|^\{\{/.test(trimmed)){
+              return '\u003c!-- Blade View -->\n<div class="container">\n' + indentBlock(trimmed, '  ') + '\n</div>';
+            }
+            const hasReturn = /^return\b/.test(trimmed);
+            const body = hasReturn
+              ? '  $products = Product::latest()->get();\n' + indentBlock(trimmed, '  ')
+              : indentBlock(trimmed, '  ') + '\n  return response()->json([\'ok\' => true]);';
+            return 'public function handle(Request $request)\n{\n' + body + '\n}';
+          }
+
+          // Next.js
+          if (track === 'nextjs'){
+            if (/^export\b|^import\b/.test(trimmed)){
+              return '// app/page.jsx\n' + trimmed + '\nexport default function Page() {\n  return <main>...</main>;\n}';
+            }
+            return 'export default async function Page() {\n' + indentBlock(trimmed, '  ') + '\n  return <main>...</main>;\n}';
+          }
+
+          // React
+          if (track === 'react'){
+            if (/^<|return\s*</.test(trimmed)){
+              return 'function ExampleComponent({ data }) {\n  return (\n' + indentBlock(trimmed, '    ') + '\n  );\n}';
+            }
+            return 'function ExampleComponent({ items }) {\n' + indentBlock(trimmed, '  ') + '\n  return <div>...</div>;\n}';
+          }
+
+          // JavaScript
+          const isAsync = /\bawait\b|fetch\(/.test(trimmed);
+          const fnHeader = isAsync ? 'async function runExample() {' : 'function runExample() {';
+          return fnHeader + '\n' + indentBlock(trimmed, '  ') + '\n}';
+        }
+
         const contextTip = (item.p && item.p.length) ? item.p[0] : '';
+        const expandedCode = item.e ? expandCodeSnippet(item.e, track, item.branch) : null;
 
         if (useReverse){
           generated.push({
@@ -2264,14 +2332,14 @@ console.log('5');`,
             topic: item.branch,
             difficulty: 'mid',
             q: 'أي مفهوم في «' + item.branch + '» ينطبق عليه الوصف التالي؟\n' + item.d,
-            code: item.e ? maskTopicInCode(item.e, item.name) : null,
-            codeLabel: item.e ? 'مثال عملي توضيحي (الكلمة المطلوبة مخفية بـ ____)' : '',
-            hintTip: (!item.e && contextTip) ? contextTip : '',
+            code: expandedCode ? maskTopicInCode(expandedCode, item.name) : null,
+            codeLabel: expandedCode ? 'مثال كود توضيحي (الكلمة المطلوبة مخفية بـ ____)' : '',
+            hintTip: (!expandedCode && contextTip) ? contextTip : '',
             options: [item.name, distractors[0].name, distractors[1].name, distractors[2].name],
             answer: 0,
             ar: item.name + ': ' + item.d,
             points: item.p,
-            exampleCode: item.e,
+            exampleCode: expandedCode,
             enPitch: ''
           });
         } else {
@@ -2284,14 +2352,14 @@ console.log('5');`,
             topic: item.branch + ' · ' + item.name,
             difficulty: 'mid',
             q: 'في «' + item.branch + '»، ما هو الوصف الأدق لمفهوم «' + item.name + '»؟',
-            code: item.e || null,
-            codeLabel: item.e ? 'مثال عملي لتوضيح السؤال' : '',
-            hintTip: (!item.e && contextTip) ? contextTip : '',
+            code: expandedCode,
+            codeLabel: expandedCode ? 'مثال كود توضيحي للسؤال' : '',
+            hintTip: (!expandedCode && contextTip) ? contextTip : '',
             options: [item.d, distractors[0].d, distractors[1].d, distractors[2].d],
             answer: 0,
             ar: item.d,
             points: item.p,
-            exampleCode: item.e,
+            exampleCode: expandedCode,
             enPitch: ''
           });
         }
