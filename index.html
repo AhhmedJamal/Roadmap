@@ -259,6 +259,23 @@
     color:var(--muted); font-size:12px; margin-left:auto;
     font-family:var(--mono);
   }
+  .stage-quiz-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--surface); color:var(--cyan);
+    border:1px solid var(--line); border-radius:7px;
+    padding:6px 12px; font-family:var(--sans); font-size:12.5px; font-weight:600;
+    cursor:pointer; white-space:nowrap; direction:rtl;
+    transition:background .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .stage-quiz-btn:hover{ background:var(--cyan-glow); border-color:var(--cyan); color:var(--text); }
+  .iv-stage-banner{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--surface); border:1px solid var(--line);
+    border-inline-start:3px solid var(--accent);
+    border-radius:10px; padding:10px 16px; margin-bottom:14px;
+    font-size:13.5px; color:var(--dim);
+  }
+  .iv-stage-banner b{ color:var(--text); font-family:var(--mono); }
 
   .branch-grid{
     display:grid;
@@ -872,6 +889,10 @@
 
       <!-- SCREEN 2: INTERVIEW -->
       <div id="iv-quizScreen" class="hidden">
+        <div id="iv-stageBanner" class="iv-stage-banner hidden">
+          <span>اختبار المرحلة: <b id="iv-stageBannerTitle"></b></span>
+          <button type="button" class="btn" id="iv-backToSetup" style="padding:5px 11px; font-size:12px;">رجوع للإعدادات</button>
+        </div>
         <div class="iv-hud">
           <div class="iv-hud-item">السؤال <strong id="iv-qCurrent">1</strong> من <strong id="iv-qTotal">20</strong></div>
           <div class="iv-hud-item">السكور الحالي: <strong id="iv-liveScore" style="color:var(--green)">0</strong></div>
@@ -932,6 +953,7 @@
 
         <div style="display:flex; gap:12px; margin-bottom:28px; flex-wrap:wrap;">
           <button class="btn primary" id="iv-retakeWrongBtn" style="flex:1; padding:13px 18px;">إعادة الأسئلة الغلط فقط ↻</button>
+          <button class="btn cyan hidden" id="iv-retakeStageBtn" style="flex:1; padding:13px 18px;">30 سؤال جديد على نفس المرحلة ↻</button>
           <button class="btn" id="iv-newSessionBtn" style="flex:1; padding:13px 18px;">جلسة جديدة بأسئلة مختلفة</button>
         </div>
 
@@ -1411,7 +1433,13 @@ function mountRoadmap({ prefix, label, DATA, EXPLANATIONS, PATH_OVERRIDES, STAGE
         '<span class="stage-num">0' + (i + 1) + '</span>' +
         '<span class="stage-title">' + esc(stage.title) + '</span>' +
         '<span class="stage-desc">' + esc(stage.desc) + '</span>' +
+        '<button type="button" class="stage-quiz-btn">اختبار 30 سؤال ←</button>' +
       '</div>';
+    section.querySelector('.stage-quiz-btn').addEventListener('click', () => {
+      if (typeof window.startStageInterview === 'function') {
+        window.startStageInterview({ title: stage.title, branches: stage.branches, count: 30 });
+      }
+    });
     const grid = document.createElement('div');
     grid.className = 'branch-grid';
     stage.branches.forEach(bname => {
@@ -2298,6 +2326,7 @@ console.log('5');`,
             pathId: item.pathId,
             storageKey: item.storageKey,
             track,
+            branch: item.branch,
             topic: item.branch,
             difficulty: 'mid',
             q: 'أي مفهوم في «' + item.branch + '» ينطبق عليه الوصف التالي؟\n' + item.d,
@@ -2318,6 +2347,7 @@ console.log('5');`,
             pathId: item.pathId,
             storageKey: item.storageKey,
             track,
+            branch: item.branch,
             topic: item.branch + ' · ' + item.name,
             difficulty: 'mid',
             q: 'في «' + item.branch + '»، ما هو الوصف الأدق لمفهوم «' + item.name + '»؟',
@@ -2432,10 +2462,41 @@ console.log('5');`,
       alert('مفيش أسئلة مطابقة للفلتر ده! لو مختار "النقاط اللي علّمتها كمذاكرة فقط"، علّم على بعض النقاط في الخارطة الأول أو اختار مصدر تاني.');
       return;
     }
+    activeStageCtx = null;
     const countVal = document.getElementById('iv-questionCount').value;
     activeQuestions = pickFreshRandomQuestions(pool, countVal);
     activeQuestions.forEach(q => delete q._shuffledOptions);
     startSession();
+  });
+
+  let activeStageCtx = null;
+
+  window.startStageInterview = function({ title, branches, count = 30 }){
+    ROADMAP_QUESTIONS = buildRoadmapQuestions();
+    const branchSet = new Set(branches || []);
+    const pool = ROADMAP_QUESTIONS.filter(q => branchSet.has(q.branch));
+    if (!pool.length){
+      alert('مفيش أسئلة متاحة للمرحلة دي حاليًا.');
+      return;
+    }
+    activeStageCtx = { title, branches, count };
+    activeQuestions = pickFreshRandomQuestions(pool, count);
+    activeQuestions.forEach(q => delete q._shuffledOptions);
+    switchTab('interview');
+    startSession();
+  };
+
+  document.getElementById('iv-backToSetup').addEventListener('click', () => {
+    clearInterval(timerInterval);
+    activeStageCtx = null;
+    quizScreen.classList.add('hidden');
+    resultsScreen.classList.add('hidden');
+    setupScreen.classList.remove('hidden');
+    updatePoolInfo();
+  });
+
+  document.getElementById('iv-retakeStageBtn').addEventListener('click', () => {
+    if (activeStageCtx) window.startStageInterview(activeStageCtx);
   });
 
   function startSession(){
@@ -2446,6 +2507,13 @@ console.log('5');`,
     setupScreen.classList.add('hidden');
     resultsScreen.classList.add('hidden');
     quizScreen.classList.remove('hidden');
+    const banner = document.getElementById('iv-stageBanner');
+    if (activeStageCtx){
+      document.getElementById('iv-stageBannerTitle').textContent = activeStageCtx.title + ' (' + activeQuestions.length + ' سؤال)';
+      banner.classList.remove('hidden');
+    } else {
+      banner.classList.add('hidden');
+    }
     document.getElementById('iv-qTotal').textContent = activeQuestions.length;
     secondsRemaining = Math.ceil(activeQuestions.length * 90);
     startTimer();
@@ -2605,6 +2673,8 @@ console.log('5');`,
     clearInterval(timerInterval);
     quizScreen.classList.add('hidden');
     resultsScreen.classList.remove('hidden');
+    const retakeStageBtn = document.getElementById('iv-retakeStageBtn');
+    if (retakeStageBtn) retakeStageBtn.classList.toggle('hidden', !activeStageCtx);
 
     let correctCount = 0;
     const trackStats = {};
