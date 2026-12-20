@@ -553,6 +553,33 @@
   .review-item{ background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:12px; }
   .review-item.is-wrong{ border-inline-start:3px solid var(--danger); }
   .review-item.is-correct{ border-inline-start:3px solid var(--green); }
+  .weak-guide{
+    background:var(--surface-2); border:1px solid var(--line);
+    border-inline-start:3px solid var(--amber);
+    border-radius:var(--r); padding:20px; margin-bottom:26px;
+  }
+  .weak-guide-head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line-soft);
+  }
+  .weak-guide-head h3{ margin:0; font-size:16.5px; color:var(--text); }
+  .weak-guide-head span{ font-family:var(--mono); font-size:12px; color:var(--amber); }
+  .weak-card{
+    background:var(--surface); border:1px solid var(--line-soft);
+    border-radius:10px; padding:16px 18px; margin-bottom:12px;
+  }
+  .weak-card-top{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+  .weak-card-title{ font-size:16px; font-weight:700; color:var(--text); }
+  .weak-card-branch{ font-family:var(--mono); font-size:11.5px; color:var(--cyan); }
+  .weak-card-explain{
+    font-size:14.5px; line-height:1.8; color:var(--dim);
+    background:var(--surface-2); border:1px solid var(--line-soft);
+    border-inline-start:3px solid var(--cyan); border-radius:8px;
+    padding:10px 14px; margin:8px 0 10px;
+  }
 
   /* =========================================================
      UNIFIED MODAL (macOS bar + Prev/Next + Done + Edit)
@@ -961,6 +988,16 @@
           <button class="btn primary" id="iv-retakeWrongBtn" style="flex:1; padding:13px 18px;">إعادة الأسئلة الغلط فقط ↻</button>
           <button class="btn cyan hidden" id="iv-retakeStageBtn" style="flex:1; padding:13px 18px;">30 سؤال جديد على نفس المرحلة ↻</button>
           <button class="btn" id="iv-newSessionBtn" style="flex:1; padding:13px 18px;">جلسة جديدة بأسئلة مختلفة</button>
+        </div>
+
+        <div id="iv-weakSection" class="weak-guide hidden">
+          <div class="weak-guide-head">
+            <h3>خطة مراجعة نقاط الضعف (الأسئلة اللي غلطت فيها أو سبتها)</h3>
+            <span id="iv-weakCount"></span>
+          </div>
+          <p style="margin:0 0 16px; font-size:13.5px; color:var(--muted);">اقرأ الشرح والأمثلة دي بهدوء عشان تثبّت كل نقطة غلطت فيها، وبعدين دوس على الزرار تحت عشان تاخد اختبار جديد بأسئلة مختلفة الصياغة على نفس النقاط دي بس.</p>
+          <div id="iv-weakList"></div>
+          <button class="btn primary" id="iv-weakQuizBtn" style="width:100%; margin-top:10px; padding:13px 18px; font-size:15px;">اختبار جديد بأسئلة مختلفة على نقاط الضعف فقط ←</button>
         </div>
 
         <div class="iv-section-title">مراجعة تفصيلية لكل الأسئلة</div>
@@ -2212,6 +2249,7 @@ console.log('5');`,
               name: node.name,
               d: desc,
               e: info.e || null,
+              l: info.l || null,
               p: Array.isArray(info.p) ? info.p : []
             });
           }
@@ -2335,6 +2373,11 @@ console.log('5');`,
             branch: item.branch,
             topic: item.branch,
             difficulty: 'mid',
+            qType: 'reverse',
+            rawName: item.name,
+            rawDesc: item.d,
+            rawCode: item.e,
+            rawLaravel: item.l,
             q: 'أي مفهوم في «' + item.branch + '» ينطبق عليه الوصف التالي؟\n' + item.d,
             code: expandedCode ? maskTopicInCode(expandedCode, item.name) : null,
             codeLabel: expandedCode ? 'مثال كود توضيحي (الكلمة المطلوبة مخفية بـ ____)' : '',
@@ -2356,6 +2399,11 @@ console.log('5');`,
             branch: item.branch,
             topic: item.branch + ' · ' + item.name,
             difficulty: 'mid',
+            qType: 'forward',
+            rawName: item.name,
+            rawDesc: item.d,
+            rawCode: item.e,
+            rawLaravel: item.l,
             q: 'في «' + item.branch + '»، ما هو الوصف الأدق لمفهوم «' + item.name + '»؟',
             code: expandedCode,
             codeLabel: expandedCode ? 'مثال كود توضيحي للسؤال' : '',
@@ -2675,12 +2723,103 @@ console.log('5');`,
   document.getElementById('iv-nextBtn').addEventListener('click', () => { if (currentIndex < activeQuestions.length - 1){ currentIndex++; renderQuestion(); } });
   document.getElementById('iv-finishBtn').addEventListener('click', finishInterview);
 
+  function maskWordInCode(code, word){
+    if (!code || !word) return code;
+    const clean = word.replace(/\(\)$/, '').trim();
+    if (clean.length < 3) return code;
+    const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return code.replace(new RegExp(escaped, 'gi'), '____');
+  }
+
+  function buildFollowUpQuestions(wrongList){
+    const freshAll = buildRoadmapQuestions();
+    const byTrack = {};
+    freshAll.forEach(item => { (byTrack[item.track] ||= []).push(item); });
+
+    return wrongList.map((q, idx) => {
+      const peers = shuffle((byTrack[q.track] || freshAll).filter(p =>
+        p.rawName && p.rawName.toLowerCase() !== (q.rawName || q.topic || '').toLowerCase()
+      ));
+
+      // Case 1: Roadmap question -> flip format & distractors completely!
+      if (q.source === 'roadmap' && q.rawName && q.rawDesc){
+        const distNames = [];
+        const distDescs = [];
+        const usedN = new Set([q.rawName.toLowerCase()]);
+        const usedD = new Set([q.rawDesc]);
+        for (const p of peers){
+          if (distNames.length < 3 && !usedN.has(p.rawName.toLowerCase())){
+            usedN.add(p.rawName.toLowerCase());
+            distNames.push(p.rawName);
+          }
+          if (distDescs.length < 3 && p.rawDesc && !usedD.has(p.rawDesc)){
+            usedD.add(p.rawDesc);
+            distDescs.push(p.rawDesc);
+          }
+          if (distNames.length === 3 && distDescs.length === 3) break;
+        }
+
+        // Flip: if it was 'forward' (Concept -> Desc), ask Code/Tip -> Concept!
+        if (q.qType === 'forward' && distNames.length === 3){
+          const hasCode = !!(q.rawCode || q.exampleCode);
+          const hasPoint = q.points && q.points.length > 0;
+          const prompt = hasCode
+            ? 'بناءً على الكود التالي في «' + q.branch + '»، أي مفهوم أو أداة يتم استخدامها هنا؟'
+            : (hasPoint
+                ? 'في «' + q.branch + '»، أي مفهوم ينطبق عليه الاستخدام العملي التالي؟\n' + q.points[0]
+                : 'أي مفهوم في «' + q.branch + '» يعبّر عن الوظيفة التالية؟\n' + q.rawDesc);
+          return {
+            ...q,
+            id: 'weak-' + Date.now() + '-' + idx,
+            qType: 'reverse',
+            q: prompt,
+            code: hasCode ? maskWordInCode(q.exampleCode || q.rawCode, q.rawName) : null,
+            codeLabel: hasCode ? 'حدد المفهوم المخفي بـ ____ في الكود' : '',
+            hintTip: (!hasCode && !hasPoint) ? 'راجع الشرح اللي قرأته فوق واختار الاسم الصح' : '',
+            options: [q.rawName, distNames[0], distNames[1], distNames[2]],
+            answer: 0
+          };
+        }
+
+        // Flip: if it was 'reverse' (Desc -> Concept), ask Concept -> Explanation with fresh distractors!
+        if (distDescs.length === 3){
+          const codeToShow = q.rawLaravel || q.exampleCode || q.rawCode || null;
+          return {
+            ...q,
+            id: 'weak-' + Date.now() + '-' + idx,
+            qType: 'forward',
+            q: 'بعد ما راجعت «' + q.rawName + '» في «' + q.branch + '»، إيه الشرح الصح لدورها واستخدامها؟',
+            code: codeToShow,
+            codeLabel: q.rawLaravel ? 'مثال تطبيقي بـ Laravel لتوضيح المفهوم' : 'مثال تطبيقي لتوضيح المفهوم',
+            hintTip: (!codeToShow && q.points && q.points.length) ? q.points[0] : '',
+            options: [q.rawDesc, distDescs[0], distDescs[1], distDescs[2]],
+            answer: 0
+          };
+        }
+      }
+
+      // Case 2: Scenario question -> transform into an applied takeaway verification question with fresh distractors!
+      const scenarioPeers = shuffle(SCENARIO_QUESTIONS.filter(s => s.id !== q.id && s.track === q.track))
+        .concat(shuffle(SCENARIO_QUESTIONS.filter(s => s.id !== q.id && s.track !== q.track)));
+      const wrongTakes = scenarioPeers.slice(0, 3).map(s => s.ar);
+      return {
+        ...q,
+        id: 'weak-sc-' + Date.now() + '-' + idx,
+        q: 'في سيناريو عملي حول «' + q.topic + '»، أي تفسير تقني هو الأدق للحل الصحيح؟',
+        code: q.code || null,
+        codeLabel: q.code ? 'الكود المرتبط بالسيناريو' : '',
+        options: [q.ar, wrongTakes[0], wrongTakes[1], wrongTakes[2]],
+        answer: 0
+      };
+    });
+  }
+
   function finishInterview(){
     clearInterval(timerInterval);
     quizScreen.classList.add('hidden');
     resultsScreen.classList.remove('hidden');
     const retakeStageBtn = document.getElementById('iv-retakeStageBtn');
-    if (retakeStageBtn) retakeStageBtn.classList.toggle('hidden', !activeStageCtx);
+    if (retakeStageBtn) retakeStageBtn.classList.toggle('hidden', !activeStageCtx || !!activeStageCtx.isWeak);
 
     let correctCount = 0;
     const trackStats = {};
@@ -2728,16 +2867,58 @@ console.log('5');`,
 
     const wrongQuestions = activeQuestions.filter(q => userAnswers[q.id] !== q.answer);
     const retakeBtn = document.getElementById('iv-retakeWrongBtn');
+    const weakSection = document.getElementById('iv-weakSection');
+    const weakList = document.getElementById('iv-weakList');
+    const weakCount = document.getElementById('iv-weakCount');
+    const weakQuizBtn = document.getElementById('iv-weakQuizBtn');
+
     if (!wrongQuestions.length){
       retakeBtn.classList.add('hidden');
+      weakSection.classList.add('hidden');
     } else {
       retakeBtn.classList.remove('hidden');
-      retakeBtn.textContent = 'إعادة الأسئلة الغلط فقط (' + wrongQuestions.length + ' سؤال) ↻';
-      retakeBtn.onclick = () => {
-        activeQuestions = shuffle(wrongQuestions);
+      retakeBtn.textContent = 'اختبار مختلف على نقاط الضعف (' + wrongQuestions.length + ' سؤال) ↻';
+      const launchWeakQuiz = () => {
+        const freshFollowUps = buildFollowUpQuestions(wrongQuestions);
+        activeStageCtx = { title: 'مراجعة نقاط الضعف', branches: [], count: freshFollowUps.length, isWeak: true };
+        activeQuestions = shuffle(freshFollowUps);
         activeQuestions.forEach(q => delete q._shuffledOptions);
         startSession();
       };
+      retakeBtn.onclick = launchWeakQuiz;
+      weakQuizBtn.textContent = 'اختبار جديد بأسئلة مختلفة على نقاط الضعف فقط (' + wrongQuestions.length + ' سؤال) ←';
+      weakQuizBtn.onclick = launchWeakQuiz;
+
+      weakCount.textContent = wrongQuestions.length + ' نقطة محتاجة مراجعة';
+      weakList.innerHTML = '';
+      wrongQuestions.forEach((q, idx) => {
+        const title = q.rawName || q.topic;
+        const branchLabel = q.branch || trackLabels[q.track] || q.track;
+        const ptsHtml = (q.points && q.points.length)
+          ? '<ul class="modal-points" style="margin:8px 0 10px;">' + q.points.map(pt => '<li>' + esc(pt) + '</li>').join('') + '</ul>'
+          : '';
+        const codeBlock = q.rawCode || q.exampleCode || q.code;
+        const codeHtml = codeBlock
+          ? '<div class="code-head" style="margin-top:10px;"><div class="code-label">مثال عملي</div></div><pre class="code">' + highlightCode(codeBlock) + '</pre>'
+          : '';
+        const laravelHtml = q.rawLaravel
+          ? '<div class="code-head" style="margin-top:12px;"><div class="code-label is-laravel">نفس المثال بـ Laravel</div></div><pre class="code code-laravel">' + highlightCode(q.rawLaravel) + '</pre>'
+          : '';
+        const pitchHtml = q.enPitch
+          ? '<div class="english-pitch" style="margin-top:10px; padding-top:10px;"><strong>🎙️ How to say it in English:</strong> "' + esc(q.enPitch) + '"</div>'
+          : '';
+
+        weakList.innerHTML +=
+          '<div class="weak-card">' +
+            '<div class="weak-card-top">' +
+              '<span class="weak-card-title">' + (idx + 1) + '. ' + esc(title) + '</span>' +
+              '<span class="weak-card-branch">' + esc(branchLabel) + '</span>' +
+            '</div>' +
+            '<div class="weak-card-explain">' + esc(q.rawDesc || q.ar) + '</div>' +
+            ptsHtml + codeHtml + laravelHtml + pitchHtml +
+          '</div>';
+      });
+      weakSection.classList.remove('hidden');
     }
 
     const reviewList = document.getElementById('iv-reviewList');
